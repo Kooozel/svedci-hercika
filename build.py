@@ -38,6 +38,20 @@ ROLES = {
 }
 ROLE_LABEL = {"tank": "Tank", "heal": "Healer", "dps": "DPS"}
 
+# talentové stromy classy v pořadí hry (z /data/wow/playable-class), pro zápis 15 / 0 / 7
+TREES = {
+    "warrior": ["Arms", "Fury", "Protection"],
+    "paladin": ["Holy", "Protection", "Retribution"],
+    "hunter": ["Beast Mastery", "Marksmanship", "Survival"],
+    "rogue": ["Assassination", "Combat", "Subtlety"],
+    "priest": ["Discipline", "Holy", "Shadow Magic"],
+    "shaman": ["Elemental Combat", "Enhancement", "Restoration"],
+    "mage": ["Arcane", "Fire", "Frost"],
+    "warlock": ["Affliction", "Demonology", "Destruction"],
+    "druid": ["Balance", "Feral Combat", "Restoration"],
+}
+TALENTS_FROM = 10  # první talentový bod je na levelu 10, pak jeden za level
+
 # XP potřebné na další level (index = level - 1); Forever má stejnou křivku jako Classic, součet 4 084 700
 XP_TO_NEXT = [400, 900, 1400, 2100, 2800, 3600, 4500, 5400, 6500, 7600, 8800, 10100, 11400, 12900, 14400, 16000,
               17700, 19400, 21300, 23200, 25200, 27300, 29400, 31700, 34000, 36400, 38900, 41400, 44300, 47400,
@@ -194,8 +208,17 @@ def fetch_api(token, region, slug):
     active = next((g for g in groups if g.get("is_active")), groups[0] if groups else {})
     specs = [(s["specialization_name"], s["spent_points"])
              for s in active.get("specializations") or [] if s.get("spent_points")]
+    # popis je pro aktuální rank (Wowhead ukazuje jen nejvyšší), proto vlastní tooltip; spell kvůli ikoně
+    talents = {s["specialization_name"]: [{"name": t["talent"]["name"], "rank": t.get("talent_rank", 0),
+                                           "desc": (t.get("spell_tooltip") or {}).get("description", ""),
+                                           "cast": (t.get("spell_tooltip") or {}).get("cast_time", ""),
+                                           "spell": ((t.get("spell_tooltip") or {}).get("spell") or {}).get("id")}
+                                          for t in s.get("talents") or []]
+               for s in active.get("specializations") or [] if s.get("talents")}
+    tree_ids = {s["specialization_name"]: (s.get("specialization") or {}).get("id")
+                for s in active.get("specializations") or []}
     profs = get("/professions")
-    extra = {"recipes": [{"prof": p["profession"]["name"], "id": r["id"], "name": r["name"]}
+    extra = {"talents": talents, "tree_ids": tree_ids, "recipes": [{"prof": p["profession"]["name"], "id": r["id"], "name": r["name"]}
                          for g in ("primaries", "secondaries") for p in profs.get(g) or []
                          for t in p.get("tiers") or [] for r in t.get("known_recipes") or []
                          if r["name"] != p["profession"]["name"]]}  # API vrací i samotnou profesi (Fishing)
@@ -314,7 +337,7 @@ def media_icon(token, region, kind, oid):
 
 
 def add_icons(token, region, members):
-    """Ikony výbavy a class."""
+    """Ikony výbavy, class, talentových stromů a talentů."""
     def icon(kind, oid):
         return media_icon(token, region, kind, oid)
 
@@ -325,6 +348,10 @@ def add_icons(token, region, members):
             g["icon"] = icon("item", g["id"])
         if m.get("cls_id"):
             m["class_icon"] = icon("playable-class", m["cls_id"])
+        m["tree_icons"] = {t: icon("playable-specialization", i) for t, i in (m.get("tree_ids") or {}).items() if i}
+        for t in (tal for tree in (m.get("talents") or {}).values() for tal in tree):
+            if t.get("spell"):
+                t["icon"] = icon("spell", t["spell"])
 
 
 # ---------- veřejná Armory (záloha) ----------
@@ -370,6 +397,7 @@ def member(*, slug, region, name, surname, cls, specs, professions, level, xp=No
         "class_slug": cls_slug,
         "spec": spec_name,
         "spec_points": spec_points,
+        "trees": [list(s) for s in specs],
         "roles": ROLES.get((cls_slug, spec_slug), ["dps"]) if spec_name else [],
         "professions": profs,
         "level": level,
@@ -1655,6 +1683,63 @@ def and_join(words):
     return " a ".join([", ".join(words[:-1]), words[-1]]) if len(words) > 1 else "".join(words)
 
 
+def tree_points(m):
+    """Body ve stromech v pořadí hry [(strom, body)], i prázdné; neznámá classa jen stromy s body."""
+    got = dict((t, p) for t, p in m.get("trees") or [])
+    order = TREES.get(m.get("class_slug"), [])
+    return [(t, got.get(t, 0)) for t in order] + [(t, p) for t, p in got.items() if t not in order]
+
+
+def unspent_points(m):
+    """Nerozdané talentové body: jeden za každý level od 10, minus utracené."""
+    spent = sum(p for _, p in m.get("trees") or [])
+    level = m.get("level") or 0
+    return max(0, level - TALENTS_FROM + 1 - spent) if level >= TALENTS_FROM else 0
+
+
+def points_word(n):
+    return "bod" if n == 1 else "body" if 2 <= n <= 4 else "bodů"
+
+
+def talent_row(t):
+    """Řádek talentu jako na Armory (ikona, název, rank) s tooltipem: najetí myší, na mobilu ťuknutí."""
+    ic = f'<img src="{e(t["icon"])}" alt="" loading="lazy">' if t.get("icon") else '<i class="tal-noic"></i>'
+    tip = (f'<span class="tal-tt" role="tooltip"><span class="tal-tt-h">{ic}<b>{e(t["name"])}</b></span>'
+           f'<small>Rank {t["rank"]}{" · " + e(t["cast"]) if t.get("cast") else ""}</small>{e(t["desc"])}</span>'
+           if t.get("desc") else "")
+    return (f'<li class="tal-t"{" tabindex=0" if tip else ""}>{ic}<span class="tal-n">{e(t["name"])}</span>'
+            f'<span class="tal-r">Rank {t["rank"]}</span>{tip}</li>')
+
+
+def talent_group(m):
+    """Talenty pod panenkou jako na Armory: rozdělení bodů a karta za každý strom s body (ikona, název, body, hlavní
+    spec zeleně); seznam talentů s ranky a tooltipy se rozbalí na klik. Z Armory zálohy jsou jen stromy bez talentů."""
+    trees = tree_points(m)
+    free = unspent_points(m)
+    if not any(p for _, p in trees) and not free:
+        return ""
+    split = " / ".join(str(p) for _, p in trees)
+    talents, icons = m.get("talents") or {}, m.get("tree_icons") or {}
+    cards, lists = [], []
+    for tree, points in trees:
+        if not points:
+            continue
+        ic = f'<img src="{e(icons[tree])}" alt="">' if icons.get(tree) else ""
+        main = '<small class="tal-main">Hlavní spec</small>' if tree == m.get("spec") else ""
+        cards.append(f'<span class="tal-spec">{ic}<span>{main}<b>{e(tree)}</b>'
+                     f'<small>{points} {points_word(points)}</small></span></span>')
+        rows = "".join(talent_row(t) for t in talents.get(tree) or [])
+        if rows:
+            lists.append(f'<h5>{e(tree)}</h5><ul>{rows}</ul>')
+    free_line = f'<span class="tal-free">Nerozdané body <b>{free}</b></span>' if free else ""
+    head = (f'<h4>Talenty <span class="tal-split">{split}</span>{"<span class=tal-more>talenty</span>" if lists else ""}</h4>'
+            f'<span class="tal-cards">{"".join(cards)}</span>{free_line}')
+    if not lists:
+        return f'<div class="st-group tal">{head}</div>'
+    return (f'<details class="st-group tal"><summary>{head}</summary>'
+            f'<div class="tal-lists">{"".join(lists)}</div></details>')
+
+
 def sheet_side(m):
     gi = gear_info(m) if "gear" in m else None
     bits = []
@@ -1724,7 +1809,7 @@ def sheet(m, today, group=()):
   </header>
   {char_tabs(m, group)}
   {xp_bar(m, big=True)}
-  <div class="sheet-body">{doll(m)}{sheet_side(m)}</div>
+  <div class="sheet-body"><div class="sheet-left">{doll(m)}{talent_group(m)}</div>{sheet_side(m)}</div>
   <p class="updated">{e(m["updated_label"])}: {days_ago(m.get("updated"), today)}</p>
 </article>'''
 
@@ -3126,6 +3211,30 @@ cursor:pointer;flex:none;line-height:1}.sheet-close:hover{color:var(--text);bord
 .st-group ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .st-group li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted var(--line);padding:1px 0}
 .st-group li b{font-weight:600}
+.sheet-left{display:flex;flex-direction:column;gap:14px;min-width:0;align-self:start}.sheet-left>.doll{align-self:stretch}
+.tal h4{display:flex;align-items:baseline;gap:6px}.tal h4 .tal-split{color:var(--text);letter-spacing:.04em}
+.tal summary{list-style:none;cursor:pointer}.tal summary::-webkit-details-marker{display:none}
+.tal-more{margin-left:auto;color:var(--gold);text-transform:none;letter-spacing:0;font-size:12px}.tal-more::after{content:" ▾"}
+.tal[open] .tal-more::after{content:" ▴"}
+.tal-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.tal-spec{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.tal summary:hover .tal-spec{border-color:#6b5420}
+.tal-spec img{width:30px;height:30px;border-radius:4px;border:1px solid #000}
+.tal-spec>span{display:flex;flex-direction:column;line-height:1.2;min-width:0}.tal-spec b{font-size:13px;color:#ffd100;font-weight:600}
+.tal-spec small{color:var(--muted);font-size:11px}.tal-spec .tal-main{color:#1eff00;text-transform:uppercase;letter-spacing:.06em;font-size:9px}
+.tal-free{display:block;margin-top:6px;color:var(--gold);font-size:13px}
+.tal-lists h5{margin:10px 0 3px;font:600 10px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.tal-lists ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:3px 16px}
+.tal .tal-t{position:relative;display:flex;align-items:center;gap:8px;border:0;padding:1px 0;justify-content:flex-start;font-size:13px}
+.tal-t img,.tal-noic{width:20px;height:20px;border-radius:3px;border:1px solid #000;flex:none;background:#000}
+.tal-n{color:#ffd100;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tal-r{color:var(--muted);font-size:12px;white-space:nowrap}
+.tal-t[tabindex]{cursor:help;outline:0}.tal-t[tabindex]:hover .tal-n,.tal-t:focus .tal-n{color:#fff}
+.tal-tt{display:none;position:absolute;left:0;right:0;top:100%;z-index:5;margin-top:2px;padding:10px 12px;
+background:#0b0906;border:1px solid #4a3d30;border-radius:6px;box-shadow:0 6px 18px #000c;color:var(--text);font-size:12px;line-height:1.45}
+.tal-tt-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}.tal-tt-h img,.tal-tt-h .tal-noic{width:32px;height:32px}.tal-tt-h b{font-size:13px}
+.tal-tt small{display:block;color:var(--muted);margin-bottom:4px}
+.tal-t:hover .tal-tt,.tal-t:focus .tal-tt{display:block}
+.tal-free{margin:4px 0 0;color:var(--gold)}
 .st-body ul{grid-template-columns:1fr 1fr;column-gap:14px}.st-body h5{margin:6px 0 1px;font:600 10px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);opacity:.75}.st-body li span{color:var(--muted)}.st-body li b{white-space:nowrap}.st-body .st-main b{color:var(--gold)}.st-body small{font-size:10px}.st-bonus{color:var(--ok);font-weight:600}.st-malus{color:var(--bad);font-weight:600}
 .st-sick{margin:0;padding:8px 10px;border:1px solid #6b2a24;background:#3b1612;border-radius:10px;color:#ffb3a8}
 .sheet-alts{display:flex;flex-wrap:wrap;gap:6px}

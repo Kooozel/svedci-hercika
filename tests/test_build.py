@@ -555,6 +555,36 @@ class Sheet(unittest.TestCase):
         healthy = {k: (20, 30) for k in ("strength", "agility", "stamina", "intellect", "spirit")}
         self.assertFalse(build.sick({"cstats": healthy}))
 
+    def test_talents_show_spec_split_and_unspent_points(self):
+        m = {"class_slug": "priest", "level": 33, "spec": "Discipline",
+             "trees": [["Discipline", 16], ["Shadow Magic", 7]],
+             "tree_icons": {"Discipline": "disc.jpg"},
+             "talents": {"Discipline": [{"name": "Mental Strength", "rank": 3, "cast": "Passive", "icon": "ms.jpg",
+                                         "desc": "Increases your total Intellect by 6%."}]}}
+        html = build.talent_group(m)
+        self.assertIn('<h4>Talenty <span class="tal-split">16 / 0 / 7</span>', html)  # pořadí stromů jako ve hře
+        self.assertIn('<span class="tal-spec"><img src="disc.jpg" alt=""><span><small class="tal-main">Hlavní spec</small>'
+                      '<b>Discipline</b><small>16 bodů</small></span></span>', html)
+        self.assertTrue(html.startswith('<details class="st-group tal"><summary>'))  # talenty se rozbalí na klik
+        self.assertIn('<b>Shadow Magic</b><small>7 bodů</small>', html)
+        self.assertEqual(html.count("tal-main"), 1)
+        self.assertNotIn("<b>Holy</b>", html)  # prázdný strom jen v rozdělení
+        # řádek talentu s tooltipem pro aktuální rank
+        self.assertIn('<li class="tal-t" tabindex=0><img src="ms.jpg" alt="" loading="lazy">'
+                      '<span class="tal-n">Mental Strength</span><span class="tal-r">Rank 3</span>', html)
+        self.assertIn('<small>Rank 3 · Passive</small>Increases your total Intellect by 6%.</span></li>', html)
+        self.assertIn("Nerozdané body <b>1</b>", html)  # level 33 = 24 bodů
+
+    def test_talents_without_points_or_level(self):
+        self.assertEqual(build.unspent_points({"level": 34, "trees": [["Arcane", 25]]}), 0)
+        self.assertEqual(build.unspent_points({"level": 9, "trees": []}), 0)
+        self.assertEqual(build.talent_group({"class_slug": "mage", "level": 9}), "")
+        # Armory nemá jednotlivé talenty, rozdělení bodů ano
+        html = build.talent_group({"class_slug": "mage", "level": 34, "spec": "Arcane", "trees": [["Arcane", 25]]})
+        self.assertIn("25 / 0 / 0", html)
+        self.assertNotIn("<details", html)
+        self.assertEqual(build.points_word(1) + build.points_word(3) + build.points_word(5), "bodbodybodů")
+
     def test_gear_summary_is_numbers(self):
         def g(slot, lvl, q="UNCOMMON"):
             return {"slot": slot, "name": f"Kus {slot}", "quality": q, "level": lvl, "inv": "WEAPON", "id": 1}
