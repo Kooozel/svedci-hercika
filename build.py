@@ -1796,7 +1796,8 @@ def char_tabs(m, group):
 def sheet(m, today, group=()):
     """Karta postavy, která se otevře pod skupinovkou po kliknutí na postavu (na mobilu jako panel zespodu).
     group = všechny postavy hráče, mezi nimi se v kartě přepíná."""
-    spec = e(m["spec"]) if m["spec"] else ""
+    spec_icon = (m.get("tree_icons") or {}).get(m["spec"]) if m["spec"] else None
+    spec = (f'<img class="ic ic-cls" src="{e(spec_icon)}" alt="">' if spec_icon else "") + (e(m["spec"]) if m["spec"] else "")
     cls_icon = f'<img class="ic ic-cls" src="{e(m["class_icon"])}" alt="">' if m.get("class_icon") else ""
     return f'''<article class="sheet" id="char-{e(m["slug"])}" data-slug="{e(m["slug"])}" style="--cls:{cls_color(m)}" hidden>
   <header class="card-head">

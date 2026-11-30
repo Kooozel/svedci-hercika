@@ -889,6 +889,9 @@ class Alts(unittest.TestCase):
         self.assertIn('<nav class="sheet-alts" aria-label="Postavy hráče Kozel"><button type="button" data-open="a"', html)
         self.assertIn('<div class="sheet-dim" hidden></div>', html)
         self.assertNotIn("sheet-alts", build.sheet(chars[0], TODAY))  # jediná postava přepínač nemá
+        # ikona specu v hlavičce jako ikona classy
+        arcane = {**chars[0], "spec": "Arcane", "tree_icons": {"Arcane": "arc.jpg"}}
+        self.assertIn('· <img class="ic ic-cls" src="arc.jpg" alt="">Arcane', build.sheet(arcane, TODAY))
     def test_player_without_character_waits_on_free_slot(self):
         party = {"players": [{"name": "Kozel", "chars": ["a"]}, {"name": "Susak", "chars": []}]}
         self.assertEqual(build.roster(party), [["a"]])
