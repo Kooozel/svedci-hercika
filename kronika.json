@@ -32,18 +32,28 @@
    "titles": {
     "horaes-velký": {
      "emoji": "🎲",
-     "title": "Smolař večera",
-     "detail": "Needoval čtyřikrát, nejvýš hodil 18. Amulet nakonec stejně nosí."
+     "title": "Jednička",
+     "detail": "Needoval čtyřikrát: 1, 2, 9, 18. Amulet mu stejně skončil na krku."
     },
     "johnie-rotking": {
-     "emoji": "🎯",
-     "title": "Devadesát devět",
-     "detail": "Na helmu padla 99, odnesl čtyři modré."
+     "emoji": "🎒",
+     "title": "Plná torna",
+     "detail": "Na helmu hodil 99 a z Razorfenu odnesl čtyři modré, nejvíc z party."
     },
     "zrza-jegod": {
      "emoji": "🔫",
-     "title": "Hunter s puškou",
-     "detail": "Luk na hřebík, Quilboar Blaster do ruky."
+     "title": "Kulovnice",
+     "detail": "Luk vyměnil za pušku. Šípy už mu dojít nemůžou, teď můžou dojít kulky."
+    },
+    "kozel-mourningale": {
+     "emoji": "😂",
+     "title": "Veselý healer",
+     "detail": "Nikdo neumřel, tak se poprvé zasmál. /lol."
+    },
+    "cildac-velky": {
+     "emoji": "👯",
+     "title": "Svatebčan",
+     "detail": "Berylline Pads a Solid Gold Band, stejně jako Kozel s Horaesem."
     }
    }
   },
