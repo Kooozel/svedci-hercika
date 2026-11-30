@@ -2,6 +2,51 @@
  "_info": "Kronika výprav, nejnovější nahoře se řadí sám. Pole zápisu: date (RRRR-MM-DD), title, dungeon (nepovinné), party (slugy postav z party.json), text (seznam odstavců), facts (krátká čísla a fakta pod zápisem), titles (nepovinné: ruční tituly za ten večer, slug → emoji, title, detail; přebijí ty ze statistik, platí jen den po výpravě). Na hlavní stránce je jen první odstavec posledního zápisu, celý text je na kronika.html.",
  "entries": [
   {
+   "date": "2026-11-29",
+   "title": "Kniha ve stokách, ward nikde",
+   "dungeon": "City of Dalaran",
+   "party": [
+    "kozel-mourningale",
+    "zrza-jegod",
+    "johnie-rotking",
+    "horaes-velký",
+    "cildac-velky"
+   ],
+   "text": [
+    "Alterac, pod Dalaranem stoky a nahoře ve městě Shade of the Archmage. Šel k zemi a s ním dalších sedm bossů, ale lehli jsme si dvanáctkrát: Horaes, Zrza a Cilda po třech, Kozel dvě a Johnie jednu, takže tank tentokrát umíral nejmíň. Johnie +2 na 34, Horaes se Zrzou +1 na 34, Kozel +1 na 33 a Cilda +1 na 29.",
+    "Wipy byly dva a oba vlastní výroby. Hned na začátku jsme přeagrovali, to už známe z Wetlands: čtyři z pěti na zemi a Johnie mezitím stihl utéct z dungeonu ven. Podruhé dostal Johnie fear a priest mu nedal Fear Ward, takže tank odběhl a cestou naagroval další hromadu. Ta si pak přišla pro nás. Horaes strávil za večer na hřbitově přes devět minut, víc než kdokoli jiný.",
+    "Ve stokách jsme si vzali i tajného bosse Lyn the Ignored. Ignorovaný už není: Johnie si od něj odnesl Bonepile Gaze a rovnou ho nasadil. A Reliquary Mantle, která minule vystrnadila modrá ramena? Vydržela taky přesně jeden dungeon, teď jsou na řadě Battle Spaulders. Kůlna za želvou se plní.",
+    "Cilda rollnul need na Runemender's Seal, i když je to heal gear, vyhrál ji a pak ji poslušně odevzdal Kozlovi. Róbu si ale nechal, Violet Sorcerer's Robes vyfoukl Horaesovi. Horaes si to vybral na drahokamech, oba vyhrál proti Johniemu, a s Kozlem mají zase stejný prsten, takže chodí v páru jak minule. Zrza s Cildou odešli domů s Resurrection Sickness. Na zdraví!"
+   ],
+   "facts": [
+    "Shade of the Archmage ⚰️",
+    "Lyn the Ignored: tajný boss 📖",
+    "+6 levelů",
+    "12 smrtí, 2 wipy",
+    "Johnie: z wipu utekl ven 🏃",
+    "Fear bez wardu, další hromada 😱",
+    "Cilda: rollnul a odevzdal 🤝",
+    "Johnie: ramena zase na jeden dungeon 🎁"
+   ],
+   "titles": {
+    "johnie-rotking": {
+     "emoji": "😱",
+     "title": "Bez Fear Wardu",
+     "detail": "Jednou z wipu utekl ven, podruhé ho fear zavedl do další hromady."
+    },
+    "cildac-velky": {
+     "emoji": "🤝",
+     "title": "Poctivý nálezce",
+     "detail": "Rollnul na heal pečeť, vyhrál a poslušně ji odevzdal Kozlovi."
+    },
+    "horaes-velký": {
+     "emoji": "👻",
+     "title": "Stálý host hřbitova",
+     "detail": "Tři smrti za jeden dungeon, nejvíc času mrtvý z celé party."
+    }
+   }
+  },
+  {
    "date": "2026-11-24",
    "title": "Do trávy se nechodí",
    "dungeon": "Excavation Site: Wetlands",

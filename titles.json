@@ -11,7 +11,8 @@
   "Resurrected by priests": {"emoji": "👼", "min": 1, "bonus": 0.8, "forms": ["{n}× oživen", "{n}× oživen", "{n}× oživen"], "titles": [
    {"name": "Lazar", "line": "{v} priestem. Vstaň a choď."},
    {"name": "Věčný návrat", "line": "{v} priestem. Healer už si vede čárky."},
-   {"name": "Zachráněná duše", "line": "{v} priestem. Poděkování v podobě piva se nosí."}
+   {"name": "Zachráněná duše", "line": "{v} priestem. Poděkování v podobě piva se nosí."},
+   {"name": "Druhá šance", "line": "{v} priestem. Healer to aspoň dohnal."}
   ]},
   "Resurrected by soulstones": {"emoji": "🪨", "min": 1, "bonus": 0.85, "forms": ["{n}× ze soulstonu", "{n}× ze soulstonu", "{n}× ze soulstonu"], "titles": [
    {"name": "Vstal z kamene", "line": "{v}. Warlock si to připíše na účet."},
@@ -134,7 +135,8 @@
   ]},
   "Redeemed by paladins": {"emoji": "✨", "min": 1, "bonus": 0.7, "forms": ["{n}× zvednut paladinem", "{n}× zvednut paladinem", "{n}× zvednut paladinem"], "titles": [
    {"name": "Zachráněná duše", "line": "{v}. Světlo má slabost pro hrdiny."},
-   {"name": "Lazar", "line": "{v}. Spirit healer zůstal bez kšeftu."}
+   {"name": "Lazar", "line": "{v}. Spirit healer zůstal bez kšeftu."},
+   {"name": "Ruka Světla", "line": "{v}. Paladin umí i jiné tlačítko než útok."}
   ]},
   "Elixirs consumed": {"emoji": "🧴", "min": 1, "bonus": 0.3, "forms": ["{n} elixír", "{n} elixíry", "{n} elixírů"], "titles": [
    {"name": "Pokusný králík", "line": "{v}. Zelené bublinky, prý to pomáhá."},
@@ -147,7 +149,8 @@
   "Fish caught": {"emoji": "🐟", "min": 1, "bonus": 0.5, "forms": ["{n} ryba", "{n} ryby", "{n} ryb"], "titles": [
    {"name": "Rybář", "line": "{v}. Nikdo neví, kdy na to měl čas."},
    {"name": "Zenový rybář", "line": "{v}. Zatímco ostatní čekali na respawn."},
-   {"name": "Vánoční kapr", "line": "{v}. Do Vánoc to ještě natrénuje."}
+   {"name": "Vánoční kapr", "line": "{v}. Do Vánoc to ještě natrénuje."},
+   {"name": "Prut v ruce", "line": "{v}. Ryby aspoň nemají aggro."}
   ]},
   "Deaths from drowning": {"emoji": "🫧", "min": 1, "bonus": 0.95, "forms": ["{n}× se utopil", "{n}× se utopil", "{n}× se utopil"], "titles": [
    {"name": "Kamarád murloců", "line": "{v}. Mrglglgl!"},
@@ -173,7 +176,8 @@
   "Total deaths from other players": {"emoji": "🗡️", "min": 1, "bonus": 1.0, "forms": ["{n}× zabit hráčem", "{n}× zabit hráčem", "{n}× zabit hráčem"], "titles": [
    {"name": "Oběť Aliance", "line": "{v}. Pomsta bude sladká."},
    {"name": "Mučedník Hordy", "line": "{v}. Lok'tar ogar, i v hrobě."},
-   {"name": "Terč", "line": "{v}. Někdo z Aliance má dobrý den."}
+   {"name": "Terč", "line": "{v}. Někdo z Aliance má dobrý den."},
+   {"name": "Pozdrav od Aliance", "line": "{v}. Neodpověděl, byl zrovna mrtvý."}
   ]},
   "Rebirthed by druids": {"emoji": "🌱", "min": 1, "bonus": 0.8, "forms": ["{n}× zvednut druidem", "{n}× zvednut druidem", "{n}× zvednut druidem"], "titles": [
    {"name": "Zpátky ze záhonu", "line": "{v}. Druid zalil a on vyrostl."},
@@ -215,6 +219,24 @@
   "Archmage Arugal kills (Shadowfang Keep)": {"emoji": "🐺", "min": 1, "bonus": 0.5, "forms": ["{n}× Arugal", "{n}× Arugal", "{n}× Arugal"], "titles": [
    {"name": "Lovec vlkodlaků", "line": "{v}. „Jsem tvým nejhorším snem“ už neplatí."},
    {"name": "Konec pro arcimága", "line": "{v}. Teleport mu tentokrát nepomohl."}
+  ]},
+  "Lyn the Ignored Kills (City of Dalaran)": {"emoji": "📖", "min": 1, "bonus": 0.6, "forms": ["{n}× Lyn", "{n}× Lyn", "{n}× Lyn"], "titles": [
+   {"name": "Čtenář", "line": "{v}. Knížka z Arugalova stolu se vyplatila."},
+   {"name": "Konec ignorování", "line": "{v}. Konečně si ho někdo všiml."},
+   {"name": "Tajný host", "line": "{v}. Do dalaranských stok nejen kvůli arcimágovi."}
+  ]},
+  "Shade of the Archmage Kills (City of Dalaran)": {"emoji": "🔮", "min": 1, "bonus": 0.5, "forms": ["{n}× Shade of the Archmage", "{n}× Shade of the Archmage", "{n}× Shade of the Archmage"], "titles": [
+   {"name": "Vymítač", "line": "{v}. Arcimág teď straší jinde."},
+   {"name": "Fialové ticho", "line": "{v}. V Dalaranu je zase klid."},
+   {"name": "Imunní na arcane", "line": "{v}. Na nás ale ne."}
+  ]},
+  "Charlga Razorflank kills (Razorfen Kraul)": {"emoji": "🐗", "min": 1, "bonus": 0.5, "forms": ["{n}× Charlga", "{n}× Charlga", "{n}× Charlga"], "titles": [
+   {"name": "Konec věštkyně", "line": "{v}. Razorfen má o čarodějnici míň."},
+   {"name": "Ostnatá cesta", "line": "{v}. Trní Razorfenu prošlo až na konec."}
+  ]},
+  "Duels lost": {"emoji": "⚔️", "min": 1, "bonus": 0.6, "forms": ["{n} prohraný duel", "{n} prohrané duely", "{n} prohraných duelů"], "titles": [
+   {"name": "Sportovec", "line": "{v}. Hlavně že se zúčastnil."},
+   {"name": "Gentleman", "line": "{v}. Nechal vyhrát, prý schválně."}
   ]},
   "Aku'mai kills (Blackfathom Deeps)": {"emoji": "🐉", "min": 1, "bonus": 0.5, "forms": ["{n}× Aku'mai", "{n}× Aku'mai", "{n}× Aku'mai"], "titles": [
    {"name": "Krotitel hydry", "line": "{v}. Čtyři brazíry, čtyři vlny, jedna hydra."},
