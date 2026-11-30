@@ -1720,6 +1720,16 @@
 "req": 0,
 "sub": "Miscellaneous"
 },
+"4339": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132894.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 45,
+"name": "Bolt of Mageweave",
+"quality": "COMMON",
+"req": 0,
+"sub": "Cloth"
+},
 "4343": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134586.jpg",
 "inv": "LEGS",
@@ -1836,6 +1846,16 @@
 "kind": "Container",
 "level": 15,
 "name": "Red Woolen Bag",
+"quality": "COMMON",
+"req": 0,
+"sub": "Bag"
+},
+"5765": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133629.jpg",
+"inv": "BAG",
+"kind": "Container",
+"level": 25,
+"name": "Black Silk Pack",
 "quality": "COMMON",
 "req": 0,
 "sub": "Bag"
@@ -2158,6 +2178,16 @@
 "name": "Silk Headband",
 "quality": "UNCOMMON",
 "req": 27,
+"sub": "Cloth"
+},
+"7058": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135008.jpg",
+"inv": "CHEST",
+"kind": "Armor",
+"level": 37,
+"name": "Crimson Silk Vest",
+"quality": "UNCOMMON",
+"req": 32,
 "sub": "Cloth"
 },
 "7071": {
@@ -3483,6 +3513,16 @@
 ]
 ]
 },
+"2377": {
+"item": 4339,
+"name": "Bolt of Mageweave",
+"reagents": [
+[
+4338,
+5
+]
+]
+},
 "2378": {
 "item": 4307,
 "name": "Heavy Linen Gloves",
@@ -3824,6 +3864,24 @@
 [
 3182,
 2
+]
+]
+},
+"4024": {
+"item": 5765,
+"name": "Black Silk Pack",
+"reagents": [
+[
+4305,
+6
+],
+[
+2325,
+1
+],
+[
+2321,
+4
 ]
 ]
 },
@@ -4478,6 +4536,24 @@
 [
 4305,
 3
+],
+[
+2321,
+2
+]
+]
+},
+"4872": {
+"item": 7058,
+"name": "Crimson Silk Vest",
+"reagents": [
+[
+4305,
+4
+],
+[
+2604,
+2
 ],
 [
 2321,
@@ -8697,6 +8773,14 @@
 "ARMOR": 36,
 "SPELL_POWER": 9,
 "STAMINA": 8
+}
+},
+"7058": {
+"v": 2,
+"values": {
+"ARMOR": 49,
+"INTELLECT": 10,
+"SPELL_POWER": 12
 }
 },
 "7276": {
