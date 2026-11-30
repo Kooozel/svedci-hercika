@@ -238,6 +238,11 @@
    {"name": "Sportovec", "line": "{v}. Hlavně že se zúčastnil."},
    {"name": "Gentleman", "line": "{v}. Nechal vyhrát, prý schválně."}
   ]},
+  "Total times LOL'd": {"emoji": "😂", "min": 1, "bonus": 0.7, "forms": ["{n}× /lol", "{n}× /lol", "{n}× /lol"], "titles": [
+   {"name": "Bavič", "line": "{v}. Někdo to vtipné být musel."},
+   {"name": "Smíšek", "line": "{v}. Azeroth slyšel, jak se směje."},
+   {"name": "Konečně úsměv", "line": "{v}. Zapsáno do statistik, ať se neztratí."}
+  ]},
   "Aku'mai kills (Blackfathom Deeps)": {"emoji": "🐉", "min": 1, "bonus": 0.5, "forms": ["{n}× Aku'mai", "{n}× Aku'mai", "{n}× Aku'mai"], "titles": [
    {"name": "Krotitel hydry", "line": "{v}. Čtyři brazíry, čtyři vlny, jedna hydra."},
    {"name": "Potápěč", "line": "{v}. Na samém dně a zase zpátky."},

@@ -2,6 +2,52 @@
  "_info": "Kronika výprav, nejnovější nahoře se řadí sám. Pole zápisu: date (RRRR-MM-DD), title, dungeon (nepovinné), party (slugy postav z party.json), text (seznam odstavců), facts (krátká čísla a fakta pod zápisem), titles (nepovinné: ruční tituly za ten večer, slug → emoji, title, detail; přebijí ty ze statistik, platí jen den po výpravě). Na hlavní stránce je jen první odstavec posledního zápisu, celý text je na kronika.html.",
  "entries": [
   {
+   "date": "2026-11-30",
+   "title": "Nula na hřbitově, jednička v kostkách",
+   "dungeon": "Razorfen Kraul",
+   "party": [
+    "kozel-mourningale",
+    "zrza-jegod",
+    "johnie-rotking",
+    "horaes-velký",
+    "cildac-velky"
+   ],
+   "text": [
+    "Barrens, trnité bludiště Razorfenu a na jeho konci Charlga Razorflank. Šla k zemi a s ní dalších pět bossů, a tentokrát bez jediné smrti. Nula. Žádný wipe, žádný běh od hřbitova, poprvé v kronice. Zrza a Horaes +1 na 35, Kozel +1 na 34 a Cilda +1 na 30.",
+    "Zato Horaes to měl večer v kostkách. Needoval čtyřikrát a hodil 1, 2, 9 a 18. Stygian Bone Amulet vyhrál Johnie s 27 proti Horaesově jedničce, a teď ten amulet nosí Horaes. Swinetusk Shank si odnesl Cilda s desítkou, Horaes měl dvojku.",
+    "Johnie zato hodil 99 na Tusken Helm a odnesl čtyři modré: helmu, Thornspike, amulet a Heart of Agamaggan. Bonepile Gaze z Dalaranu vydržel přesně jeden dungeon, Johnie má zase Wolfsbane a na nohou Manascale Treads, taky z Dalaranu.",
+    "A Zrza? Greed desetkrát, kronika to už nepočítá jako zprávu. Luk pověsil na hřebík a střílí z Quilboar Blasteru, na ramenou má Unstable Crystalline Shoulderpads a v ruce Felbough Arm, který v Dalaranu padl Johniemu. Kozel vyhrál Death Speaker Robes proti Cildovi a Berylline Pads mají teď na ramenou hned tři: Kozel, Horaes a Cilda. Cilda k tomu nosí Solid Gold Band jako ti dva, takže parta ze svatby má nového člena. Kozel taky dvakrát spadl, přežil, a podle statistik dal poprvé v životě /lol. Na zdraví!"
+   ],
+   "facts": [
+    "Charlga Razorflank ⚰️",
+    "6 bossů",
+    "0 smrtí 🎉",
+    "+4 levely",
+    "Horaes: hody 1, 2, 9, 18 🎲",
+    "Johnie: 99 na helmu 🎯",
+    "Zrza: luk za pušku 🔫",
+    "Berylline Pads: tři kusy 👯",
+    "Kozel: první /lol 😂"
+   ],
+   "titles": {
+    "horaes-velký": {
+     "emoji": "🎲",
+     "title": "Smolař večera",
+     "detail": "Needoval čtyřikrát, nejvýš hodil 18. Amulet nakonec stejně nosí."
+    },
+    "johnie-rotking": {
+     "emoji": "🎯",
+     "title": "Devadesát devět",
+     "detail": "Na helmu padla 99, odnesl čtyři modré."
+    },
+    "zrza-jegod": {
+     "emoji": "🔫",
+     "title": "Hunter s puškou",
+     "detail": "Luk na hřebík, Quilboar Blaster do ruky."
+    }
+   }
+  },
+  {
    "date": "2026-11-29",
    "title": "Kniha ve stokách, ward nikde",
    "dungeon": "City of Dalaran",

@@ -2,7 +2,6 @@
   "title": "Svědci Herčíka",
   "region": "eu",
   "size": 6,
-  "next": "Razorfen Kraul",
   "site_url": "https://kooozel.github.io/svedci-hercika/",
   "players": [
     {"name": "Kozel", "mark": "star", "chars": ["kozel-mourningale"]},
