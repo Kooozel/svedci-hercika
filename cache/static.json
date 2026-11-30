@@ -160,6 +160,16 @@
 "req": 1,
 "sub": "Potions"
 },
+"1206": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134105.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 25,
+"name": "Moss Agate",
+"quality": "UNCOMMON",
+"req": 0,
+"sub": "Other"
+},
 "1210": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134074.jpg",
 "inv": "NON_EQUIP",
@@ -190,6 +200,16 @@
 "req": 0,
 "sub": "Bandages"
 },
+"1529": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134134.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 35,
+"name": "Jade",
+"quality": "UNCOMMON",
+"req": 0,
+"sub": "Other"
+},
 "15869": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134237.jpg",
 "inv": "NON_EQUIP",
@@ -209,6 +229,16 @@
 "quality": "UNCOMMON",
 "req": 0,
 "sub": "Other"
+},
+"18294": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134716.jpg",
+"inv": "NON_EQUIP",
+"kind": "Consumable",
+"level": 45,
+"name": "Draught of Greater Water Breathing",
+"quality": "COMMON",
+"req": 35,
+"sub": "Elixirs"
 },
 "20744": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134711.jpg",
@@ -480,6 +510,26 @@
 "req": 0,
 "sub": "Other"
 },
+"249431": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/237062.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 60,
+"name": "Viridian Dye",
+"quality": "UNCOMMON",
+"req": 0,
+"sub": "Other"
+},
+"249867": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132802.jpg",
+"inv": "NON_EQUIP",
+"kind": "Consumable",
+"level": 25,
+"name": "Root Tea",
+"quality": "COMMON",
+"req": 15,
+"sub": "Food & Drink"
+},
 "250077": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/1387662.jpg",
 "inv": "NON_EQUIP",
@@ -696,6 +746,16 @@
 "kind": "Trade Goods",
 "level": 16,
 "name": "Simple Poultice",
+"quality": "COMMON",
+"req": 0,
+"sub": "Other"
+},
+"255720": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133675.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 21,
+"name": "Woolen Tourniquet",
 "quality": "COMMON",
 "req": 0,
 "sub": "Other"
@@ -1430,6 +1490,16 @@
 "req": 28,
 "sub": "Mail"
 },
+"3844": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132624.jpg",
+"inv": "CHEST",
+"kind": "Armor",
+"level": 36,
+"name": "Green Iron Hauberk",
+"quality": "RARE",
+"req": 31,
+"sub": "Mail"
+},
 "3859": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133234.jpg",
 "inv": "NON_EQUIP",
@@ -1518,6 +1588,16 @@
 "name": "Fine Leather Belt",
 "quality": "UNCOMMON",
 "req": 11,
+"sub": "Leather"
+},
+"4255": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132723.jpg",
+"inv": "CHEST",
+"kind": "Armor",
+"level": 31,
+"name": "Green Leather Armor",
+"quality": "UNCOMMON",
+"req": 26,
 "sub": "Leather"
 },
 "4305": {
@@ -1960,6 +2040,26 @@
 "req": 0,
 "sub": "Miscellaneous"
 },
+"6450": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133671.jpg",
+"inv": "NON_EQUIP",
+"kind": "Consumable",
+"level": 1,
+"name": "Silk Bandage",
+"quality": "COMMON",
+"req": 0,
+"sub": "Bandages"
+},
+"6451": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133672.jpg",
+"inv": "NON_EQUIP",
+"kind": "Consumable",
+"level": 1,
+"name": "Heavy Silk Bandage",
+"quality": "COMMON",
+"req": 0,
+"sub": "Bandages"
+},
 "6452": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134437.jpg",
 "inv": "NON_EQUIP",
@@ -2236,6 +2336,24 @@
 ],
 [
 3486,
+1
+]
+]
+},
+"12322": {
+"item": 18294,
+"name": "Draught of Greater Water Breathing",
+"reagents": [
+[
+7972,
+1
+],
+[
+8831,
+2
+],
+[
+8925,
 1
 ]
 ]
@@ -3071,6 +3189,32 @@
 ],
 [
 2605,
+1
+]
+]
+},
+"2000": {
+"item": 3844,
+"name": "Green Iron Hauberk",
+"reagents": [
+[
+3575,
+20
+],
+[
+3486,
+4
+],
+[
+1529,
+2
+],
+[
+1206,
+2
+],
+[
+4255,
 1
 ]
 ]
@@ -4190,6 +4334,26 @@
 ]
 ]
 },
+"4414": {
+"item": 6450,
+"name": "Silk Bandage",
+"reagents": [
+[
+4306,
+1
+]
+]
+},
+"4415": {
+"item": 6451,
+"name": "Heavy Silk Bandage",
+"reagents": [
+[
+4306,
+2
+]
+]
+},
 "4417": {
 "item": 6452,
 "name": "Anti-Venom",
@@ -4773,6 +4937,20 @@
 ]
 ]
 },
+"54455": {
+"item": 249431,
+"name": "Viridian Dye",
+"reagents": [
+[
+249274,
+2
+],
+[
+8925,
+1
+]
+]
+},
 "54456": {
 "item": 249410,
 "name": "Sulfuric Acid",
@@ -4784,6 +4962,20 @@
 [
 3371,
 1
+]
+]
+},
+"54475": {
+"item": 249867,
+"name": "Root Tea",
+"reagents": [
+[
+1205,
+1
+],
+[
+3357,
+2
 ]
 ]
 },
@@ -5185,6 +5377,20 @@
 ]
 ]
 },
+"55743": {
+"item": 255720,
+"name": "Woolen Tourniquet",
+"reagents": [
+[
+2592,
+2
+],
+[
+2321,
+2
+]
+]
+},
 "55747": {
 "item": 255716,
 "name": "Simple Poultice",
@@ -5444,6 +5650,20 @@
 "reagents": [
 [
 11082,
+1
+]
+]
+},
+"7499": {
+"item": null,
+"name": "Enchant Gloves - Fishing",
+"reagents": [
+[
+11083,
+1
+],
+[
+6370,
 1
 ]
 ]
@@ -7612,6 +7832,14 @@
 "ARMOR": 91,
 "STAMINA": 5,
 "STRENGTH": 4
+}
+},
+"3844": {
+"v": 2,
+"values": {
+"ARMOR": 358,
+"STAMINA": 11,
+"STRENGTH": 7
 }
 },
 "4197": {
