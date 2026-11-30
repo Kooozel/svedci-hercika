@@ -2482,7 +2482,7 @@ def ready_section(checks, members, best=None):
     # jeden výběr dungeonu, skupiny podle vybrané postavy skládá stránka; odehrané až za těmi před námi, obojí podle min. levelu
     order = sorted(enumerate(checks), key=lambda x: (bool(x[1].get("past")), x[1]["min"]))
     opts = "".join(
-        f'<option value="{i}" data-title="{e(c["title"])}"{" data-past=1" if c.get("past") else ""} '
+        f'<option value="{i}" data-title="{e(c["title"])}"{" data-past=1" if c.get("past") else ""}{" data-best=1" if c.get("best") else ""} '
         f'data-fit="{e(" ".join(m["slug"] for m in members if c["min"] <= m.get("level", 0) <= c["max"]))}">'
         f'{e(check_label(c))} · {c["min"]}–{c["max"]}</option>' for i, c in order)
     players = {}
@@ -3490,6 +3490,7 @@ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!colMenu.hidden)colMenu.hi
 const panels=[...document.querySelectorAll('.rc')];
 const sel=document.querySelector('.rc-sel select');
 const selOpts=sel?[...sel.options]:[];
+const bestOpt=selOpts.find(o=>o.dataset.best!==undefined);
 const lootBox=document.getElementById('loot'),lootBtn=document.querySelector('.loot-all');
 let viewer='',lootAll=false;
 const words=s=>(s||'').split(' ').filter(Boolean);
@@ -3520,7 +3521,8 @@ function syncCraft(){const mine=[...document.querySelectorAll('.craft-for')];min
   const nm=NAMES[viewer];none.querySelector('.craft-who').textContent=nm?nm[6]:'tuhle'}
 function pick(i){panels.forEach(a=>a.hidden=a.id!=='rc-'+i);if(sel)sel.value=String(i);
   const t=selOpts.find(o=>o.value==i);
-  try{if(t)localStorage.setItem('rc-pick',t.dataset.title)}catch(e){}
+  // výběr platí jen pro současnou příští výpravu, po jejím odehrání se zapomene
+  try{if(t){localStorage.setItem('rc-pick',t.dataset.title);localStorage.setItem('rc-best',bestOpt?bestOpt.dataset.title:'')}}catch(e){}
   syncLoot()}
 function fitJump(slug){const rc=panels.find(a=>!a.hidden);if(!slug||(rc&&words(rc.dataset.fit).includes(slug)))return;
   const to=panels.find(a=>words(a.dataset.fit).includes(slug));if(to)pick(+to.id.slice(3))}
@@ -3579,8 +3581,9 @@ document.querySelectorAll('.ah-old-btn').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('.ah-more').forEach(b=>b.addEventListener('click',()=>{const t=b.previousElementSibling.querySelector('.ahead'),
   on=t.classList.toggle('ah-open');b.textContent=on?'méně dungeonů ▴':'další dungeony ('+b.dataset.n+') ▾'}));
 if(sel)sel.addEventListener('change',()=>pick(+sel.value));
-{let p='',m='',saved=null;try{m=localStorage.getItem('me')||'';p=localStorage.getItem('player')||OWNER[m]||'';saved=localStorage.getItem('rc-pick')}catch(e){}
-  me(OWNER[m]&&OWNER[m]===p?m:MAINS[p]||'');const o=selOpts.find(o=>o.dataset.title===saved);if(o)pick(+o.value);fitJump(viewer)}
+{let p='',m='',saved=null;try{m=localStorage.getItem('me')||'';p=localStorage.getItem('player')||OWNER[m]||'';
+  if(localStorage.getItem('rc-best')===(bestOpt?bestOpt.dataset.title:''))saved=localStorage.getItem('rc-pick')}catch(e){}
+  me(OWNER[m]&&OWNER[m]===p?m:MAINS[p]||'');const o=selOpts.find(o=>o.dataset.title===saved)||bestOpt;if(o)pick(+o.value);fitJump(viewer)}
 const pcs=[...document.querySelectorAll('.pc[data-slug]')];
 const hasSheet=s=>[...document.querySelectorAll('.sheet')].some(x=>x.dataset.slug===s);
 let openNow='';

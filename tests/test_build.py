@@ -525,6 +525,9 @@ class Dungeons(unittest.TestCase):
         self.assertEqual(checks[1]["quests"][0]["status"], {"a": "done", "alt": "missing"})  # i když ho nikdo nemá
         html = build.ready_section(checks, [member("a", level=25), member("alt", level=14)])
         self.assertIn('data-past=1', html)
+        # příští výprava je v seznamu označená, zapamatovaný výběr platí jen pro ni
+        self.assertIn('data-title="New" data-best=1', html)
+        self.assertNotIn('data-title="Old" data-best', html)
         self.assertIn('data-fit="alt"', html)  # do RFC se vejde jen alt
         self.assertNotIn("odehrál", build.ready_box(checks[1], [member("a"), member("alt")], 1))  # alt o tom nic neví
 
