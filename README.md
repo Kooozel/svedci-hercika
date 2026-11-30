@@ -80,6 +80,19 @@ Data se berou z oficiálního Blizzard API (záloha: veřejná Armory), stránka
   celá kronika je na `kronika.html`. Píše se ručně (s Claudem) po výpravě. Zápis může mít `titles`
   (slug → `emoji`, `title`, `detail`): ruční tituly za ten večer, třeba za špatný zeppelin, které přebijí ty ze statistik.
   Platí jen první den po výpravě.
+- **Záznam výpravy (addon):** `addon/SvedciKronika` patří do `Interface/AddOns` ve WoW. Stačí ho mít jednomu člověku z party.
+  V instanci sám zapisuje bosse (`ENCOUNTER_END`), loot a rolly z loot chatu (anglický klient), smrti a oživení party
+  (jednou za sekundu kontroluje, kdo je mrtvý; oživení rozliší na res na místě a běh od hřbitova, kdo rezzl ale neví),
+  souboje (vlastní combat stav) a levely celé party (taky pollováním). Když zapisovatel umře a běží od hřbitova mimo
+  instanci, zápis běží dál a končí, až se vrátí, nebo když je venku zase živý. Mob u pullu je první nepřátelský target
+  v partě, tank napřed. Wipe počítá `runlog.py` podle času: aspoň 4 z 5 mrtví (u menší party všichni kromě jednoho,
+  nejméně tři) v řadě smrtí do minuty od sebe. Combat log a `Screenshot()` jsou ve Forever pro addony zakázané
+  (registrace hodí okno „addon zablokoval akci“), takže příčinu smrti, kdo pullnul ani rozbité CC addon nezná.
+  `/svedci` ukáže stav, `/svedci start` a `stop` zapisují ručně i mimo instanci (test); `/kronika` patří addonu WoWF.cz.
+  `/svedci log` jednou zkusí zapnout zápis combat logu do souboru (jako `/combatlog`); když to klient dovolí, addon ho
+  pak zapíná sám při každém vstupu do instance. Když ne, ukáže se okno o zablokované akci a zapíná se ručně `/combatlog`.
+  Zápis se uloží při logoutu nebo `/reload`, pak `python3 runlog.py <WTF>/Account/<ÚČET>/SavedVariables/SvedciKronika.lua`
+  udělá `runs/RRRR-MM-DD-dungeon.json`. Z toho se píše kronika.
 - **Denní historie:** první push nebo ruční běh dne (do 16:00) commitne `history/RRRR-MM-DD.json` se stavem hlavních postav a altů, kteří se od posledního snímku změnili
   (levely, XP, statistiky, výbava). Z rozdílu dvou dnů se pozná, co se ten večer stalo. Kvůli tomu má workflow
   právo zápisu do repozitáře, takže si před vlastním pushem udělej `git pull`.

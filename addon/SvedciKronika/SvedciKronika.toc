@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: Svědci Herčíka – Kronika
+## Notes: Zapisuje průběh dungeonu (smrti, wipy, pully, rozbité CC, bossové, loot) pro kroniku na webu.
+## Author: Kozel
+## Version: 0.2
+## SavedVariables: SvedciKronikaDB
+
+Core.lua

@@ -1,0 +1,307 @@
+{
+ "date": "2026-11-30",
+ "dungeon": "Razorfen Kraul",
+ "recorder": "kozel-mourningale",
+ "manual": false,
+ "minutes": 70,
+ "party": [
+  "cildac-velky",
+  "horaes-velký",
+  "johnie-rotking",
+  "kozel-mourningale",
+  "zrza-jegod"
+ ],
+ "deaths": [],
+ "deaths_by_player": {},
+ "killers": {},
+ "wipes": [],
+ "pulls": 96,
+ "pulls_by_player": {},
+ "deadly_pulls": [],
+ "cc_breaks": [],
+ "bosses": [
+  {
+   "t": "11:07",
+   "name": "Death Speaker Jargba"
+  },
+  {
+   "t": "14:34",
+   "name": "Aggem Thorncurse"
+  },
+  {
+   "t": "17:54",
+   "name": "Overlord Ramtusk"
+  },
+  {
+   "t": "24:08",
+   "name": "Roogug"
+  },
+  {
+   "t": "30:54",
+   "name": "Agathelos the Raging"
+  },
+  {
+   "t": "37:54",
+   "name": "Charlga Razorflank"
+  }
+ ],
+ "res": [],
+ "corpse_runs": {},
+ "dead_seconds": {},
+ "levels": [
+  {
+   "t": "52:33",
+   "who": "zrza-jegod",
+   "level": 35
+  },
+  {
+   "t": "70:04",
+   "who": "kozel-mourningale",
+   "level": 34
+  }
+ ],
+ "loot": [
+  {
+   "item": "Ridge Cleaver of Power",
+   "id": 15230,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "zrza-jegod",
+   "t": "2:42"
+  },
+  {
+   "item": "Death Speaker Robes",
+   "id": 6682,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "11:44"
+  },
+  {
+   "item": "Thornspike",
+   "id": 6681,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "14:47"
+  },
+  {
+   "item": "Tusken Helm",
+   "id": 6686,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "18:16"
+  },
+  {
+   "item": "Geomancer Headdress",
+   "id": 274155,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "zrza-jegod",
+   "t": "24:16"
+  },
+  {
+   "item": "Swinetusk Shank",
+   "id": 6691,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "cildac-velky",
+   "t": "31:10"
+  },
+  {
+   "item": "Waylaid Crate: Journeyman Fabrics",
+   "id": 248705,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "32:40"
+  },
+  {
+   "item": "Stygian Bone Amulet",
+   "id": 6695,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "34:29"
+  },
+  {
+   "item": "Heart of Agamaggan",
+   "id": 6694,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "38:00"
+  },
+  {
+   "item": "Waylaid Crate: Journeyman Parts",
+   "id": 248707,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "42:33"
+  },
+  {
+   "item": "Pattern: Guardian Armor",
+   "id": 4299,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "zrza-jegod",
+   "t": "43:37"
+  },
+  {
+   "item": "Dokebi Cord",
+   "id": 14578,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "zrza-jegod",
+   "t": "49:50"
+  },
+  {
+   "item": "Pyrite",
+   "id": 249391,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "55:04"
+  }
+ ],
+ "needs": [
+  {
+   "item": "Death Speaker Robes",
+   "id": 6682,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "kozel-mourningale",
+   "roll": "need",
+   "t": "11:32"
+  },
+  {
+   "item": "Death Speaker Robes",
+   "id": 6682,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "cildac-velky",
+   "roll": "need",
+   "t": "11:44"
+  },
+  {
+   "item": "Tusken Helm",
+   "id": 6686,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "17:58"
+  },
+  {
+   "item": "Geomancer Headdress",
+   "id": 274155,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "zrza-jegod",
+   "roll": "need",
+   "t": "24:16"
+  },
+  {
+   "item": "Swinetusk Shank",
+   "id": 6691,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "horaes-velký",
+   "roll": "need",
+   "t": "31:02"
+  },
+  {
+   "item": "Swinetusk Shank",
+   "id": 6691,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "cildac-velky",
+   "roll": "need",
+   "t": "31:10"
+  },
+  {
+   "item": "Waylaid Crate: Journeyman Fabrics",
+   "id": 248705,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "horaes-velký",
+   "roll": "need",
+   "t": "32:36"
+  },
+  {
+   "item": "Waylaid Crate: Journeyman Fabrics",
+   "id": 248705,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "32:37"
+  },
+  {
+   "item": "Waylaid Crate: Journeyman Fabrics",
+   "id": 248705,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "kozel-mourningale",
+   "roll": "need",
+   "t": "32:39"
+  },
+  {
+   "item": "Stygian Bone Amulet",
+   "id": 6695,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "horaes-velký",
+   "roll": "need",
+   "t": "34:11"
+  },
+  {
+   "item": "Stygian Bone Amulet",
+   "id": 6695,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "34:16"
+  },
+  {
+   "item": "Heart of Agamaggan",
+   "id": 6694,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "37:57"
+  },
+  {
+   "item": "Waylaid Crate: Journeyman Parts",
+   "id": 248707,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "42:30"
+  },
+  {
+   "item": "Waylaid Crate: Journeyman Parts",
+   "id": 248707,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "horaes-velký",
+   "roll": "need",
+   "t": "42:33"
+  },
+  {
+   "item": "Pattern: Guardian Armor",
+   "id": 4299,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "zrza-jegod",
+   "roll": "need",
+   "t": "43:32"
+  }
+ ],
+ "mobs": {}
+}

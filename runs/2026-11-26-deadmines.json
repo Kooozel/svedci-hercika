@@ -1,0 +1,444 @@
+{
+ "date": "2026-11-26",
+ "dungeon": "Deadmines",
+ "recorder": "kozel-mourningale",
+ "manual": false,
+ "minutes": 21,
+ "party": [
+  "cildac-velky",
+  "horaes-velký",
+  "johnie-rotking",
+  "kozel-mourningale",
+  "zrza-jegod"
+ ],
+ "deaths": [],
+ "deaths_by_player": {},
+ "killers": {},
+ "wipes": [],
+ "pulls": 0,
+ "pulls_by_player": {},
+ "deadly_pulls": [],
+ "cc_breaks": [],
+ "bosses": [
+  {
+   "t": "2:00",
+   "name": "Rhahk'Zor"
+  },
+  {
+   "t": "5:09",
+   "name": "Sneed"
+  },
+  {
+   "t": "9:59",
+   "name": "Gilnid"
+  },
+  {
+   "t": "15:03",
+   "name": "Mr. Smite"
+  },
+  {
+   "t": "19:10",
+   "name": "Edwin VanCleef"
+  },
+  {
+   "t": "19:27",
+   "name": "Captain Greenskin"
+  }
+ ],
+ "res": [],
+ "corpse_runs": {},
+ "dead_seconds": {},
+ "levels": [],
+ "loot": [
+  {
+   "item": "Shadowgem",
+   "id": 1210,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "1:11"
+  },
+  {
+   "item": "Ogre Loincloth",
+   "id": 273289,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "horaes-velký",
+   "t": "2:10"
+  },
+  {
+   "item": "Hunter's Muzzle Loader",
+   "id": 3040,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "horaes-velký",
+   "t": "2:11"
+  },
+  {
+   "item": "Shadowgem",
+   "id": 1210,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "4:16"
+  },
+  {
+   "item": "Buzz Saw",
+   "id": 1937,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "zrza-jegod",
+   "t": "5:18"
+  },
+  {
+   "item": "Gold-flecked Gloves",
+   "id": 5195,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "horaes-velký",
+   "t": "5:35"
+  },
+  {
+   "item": "Blueprint: Repair Bot",
+   "id": 273092,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "zrza-jegod",
+   "t": "5:42"
+  },
+  {
+   "item": "Blackened Defias Leggings",
+   "id": 10400,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "horaes-velký",
+   "t": "6:09"
+  },
+  {
+   "item": "Waylaid Crate: Apprentice Fabrics",
+   "id": 248702,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "horaes-velký",
+   "t": "6:44"
+  },
+  {
+   "item": "Gleaming Claymore of Healing",
+   "id": 15248,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "horaes-velký",
+   "t": "7:25"
+  },
+  {
+   "item": "Bandit Boots of the Monkey",
+   "id": 9776,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "8:37"
+  },
+  {
+   "item": "Goblin Screwdriver",
+   "id": 1936,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "zrza-jegod",
+   "t": "8:44"
+  },
+  {
+   "item": "Northern Shortsword of the Falcon",
+   "id": 2078,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "10:05"
+  },
+  {
+   "item": "Lavishly Jeweled Ring",
+   "id": 1156,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "cildac-velky",
+   "t": "10:06"
+  },
+  {
+   "item": "Northern Shortsword of Healing",
+   "id": 2078,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "10:51"
+  },
+  {
+   "item": "Soldier's Armor of the Monkey",
+   "id": 6545,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "10:52"
+  },
+  {
+   "item": "Moss Agate",
+   "id": 1206,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "13:02"
+  },
+  {
+   "item": "Seer's Fine Stein",
+   "id": 7608,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "horaes-velký",
+   "t": "13:16"
+  },
+  {
+   "item": "Hook Dagger of Magic",
+   "id": 3184,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "zrza-jegod",
+   "t": "14:28"
+  },
+  {
+   "item": "Forest Cloak",
+   "id": 4710,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "cildac-velky",
+   "t": "14:33"
+  },
+  {
+   "item": "Raider's Legguards of the Gorilla",
+   "id": 9789,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "14:35"
+  },
+  {
+   "item": "Smite's Mighty Hammer",
+   "id": 7230,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "15:09"
+  },
+  {
+   "item": "Hook Dagger of Spirit",
+   "id": 3184,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "16:47"
+  },
+  {
+   "item": "Shadowgem",
+   "id": 1210,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "18:20"
+  },
+  {
+   "item": "Burnished Cloak",
+   "id": 4695,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "18:28"
+  },
+  {
+   "item": "Cape of the Brotherhood",
+   "id": 5193,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "horaes-velký",
+   "t": "19:34"
+  },
+  {
+   "item": "Impaling Harpoon",
+   "id": 5200,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "19:38"
+  }
+ ],
+ "needs": [
+  {
+   "item": "Shadowgem",
+   "id": 1210,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "1:03"
+  },
+  {
+   "item": "Shadowgem",
+   "id": 1210,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "horaes-velký",
+   "roll": "need",
+   "t": "1:11"
+  },
+  {
+   "item": "Ogre Loincloth",
+   "id": 273289,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "horaes-velký",
+   "roll": "need",
+   "t": "2:06"
+  },
+  {
+   "item": "Hunter's Muzzle Loader",
+   "id": 3040,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "horaes-velký",
+   "roll": "need",
+   "t": "2:10"
+  },
+  {
+   "item": "Shadowgem",
+   "id": 1210,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "4:16"
+  },
+  {
+   "item": "Shadowgem",
+   "id": 1210,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "horaes-velký",
+   "roll": "need",
+   "t": "4:16"
+  },
+  {
+   "item": "Buzz Saw",
+   "id": 1937,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "zrza-jegod",
+   "roll": "need",
+   "t": "5:15"
+  },
+  {
+   "item": "Gold-flecked Gloves",
+   "id": 5195,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "horaes-velký",
+   "roll": "need",
+   "t": "5:25"
+  },
+  {
+   "item": "Blueprint: Repair Bot",
+   "id": 273092,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "zrza-jegod",
+   "roll": "need",
+   "t": "5:37"
+  },
+  {
+   "item": "Waylaid Crate: Apprentice Fabrics",
+   "id": 248702,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "horaes-velký",
+   "roll": "need",
+   "t": "6:41"
+  },
+  {
+   "item": "Waylaid Crate: Apprentice Fabrics",
+   "id": 248702,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "6:42"
+  },
+  {
+   "item": "Goblin Screwdriver",
+   "id": 1936,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "zrza-jegod",
+   "roll": "need",
+   "t": "8:44"
+  },
+  {
+   "item": "Lavishly Jeweled Ring",
+   "id": 1156,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "horaes-velký",
+   "roll": "need",
+   "t": "10:03"
+  },
+  {
+   "item": "Lavishly Jeweled Ring",
+   "id": 1156,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "cildac-velky",
+   "roll": "need",
+   "t": "10:06"
+  },
+  {
+   "item": "Moss Agate",
+   "id": 1206,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "horaes-velký",
+   "roll": "need",
+   "t": "12:59"
+  },
+  {
+   "item": "Moss Agate",
+   "id": 1206,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "13:01"
+  },
+  {
+   "item": "Seer's Fine Stein",
+   "id": 7608,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "horaes-velký",
+   "roll": "need",
+   "t": "13:15"
+  },
+  {
+   "item": "Forest Cloak",
+   "id": 4710,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "cildac-velky",
+   "roll": "need",
+   "t": "14:04"
+  },
+  {
+   "item": "Shadowgem",
+   "id": 1210,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "18:17"
+  }
+ ],
+ "mobs": {}
+}

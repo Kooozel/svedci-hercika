@@ -1,0 +1,426 @@
+{
+ "date": "2026-11-29",
+ "dungeon": "City of Dalaran",
+ "recorder": "kozel-mourningale",
+ "manual": false,
+ "minutes": 79,
+ "party": [
+  "cildac-velky",
+  "horaes-velký",
+  "johnie-rotking",
+  "kozel-mourningale",
+  "zrza-jegod"
+ ],
+ "deaths": [
+  {
+   "t": "5:03",
+   "who": "cildac-velky",
+   "pull_by": null
+  },
+  {
+   "t": "5:17",
+   "who": "kozel-mourningale"
+  },
+  {
+   "t": "7:58",
+   "who": "horaes-velký"
+  },
+  {
+   "t": "7:58",
+   "who": "zrza-jegod"
+  },
+  {
+   "t": "14:02",
+   "who": "kozel-mourningale"
+  },
+  {
+   "t": "14:17",
+   "who": "horaes-velký"
+  },
+  {
+   "t": "40:48",
+   "who": "cildac-velky",
+   "pull_by": null
+  },
+  {
+   "t": "41:16",
+   "who": "zrza-jegod",
+   "pull_by": null
+  },
+  {
+   "t": "41:52",
+   "who": "horaes-velký",
+   "pull_by": null
+  }
+ ],
+ "deaths_by_player": {
+  "horaes-velký": 3,
+  "cildac-velky": 2,
+  "kozel-mourningale": 2,
+  "zrza-jegod": 2
+ },
+ "killers": {},
+ "wipes": [],
+ "pulls": 64,
+ "pulls_by_player": {},
+ "deadly_pulls": [
+  {
+   "t": "4:51",
+   "by": null,
+   "mob": "Cildac",
+   "deaths": 1
+  },
+  {
+   "t": "39:39",
+   "by": null,
+   "mob": "Johnie",
+   "deaths": 3
+  }
+ ],
+ "cc_breaks": [],
+ "bosses": [
+  {
+   "t": "2:56",
+   "name": "Atrexis the Grave Knight"
+  },
+  {
+   "t": "26:13",
+   "name": "Lyn the Ignored"
+  },
+  {
+   "t": "35:14",
+   "name": "Arcane Anomaly"
+  },
+  {
+   "t": "40:44",
+   "name": "Mana Devourer"
+  },
+  {
+   "t": "46:26",
+   "name": "Fel Ancient"
+  },
+  {
+   "t": "50:52",
+   "name": "Unstable Sentinel"
+  },
+  {
+   "t": "56:34",
+   "name": "Mana Elemental"
+  },
+  {
+   "t": "62:30",
+   "name": "Shade of the Archmage"
+  }
+ ],
+ "res": [],
+ "corpse_runs": {},
+ "dead_seconds": {
+  "horaes-velký": 556,
+  "kozel-mourningale": 502,
+  "cildac-velky": 475,
+  "zrza-jegod": 256
+ },
+ "levels": [
+  {
+   "t": "50:52",
+   "who": "horaes-velký",
+   "level": 34
+  },
+  {
+   "t": "77:16",
+   "who": "kozel-mourningale",
+   "level": 33
+  },
+  {
+   "t": "78:29",
+   "who": "zrza-jegod",
+   "level": 34
+  }
+ ],
+ "loot": [
+  {
+   "item": "Graveweave Bindings",
+   "id": 273036,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "3:26"
+  },
+  {
+   "item": "Elder's Gloves of Shadow Protection",
+   "id": 7366,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "cildac-velky",
+   "t": "21:06"
+  },
+  {
+   "item": "Bonepile Gaze",
+   "id": 273055,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "26:26"
+  },
+  {
+   "item": "Moss Agate",
+   "id": 1206,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "horaes-velký",
+   "t": "33:44"
+  },
+  {
+   "item": "Runemender's Seal",
+   "id": 273031,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "cildac-velky",
+   "t": "35:32"
+  },
+  {
+   "item": "Manascale Treads",
+   "id": 273042,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "41:30"
+  },
+  {
+   "item": "Felbough Arm",
+   "id": 273037,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "46:35"
+  },
+  {
+   "item": "Unstable Crystalline Shoulderpads",
+   "id": 273047,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "zrza-jegod",
+   "t": "51:00"
+  },
+  {
+   "item": "Violet Sorcerer's Robes",
+   "id": 273044,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "cildac-velky",
+   "t": "56:50"
+  },
+  {
+   "item": "Emblazoned Chestpiece",
+   "id": 6396,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "zrza-jegod",
+   "t": "58:32"
+  },
+  {
+   "item": "Ponderous Orb",
+   "id": 273052,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "62:47"
+  },
+  {
+   "item": "\"Mage-Eye\" Blunderbuss",
+   "id": 3041,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "zrza-jegod",
+   "t": "65:08"
+  },
+  {
+   "item": "Lambent Scale Pauldrons",
+   "id": 4705,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "65:21"
+  },
+  {
+   "item": "Sage's Cloak of Fire Protection",
+   "id": 6614,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "75:40"
+  },
+  {
+   "item": "Firestarter",
+   "id": 8184,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "horaes-velký",
+   "t": "76:10"
+  },
+  {
+   "item": "Jade",
+   "id": 1529,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "horaes-velký",
+   "t": "77:38"
+  }
+ ],
+ "needs": [
+  {
+   "item": "Elder's Gloves of Shadow Protection",
+   "id": 7366,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "cildac-velky",
+   "roll": "need",
+   "t": "21:06"
+  },
+  {
+   "item": "Bonepile Gaze",
+   "id": 273055,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "26:17"
+  },
+  {
+   "item": "Moss Agate",
+   "id": 1206,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "33:42"
+  },
+  {
+   "item": "Moss Agate",
+   "id": 1206,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "horaes-velký",
+   "roll": "need",
+   "t": "33:44"
+  },
+  {
+   "item": "Runemender's Seal",
+   "id": 273031,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "cildac-velky",
+   "roll": "need",
+   "t": "35:20"
+  },
+  {
+   "item": "Runemender's Seal",
+   "id": 273031,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "kozel-mourningale",
+   "roll": "need",
+   "t": "35:32"
+  },
+  {
+   "item": "Manascale Treads",
+   "id": 273042,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "cildac-velky",
+   "roll": "need",
+   "t": "40:46"
+  },
+  {
+   "item": "Manascale Treads",
+   "id": 273042,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "40:50"
+  },
+  {
+   "item": "Felbough Arm",
+   "id": 273037,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "46:34"
+  },
+  {
+   "item": "Unstable Crystalline Shoulderpads",
+   "id": 273047,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "zrza-jegod",
+   "roll": "need",
+   "t": "51:00"
+  },
+  {
+   "item": "Violet Sorcerer's Robes",
+   "id": 273044,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "horaes-velký",
+   "roll": "need",
+   "t": "56:43"
+  },
+  {
+   "item": "Violet Sorcerer's Robes",
+   "id": 273044,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "cildac-velky",
+   "roll": "need",
+   "t": "56:50"
+  },
+  {
+   "item": "Ponderous Orb",
+   "id": 273052,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "kozel-mourningale",
+   "roll": "need",
+   "t": "62:36"
+  },
+  {
+   "item": "\"Mage-Eye\" Blunderbuss",
+   "id": 3041,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "zrza-jegod",
+   "roll": "need",
+   "t": "65:06"
+  },
+  {
+   "item": "Firestarter",
+   "id": 8184,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "horaes-velký",
+   "roll": "need",
+   "t": "76:06"
+  },
+  {
+   "item": "Jade",
+   "id": 1529,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "77:37"
+  },
+  {
+   "item": "Jade",
+   "id": 1529,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "horaes-velký",
+   "roll": "need",
+   "t": "77:38"
+  }
+ ],
+ "mobs": {}
+}
