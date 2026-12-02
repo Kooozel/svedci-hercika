@@ -1510,6 +1510,16 @@
 "req": 0,
 "sub": "Metal & Stone"
 },
+"3860": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133220.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 40,
+"name": "Mithril Bar",
+"quality": "COMMON",
+"req": 0,
+"sub": "Metal & Stone"
+},
 "4231": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134366.jpg",
 "inv": "NON_EQUIP",
@@ -4813,6 +4823,16 @@
 ]
 ]
 },
+"5387": {
+"item": 3860,
+"name": "Smelt Mithril",
+"reagents": [
+[
+3858,
+1
+]
+]
+},
 "54191": {
 "item": 118,
 "name": "Minor Healing Potion",
@@ -5740,6 +5760,16 @@
 ],
 [
 6370,
+1
+]
+]
+},
+"7500": {
+"item": null,
+"name": "Enchant Bracer - Lesser Intellect",
+"reagents": [
+[
+11082,
 1
 ]
 ]
