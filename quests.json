@@ -247,6 +247,32 @@
      "start": "Krazek (Booty Bay, horní patro hostince u flightmastera, 27.0 77.2)",
      "note": "3 Saltseer Coroner a Captain Dreadrise, hlídkuje na severní straně jezírka uprostřed. Po něm druhá Glowing Pearl"}
    ]
+  },
+  "Razorfen Downs": {
+   "source": "https://www.wowhead.com/forever/guide/razorfen-downs-dungeon-overview-location-rewards",
+   "tavern": "https://www.warcrafttavern.com/forever/guides/razorfen-downs-quests/",
+   "checked": "2026-12-03",
+   "quests": [
+    {"id": 3341, "name": "Bring the End", "req": 37, "sharable": true,
+     "start": "Andrew Brownell (Magic Quarter, Undercity 74 33)",
+     "note": "Skull of the Coldbringer z posledního bosse Amnennar the Coldbringer"},
+    {"id": 97196, "name": "The Coldbringer's Eye", "req": 34, "sharable": true,
+     "start": "Sutara Plainstalker (Skywatcher Plateau, Mulgore 34.6 22.8)",
+     "note": "Coldbringer's Eye leží vedle posledního bosse Amnennar the Coldbringer"},
+    {"id": 6521, "name": "An Unholy Alliance", "req": 28, "sharable": false,
+     "start": "Varimathras (Royal Quarter, Undercity 36 26)",
+     "pre": {"name": "Small Scroll z Charlga Razorflank v Razorfen Kraul (An Unholy Alliance)", "ids": [6522]},
+     "note": "hlava Ambassador Malcin, elitní, chodí venku před vchodem (3 místa)"},
+    {"id": 6626, "name": "A Host of Evil", "req": 28, "sharable": true,
+     "start": "Myriam Moonsinger (kopec před vchodem do Razorfen Downs, The Barrens)",
+     "note": "venku před vchodem po 8 Razorfen Battleguard, Razorfen Thornweaver a Death's Head Cultist"},
+    {"id": 3523, "name": "Scourge of the Downs", "req": 32, "sharable": false,
+     "start": "dungeon",
+     "note": "Belnistrasz v kleci v Murder Pens, stačí s ním dvakrát promluvit. Musí ho mít hotový všichni, než si kdo vezme Extinguishing the Idol"},
+    {"id": 3525, "name": "Extinguishing the Idol", "req": 32, "sharable": false,
+     "start": "dungeon",
+     "note": "eskorta: Belnistrasz u idolu, ubránit ho před vlnami, poslední je Plaguemaw the Rotting. Brát až po Scourge of the Downs"}
+   ]
   }
  }
 }
