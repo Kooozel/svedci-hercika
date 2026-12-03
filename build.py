@@ -558,18 +558,20 @@ def ready_check(token, region, rows, best, members, catalog):
     checks, seen = [], set()
     # nejdřív příští výprava, pak dungeony v dosahu, nakonec už odehrané (podívat se, co zbylo altům)
     for r in sorted((r for r in rows if r["near"] or r.get("past")), key=lambda r: (r.get("past", False), r is not best)):
-        # křídla jako "Scarlet Monastery: Library" sdílí jeden seznam questů
-        title = r["name"] if r["name"] in catalog else r["name"].split(":")[0]
-        if title not in catalog or title in seen:
+        # křídla jako "Scarlet Monastery: Library" mají jeden seznam questů, každé křídlo z něj bere,
+        # co se v něm dělá (`wings` u questu, bez něj ve všech)
+        key = r["name"] if r["name"] in catalog else r["name"].split(":")[0]
+        if key not in catalog or r["name"] in seen:
             continue
-        seen.add(title)
-        # křídla: rozsah přes všechna, obtížnost se k celku nedá říct
-        wings = [w for w in rows if w["name"].startswith(title + ":")] if title != r["name"] else []
-        span = (min(w["min"] for w in wings), max(w["max"] for w in wings)) if wings else (r["min"], r["max"])
+        seen.add(r["name"])
+        wing = r["name"].split(":", 1)[1].strip() if key != r["name"] else None
+        span = (r["min"], r["max"])
         quests = []
         lineup = default_lineup(r, with_quests)
         fits = {s for s in active if span[0] <= levels[s] <= span[1]}
-        for q in catalog[title]["quests"]:
+        for q in catalog[key]["quests"]:
+            if wing and q.get("wings") and wing not in q["wings"]:
+                continue
             qid, pre = q["id"], q.get("pre")
             # předquesty se nezobrazují, jen se podle nich pozná, kdo už quest může vzít
             earlier = set(pre["ids"]) if pre else set()
@@ -635,11 +637,11 @@ def ready_check(token, region, rows, best, members, catalog):
         share = sum(1 for q in quests for s in lineup if q["status"][s] == "share")
         past = r.get("past", False)
         if quests and (r is best or past or any(not q["unclaimed"] for q in quests)) and not all(q["finished"] for q in quests):
-            checks.append({"title": title, "min": span[0], "max": span[1], "wings": len(wings),
-                           "difficulty": None if wings else r.get("difficulty"),
+            checks.append({"title": r["name"], "min": span[0], "max": span[1],
+                           "difficulty": r.get("difficulty"),
                            "best": r is best, "past": past, "done": r.get("done") if past else None,
                            "quests": quests, "members": list(active), "lineup": lineup, "take": take, "share": share,
-                           "source": catalog[title].get("source"), "tavern": catalog[title].get("tavern")})
+                           "source": catalog[key].get("source"), "tavern": catalog[key].get("tavern")})
     return checks
 
 
@@ -2471,11 +2473,6 @@ def me_menu(chars):
             f'<button type="button" class="mm-c mm-none mm-switch">nejsem to já, změnit hráče</button></div>')
 
 
-def check_label(c):
-    """Název dungeonu ve výběru; dungeon s křídly má jeden seznam questů za všechna."""
-    return f'{c["title"]} ({pl(c["wings"], ("{n} křídlo", "{n} křídla", "{n} křídel"))})' if c.get("wings") else c["title"]
-
-
 def ready_section(checks, members, best=None):
     if not checks:
         return ""
@@ -2484,7 +2481,7 @@ def ready_section(checks, members, best=None):
     opts = "".join(
         f'<option value="{i}" data-title="{e(c["title"])}"{" data-past=1" if c.get("past") else ""}{" data-best=1" if c.get("best") else ""} '
         f'data-fit="{e(" ".join(m["slug"] for m in members if c["min"] <= m.get("level", 0) <= c["max"]))}">'
-        f'{e(check_label(c))} · {c["min"]}–{c["max"]}</option>' for i, c in order)
+        f'{e(c["title"])} · {c["min"]}–{c["max"]}</option>' for i, c in order)
     players = {}
     for m in members:
         players.setdefault(m.get("player", m["slug"]), []).append(m)

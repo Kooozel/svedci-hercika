@@ -810,20 +810,25 @@ class Alts(unittest.TestCase):
         finally:
             build.api_get = orig
 
-    def test_wings_share_one_check_with_full_range(self):
-        catalog = {"SM": {"quests": [{"id": 1, "name": "Q", "sharable": True}]}}
+    def test_each_wing_has_own_check_with_its_quests(self):
+        catalog = {"SM": {"quests": [{"id": 1, "name": "Everywhere", "sharable": True},
+                                     {"id": 2, "name": "Graveyard only", "sharable": True, "wings": ["GY"]},
+                                     {"id": 3, "name": "Cathedral only", "sharable": True, "wings": ["Cath"]}]}}
         rows = [{"name": "SM: GY", "min": 28, "max": 38, "near": True, "difficulty": [26, 30, 33, 36]},
                 {"name": "SM: Cath", "min": 35, "max": 45, "near": True}]
         orig = build.api_get
         build.api_get = lambda *a: {}
         try:
-            checks = build.ready_check("t", "eu", rows, rows[0], [self.char("a", 40, active=[1])], catalog)
+            checks = build.ready_check("t", "eu", rows, rows[0], [self.char("a", 40, active=[1, 2, 3])], catalog)
         finally:
             build.api_get = orig
-        self.assertEqual(len(checks), 1)
-        c = checks[0]
-        self.assertEqual((c["min"], c["max"], c["wings"], c["difficulty"]), (28, 45, 2, None))
-        self.assertEqual(build.check_label(c), "SM (2 křídla)")
+        by = {c["title"]: c for c in checks}
+        self.assertEqual(set(by), {"SM: GY", "SM: Cath"})
+        gy, cath = by["SM: GY"], by["SM: Cath"]
+        self.assertEqual((gy["min"], gy["max"], gy["difficulty"]), (28, 38, [26, 30, 33, 36]))
+        self.assertEqual({q["name"] for q in gy["quests"]}, {"Everywhere", "Graveyard only"})
+        self.assertEqual({q["name"] for q in cath["quests"]}, {"Everywhere", "Cathedral only"})
+        self.assertIn("SM: GY · 28–38", build.ready_section(checks, [{**self.char("a", 40), "name": "Johnie Rotking"}]))
 
     def test_roster(self):
         self.assertEqual(build.roster({"characters": ["a", "b"]}), [["a"], ["b"]])

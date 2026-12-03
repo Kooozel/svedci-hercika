@@ -60,7 +60,9 @@ Data se berou z oficiálního Blizzard API (záloha: veřejná Armory), stránka
 - **Ready check:** nahoře jsou čipy tvých postav (jméno v barvě classy a level) pro přepnutí alta. Vybraná postava je vpravo v liště
   („Hraju za“: klik otevře menu tvých postav, stránka nikam neodskočí; „změnit hráče“ otevře znovu úvodní volbu) a podle ní se řídí ready check, loot, Dílna a tvoje místo ve skupinové fotce. Dungeon se předvybere podle levelu vybrané postavy, pod ním je,
   co si má dojít, co jí může někdo nasdílet a co začíná uvnitř. Nasdílet může postava jiného hráče, která se do dungeonu levelem vejde.
-  Scarlet Monastery má ve výběru jednu položku za všechna křídla („Scarlet Monastery (4 křídla) · 28–45“), protože questy přecházejí přes křídla; které křídlo, říká poznámka u questu. Kam dál a loot jsou po křídlech. Názvy dungeonů jsou všude celé, zkratky (SM:, bez Excavation Site) jen v Kam dál na mobilu.
+  Scarlet Monastery má ve výběru každé křídlo zvlášť („Scarlet Monastery: Library · 29–39“) s vlastním rozsahem a stupnicí obtížnosti.
+  Questy mají křídla jeden společný seznam v `quests.json`, `wings` u questu říká, ve kterých křídlech se dělá (bez něj ve všech, třeba Hearts of Zeal).
+  Quest přes víc křídel (Into The Scarlet Monastery) je u každého z nich. Loot pod ready checkem ukazuje vybrané křídlo. Názvy dungeonů jsou všude celé, zkratky (SM:, bez Excavation Site) jen v Kam dál na mobilu.
   Pod úkoly je tabulka „Celá parta“: řádek = quest, sloupec = hráč s postavou, kterou do dungeonu nejspíš vezme
   (stejná jako ve výpravě, u postavy mimo rozsah kolik chybí). Tvůj sloupec ukazuje tvou vybranou postavu a je zvýrazněný.
   Hráč s víc postavami má u jména ▾: klik nabídne jeho postavy. U tvého sloupce to změní tvou postavu, u ostatních
@@ -112,7 +114,7 @@ Data se berou z oficiálního Blizzard API (záloha: veřejná Armory), stránka
   3. **Blizzard API** rozhoduje, když se zdroje rozcházejí: ID musí existovat a mít typ Dungeon (ne Raid),
      sedí frakce, classa a rasa, XP.
   U questu: `req` od levelu, `sharable`, `start` ("dungeon" = začíná až uvnitř, předmětem nebo od postavy),
-  `pre` předquesty mimo dungeon (poslední z `ids` musí být hotový), `note`.
+  `pre` předquesty mimo dungeon (poslední z `ids` musí být hotový), `wings` křídla, ve kterých se quest dělá, `note`.
   Omezení na classu nebo rasu se bere z API (`requirements`), jde ho i dopsat do questu jako `classes` / `races`.
   Classový quest vidí jen ta classa (štítek v její barvě, ostatní mají —), když ho v partě nikdo nemůže vzít,
   neukáže se vůbec. V ready checku vede u každého dungeonu odkaz na Wowhead i Warcraft Tavern.
