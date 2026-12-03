@@ -180,6 +180,26 @@
 "req": 0,
 "sub": "Other"
 },
+"12190": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134863.jpg",
+"inv": "NON_EQUIP",
+"kind": "Consumable",
+"level": 45,
+"name": "Dreamless Sleep Potion",
+"quality": "COMMON",
+"req": 35,
+"sub": "Potions"
+},
+"12210": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134006.jpg",
+"inv": "NON_EQUIP",
+"kind": "Consumable",
+"level": 25,
+"name": "Roast Raptor",
+"quality": "COMMON",
+"req": 15,
+"sub": "Food & Drink"
+},
 "12224": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134002.jpg",
 "inv": "NON_EQUIP",
@@ -229,6 +249,16 @@
 "quality": "UNCOMMON",
 "req": 0,
 "sub": "Other"
+},
+"17222": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134022.jpg",
+"inv": "NON_EQUIP",
+"kind": "Consumable",
+"level": 45,
+"name": "Spider Sausage",
+"quality": "COMMON",
+"req": 35,
+"sub": "Food & Drink"
 },
 "18294": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134716.jpg",
@@ -1450,6 +1480,16 @@
 "req": 15,
 "sub": "Food & Drink"
 },
+"3729": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133748.jpg",
+"inv": "NON_EQUIP",
+"kind": "Consumable",
+"level": 25,
+"name": "Soothing Turtle Bisque",
+"quality": "COMMON",
+"req": 15,
+"sub": "Food & Drink"
+},
 "3823": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134798.jpg",
 "inv": "NON_EQUIP",
@@ -1708,6 +1748,16 @@
 "name": "Spidersilk Boots",
 "quality": "RARE",
 "req": 20,
+"sub": "Cloth"
+},
+"4321": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132537.jpg",
+"inv": "FEET",
+"kind": "Armor",
+"level": 28,
+"name": "Spider Silk Slippers",
+"quality": "UNCOMMON",
+"req": 23,
 "sub": "Cloth"
 },
 "4324": {
@@ -2130,6 +2180,16 @@
 "req": 0,
 "sub": "Leather"
 },
+"6796": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135029.jpg",
+"inv": "BODY",
+"kind": "Armor",
+"level": 35,
+"name": "Red Swashbuckler's Shirt",
+"quality": "COMMON",
+"req": 0,
+"sub": "Miscellaneous"
+},
 "6888": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132834.jpg",
 "inv": "NON_EQUIP",
@@ -2340,6 +2400,46 @@
 "req": 31,
 "sub": "Other"
 },
+"9154": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134833.jpg",
+"inv": "NON_EQUIP",
+"kind": "Consumable",
+"level": 46,
+"name": "Draught of Detect Undead",
+"quality": "COMMON",
+"req": 36,
+"sub": "Elixirs"
+},
+"9155": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134810.jpg",
+"inv": "NON_EQUIP",
+"kind": "Consumable",
+"level": 47,
+"name": "Arcane Elixir",
+"quality": "COMMON",
+"req": 37,
+"sub": "Elixirs"
+},
+"9179": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134721.jpg",
+"inv": "NON_EQUIP",
+"kind": "Consumable",
+"level": 47,
+"name": "Elixir of Greater Intellect",
+"quality": "COMMON",
+"req": 37,
+"sub": "Elixirs"
+},
+"9187": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134874.jpg",
+"inv": "NON_EQUIP",
+"kind": "Consumable",
+"level": 48,
+"name": "Elixir of Greater Agility",
+"quality": "COMMON",
+"req": 38,
+"sub": "Elixirs"
+},
 "929": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134831.jpg",
 "inv": "NON_EQUIP",
@@ -2377,6 +2477,16 @@
 [
 3486,
 1
+]
+]
+},
+"11997": {
+"item": 17222,
+"name": "Spider Sausage",
+"reagents": [
+[
+12205,
+2
 ]
 ]
 },
@@ -3165,6 +3275,20 @@
 ]
 ]
 },
+"1904": {
+"item": 3729,
+"name": "Soothing Turtle Bisque",
+"reagents": [
+[
+3712,
+1
+],
+[
+3713,
+1
+]
+]
+},
 "1931": {
 "item": 3823,
 "name": "Lesser Invisibility Potion",
@@ -3676,6 +3800,24 @@
 [
 5500,
 1
+]
+]
+},
+"2392": {
+"item": 4321,
+"name": "Spider Silk Slippers",
+"reagents": [
+[
+4305,
+3
+],
+[
+3182,
+1
+],
+[
+2321,
+2
 ]
 ]
 },
@@ -4447,6 +4589,24 @@
 [
 2321,
 2
+]
+]
+},
+"4714": {
+"item": 6796,
+"name": "Red Swashbuckler's Shirt",
+"reagents": [
+[
+4305,
+3
+],
+[
+2604,
+2
+],
+[
+4291,
+1
 ]
 ]
 },
@@ -5595,6 +5755,74 @@
 ]
 ]
 },
+"6008": {
+"item": 9154,
+"name": "Draught of Detect Undead",
+"reagents": [
+[
+8836,
+1
+],
+[
+8925,
+1
+]
+]
+},
+"6009": {
+"item": 9155,
+"name": "Arcane Elixir",
+"reagents": [
+[
+8839,
+1
+],
+[
+3821,
+1
+],
+[
+8925,
+1
+]
+]
+},
+"6011": {
+"item": 9179,
+"name": "Elixir of Greater Intellect",
+"reagents": [
+[
+8839,
+1
+],
+[
+3358,
+1
+],
+[
+8925,
+1
+]
+]
+},
+"6013": {
+"item": 9187,
+"name": "Elixir of Greater Agility",
+"reagents": [
+[
+8838,
+1
+],
+[
+3821,
+1
+],
+[
+8925,
+1
+]
+]
+},
 "6576": {
 "item": 10045,
 "name": "Simple Linen Pants",
@@ -5838,6 +6066,20 @@
 ]
 ]
 },
+"8596": {
+"item": 12190,
+"name": "Dreamless Sleep Potion",
+"reagents": [
+[
+8831,
+3
+],
+[
+8925,
+1
+]
+]
+},
 "8616": {
 "item": 12224,
 "name": "Crispy Bat Wing",
@@ -5848,6 +6090,20 @@
 ],
 [
 2678,
+1
+]
+]
+},
+"8618": {
+"item": 12210,
+"name": "Roast Raptor",
+"reagents": [
+[
+12184,
+1
+],
+[
+2692,
 1
 ]
 ]
@@ -8050,6 +8306,14 @@
 "INTELLECT": 4,
 "SPELL_POWER": 7,
 "STAMINA": 4
+}
+},
+"4321": {
+"v": 2,
+"values": {
+"ARMOR": 29,
+"SPELL_POWER": 3,
+"SPIRIT": 7
 }
 },
 "4324": {
