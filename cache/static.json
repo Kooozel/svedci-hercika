@@ -2360,6 +2360,16 @@
 "req": 0,
 "sub": "Other"
 },
+"8544": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133689.jpg",
+"inv": "NON_EQUIP",
+"kind": "Consumable",
+"level": 1,
+"name": "Mageweave Bandage",
+"quality": "COMMON",
+"req": 0,
+"sub": "Bandages"
+},
 "858": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134830.jpg",
 "inv": "NON_EQUIP",
@@ -5679,6 +5689,16 @@
 ],
 [
 2452,
+1
+]
+]
+},
+"5767": {
+"item": 8544,
+"name": "Mageweave Bandage",
+"reagents": [
+[
+4338,
 1
 ]
 ]
