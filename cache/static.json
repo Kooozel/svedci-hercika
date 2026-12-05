@@ -120,6 +120,16 @@
 "req": 0,
 "sub": "Enchanting"
 },
+"11144": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135148.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 40,
+"name": "Truesilver Rod",
+"quality": "COMMON",
+"req": 0,
+"sub": "Enchanting"
+},
 "11287": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135139.jpg",
 "inv": "RANGEDRIGHT",
@@ -349,6 +359,16 @@
 "quality": "UNCOMMON",
 "req": 10,
 "sub": "Leather"
+},
+"2310": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133150.jpg",
+"inv": "CLOAK",
+"kind": "Armor",
+"level": 13,
+"name": "Embossed Leather Cloak",
+"quality": "UNCOMMON",
+"req": 8,
+"sub": "Cloth"
 },
 "2313": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133609.jpg",
@@ -659,6 +679,46 @@
 "quality": "UNCOMMON",
 "req": 0,
 "sub": "Cloth"
+},
+"252424": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/321409.jpg",
+"inv": "FEET",
+"kind": "Armor",
+"level": 15,
+"name": "Black Whelp Slippers",
+"quality": "RARE",
+"req": 10,
+"sub": "Leather"
+},
+"252425": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132539.jpg",
+"inv": "FEET",
+"kind": "Armor",
+"level": 15,
+"name": "Dark Leather Boots",
+"quality": "RARE",
+"req": 10,
+"sub": "Leather"
+},
+"252426": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132571.jpg",
+"inv": "FEET",
+"kind": "Armor",
+"level": 15,
+"name": "Murloc Scale Shoes",
+"quality": "RARE",
+"req": 10,
+"sub": "Leather"
+},
+"252427": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132560.jpg",
+"inv": "FEET",
+"kind": "Armor",
+"level": 15,
+"name": "Moonglow Boots",
+"quality": "RARE",
+"req": 10,
+"sub": "Leather"
 },
 "252437": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133609.jpg",
@@ -976,6 +1036,16 @@
 "kind": "Consumable",
 "level": 4,
 "name": "Sharpening Wheel",
+"quality": "COMMON",
+"req": 0,
+"sub": "Other"
+},
+"279950": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133871.jpg",
+"inv": "NON_EQUIP",
+"kind": "Consumable",
+"level": 4,
+"name": "Reagent Bot",
 "quality": "COMMON",
 "req": 0,
 "sub": "Other"
@@ -1600,6 +1670,16 @@
 "req": 0,
 "sub": "Bag"
 },
+"4239": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132939.jpg",
+"inv": "HAND",
+"kind": "Armor",
+"level": 13,
+"name": "Embossed Leather Gloves",
+"quality": "UNCOMMON",
+"req": 8,
+"sub": "Leather"
+},
 "4240": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133639.jpg",
 "inv": "BAG",
@@ -1790,6 +1870,16 @@
 "req": 0,
 "sub": "Cloth"
 },
+"4340": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132797.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 25,
+"name": "Gray Dye",
+"quality": "COMMON",
+"req": 0,
+"sub": "Other"
+},
 "4343": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134586.jpg",
 "inv": "LEGS",
@@ -1809,6 +1899,86 @@
 "quality": "COMMON",
 "req": 0,
 "sub": "Miscellaneous"
+},
+"4357": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133848.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 5,
+"name": "Rough Blasting Powder",
+"quality": "COMMON",
+"req": 0,
+"sub": "Parts"
+},
+"4358": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133714.jpg",
+"inv": "NON_EQUIP",
+"kind": "Consumable",
+"level": 10,
+"name": "Rough Dynamite",
+"quality": "COMMON",
+"req": 0,
+"sub": "Explosives"
+},
+"4359": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134068.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 8,
+"name": "Handful of Copper Bolts",
+"quality": "COMMON",
+"req": 0,
+"sub": "Parts"
+},
+"4360": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133717.jpg",
+"inv": "NON_EQUIP",
+"kind": "Consumable",
+"level": 14,
+"name": "Rough Copper Bomb",
+"quality": "COMMON",
+"req": 0,
+"sub": "Explosives"
+},
+"4361": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133025.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 10,
+"name": "Copper Tube",
+"quality": "COMMON",
+"req": 0,
+"sub": "Parts"
+},
+"4362": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135612.jpg",
+"inv": "RANGEDRIGHT",
+"kind": "Weapon",
+"level": 10,
+"name": "Rough Boomstick",
+"quality": "UNCOMMON",
+"req": 5,
+"sub": "Gun"
+},
+"4363": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132997.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 13,
+"name": "Copper Modulator",
+"quality": "COMMON",
+"req": 0,
+"sub": "Parts"
+},
+"4405": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134441.jpg",
+"inv": "NON_EQUIP",
+"kind": "Consumable",
+"level": 12,
+"name": "Crude Scope",
+"quality": "COMMON",
+"req": 5,
+"sub": "Device"
 },
 "4470": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135435.jpg",
@@ -1930,6 +2100,16 @@
 "req": 22,
 "sub": "Cloth"
 },
+"5784": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134304.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 15,
+"name": "Slimy Murloc Scale",
+"quality": "COMMON",
+"req": 0,
+"sub": "Leather"
+},
 "5957": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132760.jpg",
 "inv": "CHEST",
@@ -2009,6 +2189,16 @@
 "quality": "COMMON",
 "req": 1,
 "sub": "Enchanting"
+},
+"6219": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134520.jpg",
+"inv": "WEAPONMAINHAND",
+"kind": "Weapon",
+"level": 10,
+"name": "Arclight Spanner",
+"quality": "COMMON",
+"req": 0,
+"sub": "Miscellaneous"
 },
 "6238": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132662.jpg",
@@ -2330,6 +2520,16 @@
 "req": 1,
 "sub": "Food & Drink"
 },
+"7918": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135053.jpg",
+"inv": "SHOULDER",
+"kind": "Armor",
+"level": 41,
+"name": "Heavy Mithril Shoulder",
+"quality": "UNCOMMON",
+"req": 40,
+"sub": "Plate"
+},
 "7956": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133055.jpg",
 "inv": "TWOHWEAPON",
@@ -2349,6 +2549,36 @@
 "quality": "UNCOMMON",
 "req": 21,
 "sub": "Sword"
+},
+"7964": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135251.jpg",
+"inv": "NON_EQUIP",
+"kind": "Consumable",
+"level": 35,
+"name": "Solid Sharpening Stone",
+"quality": "COMMON",
+"req": 25,
+"sub": "Other"
+},
+"7966": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135246.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 35,
+"name": "Solid Grinding Stone",
+"quality": "COMMON",
+"req": 0,
+"sub": "Metal & Stone"
+},
+"8067": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132384.jpg",
+"inv": "AMMO",
+"kind": "Projectile",
+"level": 10,
+"name": "Crafted Light Shot",
+"quality": "COMMON",
+"req": 5,
+"sub": "Bullet"
 },
 "818": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134118.jpg",
@@ -2627,6 +2857,20 @@
 [
 2320,
 5
+]
+]
+},
+"1364": {
+"item": 2310,
+"name": "Embossed Leather Cloak",
+"reagents": [
+[
+2318,
+5
+],
+[
+2320,
+2
 ]
 ]
 },
@@ -3421,6 +3665,20 @@
 ]
 ]
 },
+"2164": {
+"item": 4239,
+"name": "Embossed Leather Gloves",
+"reagents": [
+[
+2318,
+3
+],
+[
+2320,
+2
+]
+]
+},
 "2170": {
 "item": 4243,
 "name": "Fine Leather Tunic",
@@ -3891,6 +4149,144 @@
 ]
 ]
 },
+"2413": {
+"item": 4357,
+"name": "Rough Blasting Powder",
+"reagents": [
+[
+2835,
+1
+]
+]
+},
+"2414": {
+"item": 4358,
+"name": "Rough Dynamite",
+"reagents": [
+[
+4357,
+1
+],
+[
+2589,
+1
+]
+]
+},
+"2415": {
+"item": 8067,
+"name": "Crafted Light Shot",
+"reagents": [
+[
+4357,
+1
+],
+[
+2840,
+1
+]
+]
+},
+"2417": {
+"item": 4359,
+"name": "Handful of Copper Bolts",
+"reagents": [
+[
+2840,
+1
+]
+]
+},
+"2418": {
+"item": 4360,
+"name": "Rough Copper Bomb",
+"reagents": [
+[
+2840,
+1
+],
+[
+4359,
+1
+],
+[
+4357,
+2
+],
+[
+2589,
+1
+]
+]
+},
+"2419": {
+"item": 4361,
+"name": "Copper Tube",
+"reagents": [
+[
+2840,
+2
+],
+[
+2880,
+1
+]
+]
+},
+"2420": {
+"item": 4362,
+"name": "Rough Boomstick",
+"reagents": [
+[
+4361,
+1
+],
+[
+4359,
+1
+],
+[
+4399,
+1
+]
+]
+},
+"2421": {
+"item": 4405,
+"name": "Crude Scope",
+"reagents": [
+[
+4361,
+1
+],
+[
+774,
+1
+],
+[
+4359,
+1
+]
+]
+},
+"2423": {
+"item": 4363,
+"name": "Copper Modulator",
+"reagents": [
+[
+4359,
+2
+],
+[
+2840,
+1
+],
+[
+2589,
+2
+]
+]
+},
 "3324": {
 "item": 2840,
 "name": "Smelt Copper",
@@ -4184,6 +4580,16 @@
 [
 10938,
 1
+]
+]
+},
+"4294": {
+"item": 6219,
+"name": "Arclight Spanner",
+"reagents": [
+[
+2840,
+6
 ]
 ]
 },
@@ -4957,6 +5363,54 @@
 ]
 ]
 },
+"52650": {
+"item": 279950,
+"name": "Reagent Bot",
+"reagents": [
+[
+4359,
+1
+],
+[
+4361,
+1
+]
+]
+},
+"5312": {
+"item": 7964,
+"name": "Solid Sharpening Stone",
+"reagents": [
+[
+7912,
+1
+]
+]
+},
+"5314": {
+"item": 7966,
+"name": "Solid Grinding Stone",
+"reagents": [
+[
+7912,
+4
+]
+]
+},
+"5315": {
+"item": 7918,
+"name": "Heavy Mithril Shoulder",
+"reagents": [
+[
+3860,
+8
+],
+[
+4234,
+6
+]
+]
+},
 "5339": {
 "item": 7956,
 "name": "Bronze Warhammer",
@@ -5415,6 +5869,78 @@
 ],
 [
 2454,
+2
+]
+]
+},
+"55204": {
+"item": 252427,
+"name": "Moonglow Boots",
+"reagents": [
+[
+2318,
+12
+],
+[
+4231,
+2
+],
+[
+5498,
+1
+]
+]
+},
+"55205": {
+"item": 252426,
+"name": "Murloc Scale Shoes",
+"reagents": [
+[
+2318,
+12
+],
+[
+4231,
+2
+],
+[
+5784,
+4
+]
+]
+},
+"55206": {
+"item": 252425,
+"name": "Dark Leather Boots",
+"reagents": [
+[
+2318,
+24
+],
+[
+4231,
+2
+],
+[
+4340,
+1
+]
+]
+},
+"55207": {
+"item": 252424,
+"name": "Black Whelp Slippers",
+"reagents": [
+[
+2318,
+12
+],
+[
+4231,
+2
+],
+[
+7286,
 2
 ]
 ]
@@ -6055,6 +6581,20 @@
 [
 3478,
 2
+]
+]
+},
+"7837": {
+"item": 11144,
+"name": "Truesilver Rod",
+"reagents": [
+[
+6037,
+1
+],
+[
+3486,
+1
 ]
 ]
 },
@@ -6737,6 +7277,13 @@
 "STAMINA": 2
 }
 },
+"2310": {
+"v": 2,
+"values": {
+"AGILITY": 1,
+"ARMOR": 12
+}
+},
 "247789": {
 "v": 2,
 "values": {
@@ -6802,7 +7349,8 @@
 }
 },
 "251485": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "AGILITY": 2,
 "DPS": 12.2,
@@ -6810,7 +7358,8 @@
 }
 },
 "251486": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "ARMOR": 17,
 "SPELL_POWER": 3,
@@ -6818,7 +7367,8 @@
 }
 },
 "251533": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "DPS": 20.5,
 "STAMINA": 4,
@@ -6826,7 +7376,8 @@
 }
 },
 "251534": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "DPS": 15.2,
 "SPELL_POWER": 26,
@@ -6851,6 +7402,43 @@
 "INTELLECT": 3,
 "STAMINA": 6,
 "STRENGTH": 3
+}
+},
+"252424": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 53,
+"INTELLECT": 4,
+"SPELL_DAMAGE_DONE": 3,
+"SPELL_HEALING_DONE": 9
+}
+},
+"252425": {
+"bop": true,
+"v": 2,
+"values": {
+"AGILITY": 4,
+"ARMOR": 53,
+"STAMINA": 4
+}
+},
+"252426": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 53,
+"STAMINA": 4,
+"STRENGTH": 4
+}
+},
+"252427": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 53,
+"SPELL_POWER": 5,
+"STAMINA": 4
 }
 },
 "253885": {
@@ -7063,7 +7651,8 @@
 }
 },
 "271201": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "ARMOR": 104,
 "STAMINA": 7,
@@ -7071,7 +7660,8 @@
 }
 },
 "271202": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "AGILITY": 4,
 "ARMOR": 37,
@@ -7079,7 +7669,8 @@
 }
 },
 "271203": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "AGILITY": 9,
 "DPS": 17.5,
@@ -7087,14 +7678,16 @@
 }
 },
 "271204": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "DPS": 13.6,
 "STAMINA": 5
 }
 },
 "271205": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "ARMOR": 184,
 "SHADOW_RESISTANCE": 5,
@@ -7102,7 +7695,8 @@
 }
 },
 "271206": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "ARMOR": 37,
 "SHADOW_SPELL_DAMAGE": 7,
@@ -7110,7 +7704,8 @@
 }
 },
 "271207": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "ARMOR": 35,
 "MANA_REGEN": 4,
@@ -7118,7 +7713,8 @@
 }
 },
 "271208": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "ARMOR": 119,
 "INTELLECT": 6,
@@ -7126,7 +7722,8 @@
 }
 },
 "271209": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "AGILITY": 9,
 "ARMOR": 164,
@@ -7134,7 +7731,8 @@
 }
 },
 "271210": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "ARMOR": 22,
 "SPELL_POWER": 6,
@@ -7142,7 +7740,8 @@
 }
 },
 "271211": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "ARMOR": 131,
 "STAMINA": 5,
@@ -7150,7 +7749,8 @@
 }
 },
 "271212": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "AGILITY": 7,
 "ARMOR": 89,
@@ -7158,7 +7758,8 @@
 }
 },
 "271213": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "ARMOR": 547,
 "BLOCK": 11,
@@ -7167,7 +7768,8 @@
 }
 },
 "271214": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "ARMOR": 29,
 "SPELL_DAMAGE_DONE": 5,
@@ -7176,7 +7778,8 @@
 }
 },
 "271215": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "DPS": 15.1,
 "FROST_RESISTANCE": 13,
@@ -7184,7 +7787,8 @@
 }
 },
 "271216": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "DPS": 9.6,
 "SHADOW_RESISTANCE": 5,
@@ -7192,13 +7796,15 @@
 }
 },
 "271217": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "DPS": 18.2
 }
 },
 "271218": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "DPS": 14.6,
 "SPIRIT": 5
@@ -8088,7 +8694,8 @@
 }
 },
 "279864": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "ATTACK_POWER": 4,
 "DPS": 15.2,
@@ -8096,7 +8703,8 @@
 }
 },
 "279865": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "ARMOR": 18,
 "STAMINA": 3,
@@ -8104,14 +8712,16 @@
 }
 },
 "279867": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "DEFENSE_SKILL_RATING": 1,
 "STAMINA": 3
 }
 },
 "279874": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "DPS": 8.1,
 "SPELL_DAMAGE_DONE": 10,
@@ -8120,7 +8730,8 @@
 }
 },
 "279875": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "AGILITY": 3,
 "ARMOR": 37,
@@ -8128,13 +8739,15 @@
 }
 },
 "279876": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "DPS": 12.4
 }
 },
 "279877": {
-"v": 1,
+"bop": true,
+"v": 2,
 "values": {
 "ARMOR": 24,
 "NATURE_RESISTANCE": 4,
@@ -8327,7 +8940,7 @@
 }
 },
 "286978": {
-"v": 1,
+"v": 2,
 "values": {
 "ARMOR": 41,
 "INTELLECT": 10,
@@ -8336,7 +8949,7 @@
 }
 },
 "286979": {
-"v": 1,
+"v": 2,
 "values": {
 "ARMOR": 25,
 "INTELLECT": 3,
@@ -8344,7 +8957,7 @@
 }
 },
 "286980": {
-"v": 1,
+"v": 2,
 "values": {
 "ARMOR": 22,
 "INTELLECT": 6,
@@ -8504,6 +9117,14 @@
 "STRENGTH": 1
 }
 },
+"4239": {
+"v": 2,
+"values": {
+"AGILITY": 1,
+"ARMOR": 41,
+"STAMINA": 1
+}
+},
 "4243": {
 "v": 2,
 "values": {
@@ -8614,6 +9235,13 @@
 "SPELL_POWER": 1
 }
 },
+"4362": {
+"v": 2,
+"values": {
+"DPS": 4.1,
+"STAMINA": 1
+}
+},
 "4534": {
 "bop": true,
 "v": 2,
@@ -8695,6 +9323,12 @@
 "values": {
 "DPS": 10.8,
 "STRENGTH": 4
+}
+},
+"6219": {
+"v": 2,
+"values": {
+"DPS": 4.4
 }
 },
 "6220": {
@@ -9636,6 +10270,13 @@
 "values": {
 "ARMOR": 71,
 "ATTACK_POWER": 24
+}
+},
+"7918": {
+"v": 2,
+"values": {
+"ARMOR": 225,
+"STAMINA": 12
 }
 },
 "7956": {
