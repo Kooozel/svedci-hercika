@@ -9,7 +9,7 @@
     {"name": "Johnie", "mark": "skull", "chars": ["johnie-rotking", "johnie-tusklord"]},
     {"name": "Hora", "mark": "triangle", "chars": ["horaes-velký"]},
     {"name": "Cilda", "mark": "moon", "chars": ["cildac-velky"]},
-    {"name": "Susak", "mark": "diamond", "chars": ["cripling-susi"]}
+    {"name": "Susak", "mark": "diamond", "chars": ["cripling-susi", "mrtvej-cripl"]}
   ],
   "genitive": {
     "kozel-mourningale": "Kozla",
@@ -18,7 +18,8 @@
     "johnie-tusklord": "Johnieho",
     "horaes-velký": "Hory",
     "cildac-velky": "Cildy",
-    "cripling-susi": "Susaka"
+    "cripling-susi": "Susaka",
+    "mrtvej-cripl": "Susaka"
   },
   "roles": {
     "johnie-rotking": "tank",

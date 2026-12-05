@@ -1272,8 +1272,10 @@ class BossTips(unittest.TestCase):
         """Taktiky a poznámky bossů píšou role a classy, ne jména: rada musí sedět, ať jde kdokoli."""
         root = Path(__file__).resolve().parent.parent
         party = json.loads((root / "party.json").read_text(encoding="utf-8"))
-        names = {p["name"] for p in party["players"]} | {c.split("-")[0].title() for p in party["players"] for c in p["chars"]}
-        rx = re.compile(r"\b(" + "|".join(sorted({n[:4] for n in names if len(n) > 3})) + r")\w*", re.I)
+        # hráče se skloňuje (Kozla), proto stačí kmen; postavy celé, ať Mrtvej nechytá „mrtvý“
+        stems = {p["name"][:4] for p in party["players"] if len(p["name"]) > 3}
+        stems |= {c.split("-")[0] for p in party["players"] for c in p["chars"]}
+        rx = re.compile(r"\b(" + "|".join(sorted(stems)) + r")\w*", re.I)
         for title, d in json.loads((root / "bosses.json").read_text(encoding="utf-8"))["dungeons"].items():
             texts = [d.get("note") or ""] + [b.get("tip") or "" for b in d.get("bosses", [])]
             for t in texts:
