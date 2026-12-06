@@ -620,6 +620,26 @@
 "req": 20,
 "sub": "Mail"
 },
+"250499": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133140.jpg",
+"inv": "HEAD",
+"kind": "Armor",
+"level": 30,
+"name": "Guard's Chain Helm",
+"quality": "RARE",
+"req": 25,
+"sub": "Mail"
+},
+"250502": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133139.jpg",
+"inv": "HEAD",
+"kind": "Armor",
+"level": 30,
+"name": "Crusader's Chain Helm",
+"quality": "RARE",
+"req": 25,
+"sub": "Mail"
+},
 "250510": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132960.jpg",
 "inv": "HAND",
@@ -2548,6 +2568,16 @@
 "name": "Light Leather Bracers",
 "quality": "UNCOMMON",
 "req": 9,
+"sub": "Leather"
+},
+"7358": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132939.jpg",
+"inv": "HAND",
+"kind": "Armor",
+"level": 28,
+"name": "Pilferer's Gloves",
+"quality": "UNCOMMON",
+"req": 23,
 "sub": "Leather"
 },
 "7372": {
@@ -5355,6 +5385,24 @@
 ]
 ]
 },
+"5029": {
+"item": 7358,
+"name": "Pilferer's Gloves",
+"reagents": [
+[
+2319,
+10
+],
+[
+5373,
+2
+],
+[
+2321,
+2
+]
+]
+},
 "5048": {
 "item": 7372,
 "name": "Heavy Leather Ammo Pouch",
@@ -5934,6 +5982,42 @@
 [
 10938,
 4
+]
+]
+},
+"54711": {
+"item": 250499,
+"name": "Guard's Chain Helm",
+"reagents": [
+[
+2841,
+8
+],
+[
+3478,
+2
+],
+[
+1210,
+6
+]
+]
+},
+"54714": {
+"item": 250502,
+"name": "Crusader's Chain Helm",
+"reagents": [
+[
+2841,
+8
+],
+[
+3478,
+2
+],
+[
+10938,
+6
 ]
 ]
 },
@@ -7460,6 +7544,24 @@
 "SPELL_POWER": 11,
 "STAMINA": 7,
 "STRENGTH": 3
+}
+},
+"250499": {
+"bop": true,
+"v": 2,
+"values": {
+"AGILITY": 12,
+"ARMOR": 177,
+"STAMINA": 11
+}
+},
+"250502": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 177,
+"SPELL_POWER": 14,
+"STRENGTH": 11
 }
 },
 "250510": {
@@ -10172,6 +10274,13 @@
 "AGILITY": 1,
 "ARMOR": 30,
 "STRENGTH": 1
+}
+},
+"7358": {
+"v": 2,
+"values": {
+"AGILITY": 8,
+"ARMOR": 56
 }
 },
 "7682": {
