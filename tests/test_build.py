@@ -399,9 +399,10 @@ class Dungeons(unittest.TestCase):
         rows[0]["done"] = True
         self.assertIn("✓ odehráno<", build.dungeon_table(rows, best, [member("a", level=20)]))
 
-    def test_walk_level_easy_or_max(self):
-        self.assertEqual(build.walk_level({"min": 26, "max": 32, "difficulty": [22, 24, 26, 29]}), 29)
-        self.assertEqual(build.walk_level({"min": 28, "max": 33, "difficulty": [26, 29, 31, 34]}), 33)
+    def test_walk_level_at_level_or_max(self):
+        self.assertEqual(build.walk_level({"min": 26, "max": 32, "difficulty": [22, 24, 26, 29]}), 26)
+        self.assertEqual(build.walk_level({"min": 35, "max": 40, "difficulty": [30, 37, 40, 43]}), 40)
+        self.assertEqual(build.walk_level({"min": 35, "max": 38, "difficulty": [30, 37, 40, 43]}), 38)
         self.assertEqual(build.walk_level({"min": 28, "max": 38}), 38)
 
     def test_ahead_rows_drop_walks_and_far_dungeons(self):
@@ -410,9 +411,9 @@ class Dungeons(unittest.TestCase):
               {"name": "RFK", "zone": "z", "min": 30, "max": 40, "difficulty": [25, 28, 31, 34]},
               {"name": "SM", "zone": "z", "min": 28, "max": 38},
               {"name": "RFD", "zone": "z", "min": 40, "max": 50}]
-        team = [member("a", level=29), member("alt", level=24)]
+        team = [member("a", level=29), member("alt", level=19)]
         rows, _ = build.plan_dungeons(team, ds)
-        # RFC je procházka pro všechny, RFD začíná až na 40; řazení podle toho, co uteče dřív
+        # RFC je moc lehké pro všechny, RFD začíná až na 40; řazení podle toho, co uteče dřív
         self.assertEqual([r["name"] for r in build.ahead_rows(rows, team)], ["WC", "RFK", "SM"])
 
     def test_ahead_table_hides_far_rows_on_mobile(self):
@@ -493,8 +494,14 @@ class Dungeons(unittest.TestCase):
         self.assertIn('title="A (Mage): ', solo)
         self.assertIn("jde alt", build.ahead_table([r], r, [a, b], {c["slug"]: c for c in chars}))
 
+    def test_best_prefers_dungeon_that_turns_easy_first(self):
+        ds = [{"name": "Drowned", "zone": "z", "min": 35, "max": 40, "difficulty": [30, 37, 40, 43]},
+              {"name": "Cathedral", "zone": "z", "min": 35, "max": 45, "difficulty": [35, 37, 39, 45]}]
+        _, best = build.plan_dungeons([member("a", level=36), member("b", level=38)], ds)
+        self.assertEqual(best["name"], "Cathedral")
+
     def test_ahead_cell(self):
-        rfk = {"name": "RFK", "min": 30, "max": 40, "difficulty": [25, 28, 31, 34]}
+        rfk = {"name": "RFK", "min": 30, "max": 40, "difficulty": [25, 28, 34, 37]}
         self.assertEqual(build.ahead_cell(rfk, member("a", level=24))[:2], ("low", "za 6"))
         self.assertEqual(build.ahead_cell(rfk, member("a", level=30))[:2], ("ok", "4"))
         self.assertEqual(build.ahead_cell(rfk, member("a", level=33))[:2], ("soon", "1"))
@@ -1415,7 +1422,7 @@ class OneChoice(unittest.TestCase):
         self.assertIs(build.reserve_char([self.char("u", 18, "z"), self.char("u2", 20, "z"), high], r)["level"], 20)
         self.assertEqual(build.reserve_char([high, self.char("h", 31, "z")], r)["level"], 29)
         html = build.ahead_table([r], r, [high], {c["slug"]: c for c in (low, mid, high)})
-        self.assertIn('title="Z · Z1 Velký (Mage): ještě 6 lvl, pak procházka">6<', html)
+        self.assertIn('title="Z · Z1 Velký (Mage): ještě 6 lvl, pak akorát">6<', html)
         self.assertIn('data-min="22" data-cap="28"', html)
 
     def test_default_char_is_pick_for_next_dungeon(self):
@@ -1432,7 +1439,7 @@ class OneChoice(unittest.TestCase):
         main, low = self.char("z", 31, "z", "2026-11-12"), self.char("z2", 25, "z", "2026-11-01")
         rows, best = build.plan_dungeons([main], self.ds, [main, low])
         html = build.ahead_table(rows, best, [main], {c["slug"]: c for c in (main, low)})
-        self.assertIn('title="Z · Z Velký (Mage): ještě 1 lvl, pak procházka">1<', html)
+        self.assertIn('title="Z · Z Velký (Mage): ještě 1 lvl, pak akorát">1<', html)
 
     def test_loot_shows_ready_check_chars(self):
         """Loot ukáže postavy ze sloupců ready checku; ostatní jsou schované (lt-x) a do 🎲 se nepočítají."""

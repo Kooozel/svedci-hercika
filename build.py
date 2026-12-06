@@ -508,8 +508,9 @@ def plan_dungeons(members, dungeons, chars=None):
         # odehraný dungeon, do kterého se ještě někdo levelem vejde (alt), ukáže ready check jako minulý
         past = bool(d.get("done")) and d["max"] >= lowest
         rows.append({**d, "status": status, "pick": pick, "fit": fit, "near": near, "past": past})
-    # Víc lidí v rozsahu > vyšší dungeon > užší rozsah
-    best = max((r for r in rows if not r.get("done")), key=lambda r: (r["fit"], r["min"], -r["max"]), default=None)
+    # Víc lidí v rozsahu > dřív přestane být výzva (walk_level) > vyšší dungeon > užší rozsah
+    best = max((r for r in rows if not r.get("done")),
+               key=lambda r: (r["fit"], -walk_level(r), r["min"], -r["max"]), default=None)
     return rows, best
 
 
@@ -1824,13 +1825,14 @@ AHEAD_BEFORE, AHEAD_AFTER = 2, 3  # na mobilu jen tolik dungeonů před a po př
 
 
 def walk_level(r):
-    """Poslední level, kdy dungeon ještě není procházka: konec rozsahu, nebo Wowhead Easy, co přijde dřív."""
+    """Level, kdy je dungeon akorát: začátek Wowhead At Level, nebo konec rozsahu, co přijde dřív.
+    Výš už je moc lehký. Schválně přísně, ať dungeony nejsou procházka."""
     diff = r.get("difficulty")
-    return min(r["max"], diff[3]) if diff else r["max"]
+    return min(r["max"], diff[2]) if diff else r["max"]
 
 
 def reserve_char(group, r):
-    """Postava hráče pro Kam dál: z těch, co se do dungeonu vejdou, ta s největší rezervou do procházky,
+    """Postava hráče pro Kam dál: z těch, co se do dungeonu vejdou, ta s největší rezervou do „akorát“,
     jinak nejbližší pod rozsahem, a když jsou všechny nad ním, ta nejnižší."""
     cap = walk_level(r)
     inside = [c for c in group if r["min"] <= c["level"] <= cap]
@@ -1849,7 +1851,7 @@ def player_groups(members, by_slug):
 
 
 def ahead_rows(rows, members, by_slug=None):
-    """Dungeony začínající pod AHEAD_UNTIL, které aspoň pro jednu postavu ještě nejsou procházka, nejdřív ty, co utečou."""
+    """Dungeony začínající pod AHEAD_UNTIL, které aspoň pro jednu postavu ještě nejsou moc lehké, nejdřív ty, co utečou."""
     groups = player_groups(members, by_slug or {})
     keep = [r for r in rows if r["min"] < AHEAD_UNTIL
             and any(reserve_char(g, r)["level"] <= walk_level(r) for g in groups)]
@@ -1857,15 +1859,15 @@ def ahead_rows(rows, members, by_slug=None):
 
 
 def ahead_cell(r, m):
-    """(css třída, text, tooltip) pro jednu postavu: kolik levelů zbývá do procházky."""
+    """(css třída, text, tooltip) pro jednu postavu: kolik levelů zbývá do „akorát“."""
     lvl, cap, name = m["level"], walk_level(r), f'{who_name(m)} ({m.get("class") or "?"})'
     if lvl < r["min"]:
         return "low", f"za {r['min'] - lvl}", f"{name}: dungeon od levelu {r['min']}"
     if lvl > cap:
-        return "late", "pozdě", f"{name}: od levelu {cap + 1} už procházka"
+        return "late", "pozdě", f"{name}: od levelu {cap + 1} už moc lehké"
     left = cap - lvl
     kind = "last" if left == 0 else "soon" if left <= 2 else "ok"
-    return kind, str(left), f"{name}: ještě {left} lvl, pak procházka" if left else f"{name}: poslední level, pak procházka"
+    return kind, str(left), f"{name}: ještě {left} lvl, pak akorát" if left else f"{name}: teď akorát, pak už moc lehké"
 
 
 def ahead_text(t):
@@ -1923,17 +1925,17 @@ def ahead_table(rows, best, members, by_slug=None):
                     f'{mark}{dungeon_name(r["name"])}</th><td class="ah-cap">{walk_level(r)}</td>{cells}</tr>')
     if not body:
         return ""
-    return (f'<p class="eyebrow">Kam dál · levely do procházky</p>'
+    return (f'<p class="eyebrow">Kam dál · levely do „akorát“</p>'
             f'<div class="ah-wrap"><table class="ahead"><thead><tr><th>Dungeon</th>'
-            f'<th title="poslední level, kdy to ještě není procházka (konec rozsahu nebo Wowhead Easy)"><span class="ah-long">do lvl</span><span class="ah-short">lvl</span></th>{head}</tr></thead>'
+            f'<th title="level, kdy je dungeon akorát (začátek Wowhead „akorát“, nebo konec rozsahu)"><span class="ah-long">do lvl</span><span class="ah-short">lvl</span></th>{head}</tr></thead>'
             f'<tbody>{"".join(body)}</tbody></table></div>'
             f'{f"<button type=button class=ah-more data-n={far}>další dungeony ({far}) ▾</button>" if far else ""}'
             f'<p class="ah-legend"><span class="ah ah-ok">5</span> rezerva <span class="ah ah-soon">2</span> brzy uteče '
             f'<span class="ah ah-last">0</span> poslední level <span class="ah ah-low">za 3</span> ještě nízko '
-            f'<span class="ah ah-late">pozdě</span> procházka'
+            f'<span class="ah ah-late">pozdě</span> moc lehké'
             + (' <span class="ah ah-ok ah-alt" style="--alt:var(--muted)">5</span> jde alt (tečka = barva povolání)'
                if any(len(g) > 1 for g in groups) else "") + '</p>'
-            f'<p class="ah-note"><b>do lvl</b> = poslední level, kdy dungeon ještě není procházka (konec rozsahu, nebo dřív podle Wowhead Easy)</p>')
+            f'<p class="ah-note"><b>do lvl</b> = level, kdy je dungeon akorát (začátek „akorát“ podle Wowheadu, nebo dřív konec rozsahu). Výš už je moc lehký.</p>')
 
 
 def picked(r, m, by_slug):
@@ -3455,8 +3457,8 @@ function syncCols(){
 const AH=new WeakMap();
 function aheadCell(r,s){const [,,,lvl,cl,,lb]=NAMES[s],who=lb+' ('+cl+')',min=+r.dataset.min,cap=+r.dataset.cap;
   if(lvl<min)return['low','za '+(min-lvl),who+': dungeon od levelu '+min];
-  if(lvl>cap)return['late','pozdě',who+': od levelu '+(cap+1)+' už procházka'];
-  const left=cap-lvl;return[left===0?'last':left<=2?'soon':'ok',String(left),left?who+': ještě '+left+' lvl, pak procházka':who+': poslední level, pak procházka']}
+  if(lvl>cap)return['late','pozdě',who+': od levelu '+(cap+1)+' už moc lehké'];
+  const left=cap-lvl;return[left===0?'last':left<=2?'soon':'ok',String(left),left?who+': ještě '+left+' lvl, pak akorát':who+': teď akorát, pak už moc lehké']}
 function syncAhead(){document.querySelectorAll('.ahead tbody tr[data-min]').forEach(r=>r.querySelectorAll('td[data-player]').forEach(td=>{
   if(!AH.has(td))AH.set(td,td.innerHTML);const s=colOf(td.dataset.player);
   if(!s||!NAMES[s]){td.innerHTML=AH.get(td);return}
