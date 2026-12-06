@@ -1,0 +1,348 @@
+{
+ "date": "2026-12-06",
+ "dungeon": "Gnomeregan",
+ "recorder": "kozel-mourningale",
+ "manual": false,
+ "minutes": 58,
+ "party": [
+  "Ironpunch-Ironpunch",
+  "cildac-velky",
+  "horaes-velký",
+  "johnie-rotking",
+  "kozel-mourningale"
+ ],
+ "deaths": [
+  {
+   "t": "56:57",
+   "who": "kozel-mourningale"
+  }
+ ],
+ "deaths_by_player": {
+  "kozel-mourningale": 1
+ },
+ "killers": {},
+ "wipes": [],
+ "pulls": 71,
+ "pulls_by_player": {},
+ "deadly_pulls": [],
+ "cc_breaks": [],
+ "bosses": [
+  {
+   "t": "8:30",
+   "name": "Grubbis"
+  },
+  {
+   "t": "20:38",
+   "name": "Viscous Fallout"
+  },
+  {
+   "t": "27:56",
+   "name": "Electrocutioner 6000"
+  },
+  {
+   "t": "32:39",
+   "name": "Crowd Pummeler 9-60"
+  },
+  {
+   "t": "48:20",
+   "name": "Mekgineer Thermaplugg"
+  }
+ ],
+ "res": [],
+ "corpse_runs": {
+  "kozel-mourningale": 1
+ },
+ "dead_seconds": {
+  "kozel-mourningale": 37
+ },
+ "levels": [],
+ "loot": [
+  {
+   "item": "Silver-thread Cloak",
+   "id": 4713,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "cildac-velky",
+   "t": "4:36"
+  },
+  {
+   "item": "Silver-thread Gloves",
+   "id": 6393,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "Ironpunch Ironpunch",
+   "t": "4:39"
+  },
+  {
+   "item": "Silver-thread Cloak",
+   "id": 4713,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "cildac-velky",
+   "t": "5:27"
+  },
+  {
+   "item": "Silver-thread Cuffs",
+   "id": 4036,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "cildac-velky",
+   "t": "7:16"
+  },
+  {
+   "item": "Grubbis Paws",
+   "id": 9445,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "8:39"
+  },
+  {
+   "item": "Battlesmasher of the Bear",
+   "id": 15224,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "10:22"
+  },
+  {
+   "item": "Polished Zweihander of the Prophet",
+   "id": 15249,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "horaes-velký",
+   "t": "11:23"
+  },
+  {
+   "item": "Silver-thread Amice",
+   "id": 6395,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "cildac-velky",
+   "t": "12:13"
+  },
+  {
+   "item": "Toxic Revenger",
+   "id": 9453,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "20:48"
+  },
+  {
+   "item": "Pattern: Totemic Leather Helm",
+   "id": 252817,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "20:51"
+  },
+  {
+   "item": "Moss Agate",
+   "id": 1206,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "horaes-velký",
+   "t": "24:28"
+  },
+  {
+   "item": "Spidertank Oilrag",
+   "id": 9448,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "28:07"
+  },
+  {
+   "item": "Sage's Gloves of the Hierophant",
+   "id": 6615,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "horaes-velký",
+   "t": "31:48"
+  },
+  {
+   "item": "Thermaplugg Medal of Honor",
+   "id": 274068,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "32:51"
+  },
+  {
+   "item": "Conjurer's Cloak of the Beast",
+   "id": 9847,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "36:37"
+  },
+  {
+   "item": "Infiltrator Bracers of the Hierophant",
+   "id": 7410,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "43:55"
+  },
+  {
+   "item": "Infiltrator Boots of Nature Protection",
+   "id": 7409,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "46:28"
+  },
+  {
+   "item": "Glass Shooter",
+   "id": 9456,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "Ironpunch Ironpunch",
+   "t": "46:30"
+  },
+  {
+   "item": "Security DELTA Data Access Card",
+   "id": 9327,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "48:48"
+  },
+  {
+   "item": "Electromagnetic Gigaflux Reactivator",
+   "id": 9492,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "horaes-velký",
+   "t": "48:51"
+  },
+  {
+   "item": "Elder's Pants of Stamina",
+   "id": 7368,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "Ironpunch Ironpunch",
+   "t": "48:55"
+  },
+  {
+   "item": "Moss Agate",
+   "id": 1206,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "horaes-velký",
+   "t": "54:00"
+  }
+ ],
+ "needs": [
+  {
+   "item": "Silver-thread Cloak",
+   "id": 4713,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "cildac-velky",
+   "roll": "need",
+   "t": "4:31"
+  },
+  {
+   "item": "Silver-thread Cloak",
+   "id": 4713,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "cildac-velky",
+   "roll": "need",
+   "t": "5:23"
+  },
+  {
+   "item": "Silver-thread Cuffs",
+   "id": 4036,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "cildac-velky",
+   "roll": "need",
+   "t": "7:14"
+  },
+  {
+   "item": "Grubbis Paws",
+   "id": 9445,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "8:39"
+  },
+  {
+   "item": "Silver-thread Amice",
+   "id": 6395,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "cildac-velky",
+   "roll": "need",
+   "t": "11:50"
+  },
+  {
+   "item": "Spidertank Oilrag",
+   "id": 9448,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "cildac-velky",
+   "roll": "need",
+   "t": "28:02"
+  },
+  {
+   "item": "Spidertank Oilrag",
+   "id": 9448,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "horaes-velký",
+   "roll": "need",
+   "t": "28:04"
+  },
+  {
+   "item": "Spidertank Oilrag",
+   "id": 9448,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "kozel-mourningale",
+   "roll": "need",
+   "t": "28:07"
+  },
+  {
+   "item": "Thermaplugg Medal of Honor",
+   "id": 274068,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "32:51"
+  },
+  {
+   "item": "Electromagnetic Gigaflux Reactivator",
+   "id": 9492,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "horaes-velký",
+   "roll": "need",
+   "t": "48:30"
+  },
+  {
+   "item": "Electromagnetic Gigaflux Reactivator",
+   "id": 9492,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "cildac-velky",
+   "roll": "need",
+   "t": "48:36"
+  },
+  {
+   "item": "Electromagnetic Gigaflux Reactivator",
+   "id": 9492,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "kozel-mourningale",
+   "roll": "need",
+   "t": "48:51"
+  }
+ ],
+ "mobs": {}
+}

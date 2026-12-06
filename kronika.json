@@ -2,6 +2,115 @@
  "_info": "Kronika výprav, nejnovější nahoře se řadí sám. Pole zápisu: date (RRRR-MM-DD), title, dungeon (nepovinné), party (slugy postav z party.json), text (seznam odstavců), facts (krátká čísla a fakta pod zápisem), titles (nepovinné: ruční tituly za ten večer, slug → emoji, title, detail; přebijí ty ze statistik, platí jen den po výpravě). Na hlavní stránce je jen první odstavec posledního zápisu, celý text je na kronika.html.",
  "entries": [
   {
+   "date": "2026-12-06",
+   "title": "Smrt až po potlesku",
+   "dungeon": "Gnomeregan",
+   "party": [
+    "kozel-mourningale",
+    "johnie-rotking",
+    "horaes-velký",
+    "cildac-velky"
+   ],
+   "text": [
+    "Neděle v Dun Morogh, Gnomeregan za 58 minut a 71 pullů. Kozel, Johnie, Horaes a Cilda, pátý přišel zvenku. Padl Grubbis, Viscous Fallout, Electrocutioner 6000, Crowd Pummeler 9-60 a ve 48. minutě i Mekgineer Thermaplugg. Žádný wipe.",
+    "Jediná smrt přišla osm minut po Thermapluggovi. Kozel padl v 57. minutě, kdy už bylo po všem, 37 sekund ležel a pak si došel pro tělo.",
+    "Cilda si v Gnomeru ušil šatník ze stříbrné nitě: Silver-thread Cloak dvakrát, k tomu Cuffs a Amice, na všechno needoval. Johnie odnesl nejvíc: Grubbis Paws, Thermaplugg Medal of Honor, Battlesmasher, plášť, Infiltrator náramky i boty a k tomu Pattern: Totemic Leather Helm.",
+    "Na Spidertank Oilrag needovali tři, vyhrál ho Kozel, a k tomu má Toxic Revenger od Viscous Fallout. Na Electromagnetic Gigaflux Reactivator needovali zase tři a vyhrál Horaes. Ten si odnesl i Polished Zweihander, takže mage má teď obouruční meč. Zrza tentokrát chyběl."
+   ],
+   "facts": [
+    "Mekgineer Thermaplugg ⚰️",
+    "5 bossů za 58 min",
+    "71 pullů",
+    "1 smrt, Kozel po posledním bossovi 💀",
+    "Cilda: stříbrná nit 🧵",
+    "Johnie: medaile a plná torna 🎖️",
+    "Horaes: Gigaflux ⚡",
+    "Oilrag i Gigaflux: po 3 needech 🎲"
+   ],
+   "titles": {
+    "kozel-mourningale": {
+     "emoji": "💀",
+     "title": "Po potlesku",
+     "detail": "Jediná smrt večera, osm minut po posledním bossovi."
+    },
+    "cildac-velky": {
+     "emoji": "🧵",
+     "title": "Stříbrná nit",
+     "detail": "Silver-thread plášť dvakrát, k tomu manžety a ramena."
+    },
+    "johnie-rotking": {
+     "emoji": "🎖️",
+     "title": "Vyznamenaný",
+     "detail": "Thermaplugg Medal of Honor a nejvíc lootu z celé party."
+    },
+    "horaes-velký": {
+     "emoji": "⚡",
+     "title": "Reaktivátor",
+     "detail": "Na Gigaflux Reactivator needovali tři, vyhrál on."
+    }
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "title": "Armory na vlastní pěst",
+   "dungeon": "Scarlet Monastery: Armory",
+   "party": [
+    "kozel-mourningale",
+    "johnie-rotking"
+   ],
+   "text": [
+    "Armory jsme nešli jako parta, každý si ji prošel sám s cizími. Herod padl, klíč z Library se vyplatil."
+   ],
+   "facts": [
+    "Herod ⚰️",
+    "každý zvlášť 🚶"
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "title": "Čtyři needy na jednu píšťalku",
+   "dungeon": "Scarlet Monastery: Graveyard a Library",
+   "party": [
+    "kozel-mourningale",
+    "zrza-jegod",
+    "johnie-rotking",
+    "cildac-velky"
+   ],
+   "text": [
+    "Pátek, Tirisfal a klášter Scarlet Crusade. Graveyard a Library jedním tahem za 42 minut, pátý do party přišel zvenku. Padli Interrogator Vishas, Bloodmage Thalnos, Houndmaster Loksey a nakonec Arcanist Doan. Johnie dal ding na 37 deset sekund před prvním bossem, Kozel na 35 až v knihovně.",
+    "Jediná smrt večera patřila Cildovi ve 26. minutě. Mrtvý byl 66 sekund, pak vstal a šlo se dál. Žádný wipe, žádný běh od hřbitova.",
+    "Na Dog Whistle od Lokseyho needovali čtyři: Kozel, Johnie, Cilda i ten cizí. Píšťalku má Johnie a k ní Polished Skullcap a Basalt Ring, obojí vyhrál proti cizímu. Ten si aspoň odnesl Houndmaster Boomerang.",
+    "Doan oblékl Cildu: Robe of Doan a Hypnotic Blade, k tomu Nightsky Gloves a druhý Basalt Ring. Kozel jako priest odnesl Bloody Brass Knuckles a kroužková ramena, plus Plans: Golden Scale Leggings. Scarlet Key mají Zrza, Kozel i Cilda, takže do Armory se dostanou tři. Zrza si odnesl klíč. Jen klíč."
+   ],
+   "facts": [
+    "Arcanist Doan ⚰️",
+    "4 bossové za 42 min",
+    "1 smrt, Cilda 66 s 👻",
+    "Johnie: 37 🎉",
+    "Kozel: 35 🎉",
+    "Dog Whistle: 4 needy 🐕",
+    "Cilda: Doanův šatník 👘",
+    "Kozel: boxer v sutaně 🥊"
+   ],
+   "titles": {
+    "cildac-velky": {
+     "emoji": "👘",
+     "title": "Doanův šatník",
+     "detail": "Robe of Doan, Hypnotic Blade, rukavice a prsten. Jediná smrt večera, 66 sekund."
+    },
+    "johnie-rotking": {
+     "emoji": "🐕",
+     "title": "Psovod",
+     "detail": "Na Dog Whistle needovali čtyři, píšťalku má on."
+    },
+    "kozel-mourningale": {
+     "emoji": "🥊",
+     "title": "Kněz s boxerem",
+     "detail": "Priest odnesl Bloody Brass Knuckles a kroužková ramena."
+    }
+   }
+  },
+  {
    "date": "2026-11-30",
    "title": "Nula na hřbitově, jednička v kostkách",
    "dungeon": "Razorfen Kraul",

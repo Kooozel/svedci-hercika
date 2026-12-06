@@ -1,0 +1,330 @@
+{
+ "date": "2026-12-04",
+ "dungeon": "Scarlet Monastery",
+ "recorder": "kozel-mourningale",
+ "manual": false,
+ "minutes": 42,
+ "party": [
+  "Zalazane-Tchotli",
+  "cildac-velky",
+  "johnie-rotking",
+  "kozel-mourningale",
+  "zrza-jegod"
+ ],
+ "deaths": [
+  {
+   "t": "26:00",
+   "who": "cildac-velky",
+   "pull_by": null
+  }
+ ],
+ "deaths_by_player": {
+  "cildac-velky": 1
+ },
+ "killers": {},
+ "wipes": [],
+ "pulls": 50,
+ "pulls_by_player": {},
+ "deadly_pulls": [
+  {
+   "t": "25:36",
+   "by": null,
+   "mob": null,
+   "deaths": 1
+  }
+ ],
+ "cc_breaks": [],
+ "bosses": [
+  {
+   "t": "3:18",
+   "name": "Interrogator Vishas"
+  },
+  {
+   "t": "10:07",
+   "name": "Bloodmage Thalnos"
+  },
+  {
+   "t": "20:41",
+   "name": "Houndmaster Loksey"
+  },
+  {
+   "t": "38:23",
+   "name": "Arcanist Doan"
+  }
+ ],
+ "res": [
+  {
+   "t": "27:06",
+   "who": "cildac-velky",
+   "by": null,
+   "spell": null,
+   "in_combat": false
+  }
+ ],
+ "corpse_runs": {},
+ "dead_seconds": {
+  "cildac-velky": 66
+ },
+ "levels": [
+  {
+   "t": "3:08",
+   "who": "johnie-rotking",
+   "level": 37
+  },
+  {
+   "t": "32:14",
+   "who": "kozel-mourningale",
+   "level": 35
+  }
+ ],
+ "loot": [
+  {
+   "item": "Bloody Brass Knuckles",
+   "id": 7683,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "3:27"
+  },
+  {
+   "item": "Basalt Ring of the Bear",
+   "id": 11996,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "3:53"
+  },
+  {
+   "item": "Polished Skullcap",
+   "id": 274291,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "10:22"
+  },
+  {
+   "item": "Nightsky Gloves",
+   "id": 4040,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "cildac-velky",
+   "t": "14:31"
+  },
+  {
+   "item": "Dog Whistle",
+   "id": 3456,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "20:52"
+  },
+  {
+   "item": "Houndmaster Boomerang",
+   "id": 274292,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "Zalazane Tchotli",
+   "t": "20:59"
+  },
+  {
+   "item": "Archer's Bracers of Nature's Wrath",
+   "id": 9857,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "24:12"
+  },
+  {
+   "item": "Basalt Ring of the Defender",
+   "id": 11996,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "cildac-velky",
+   "t": "26:28"
+  },
+  {
+   "item": "Mail Combat Spaulders",
+   "id": 6404,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "29:31"
+  },
+  {
+   "item": "Plans: Golden Scale Leggings",
+   "id": 3872,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "30:31"
+  },
+  {
+   "item": "Aquamarine",
+   "id": 7909,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "32:19"
+  },
+  {
+   "item": "Robe of Doan",
+   "id": 7711,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "cildac-velky",
+   "t": "38:53"
+  },
+  {
+   "item": "Hypnotic Blade",
+   "id": 7714,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "cildac-velky",
+   "t": "38:54"
+  },
+  {
+   "item": "The Scarlet Key",
+   "id": 7146,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "zrza-jegod",
+   "t": "39:04"
+  },
+  {
+   "item": "The Scarlet Key",
+   "id": 7146,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "39:33"
+  },
+  {
+   "item": "The Scarlet Key",
+   "id": 7146,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "cildac-velky",
+   "t": "39:48"
+  }
+ ],
+ "needs": [
+  {
+   "item": "Basalt Ring of the Bear",
+   "id": 11996,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "3:44"
+  },
+  {
+   "item": "Basalt Ring of the Bear",
+   "id": 11996,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "Zalazane Tchotli",
+   "roll": "need",
+   "t": "3:53"
+  },
+  {
+   "item": "Polished Skullcap",
+   "id": 274291,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "10:12"
+  },
+  {
+   "item": "Polished Skullcap",
+   "id": 274291,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "Zalazane Tchotli",
+   "roll": "need",
+   "t": "10:22"
+  },
+  {
+   "item": "Nightsky Gloves",
+   "id": 4040,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "cildac-velky",
+   "roll": "need",
+   "t": "14:21"
+  },
+  {
+   "item": "Dog Whistle",
+   "id": 3456,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "kozel-mourningale",
+   "roll": "need",
+   "t": "20:48"
+  },
+  {
+   "item": "Dog Whistle",
+   "id": 3456,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "20:48"
+  },
+  {
+   "item": "Dog Whistle",
+   "id": 3456,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "Zalazane Tchotli",
+   "roll": "need",
+   "t": "20:52"
+  },
+  {
+   "item": "Dog Whistle",
+   "id": 3456,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "cildac-velky",
+   "roll": "need",
+   "t": "20:52"
+  },
+  {
+   "item": "Basalt Ring of the Defender",
+   "id": 11996,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "cildac-velky",
+   "roll": "need",
+   "t": "26:28"
+  },
+  {
+   "item": "Aquamarine",
+   "id": 7909,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "32:18"
+  },
+  {
+   "item": "Robe of Doan",
+   "id": 7711,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "cildac-velky",
+   "roll": "need",
+   "t": "38:52"
+  },
+  {
+   "item": "Hypnotic Blade",
+   "id": 7714,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "cildac-velky",
+   "roll": "need",
+   "t": "38:54"
+  }
+ ],
+ "mobs": {}
+}

@@ -1,0 +1,129 @@
+{
+ "date": "2026-12-05",
+ "dungeon": "Scarlet Monastery",
+ "recorder": "kozel-mourningale",
+ "manual": false,
+ "minutes": 20,
+ "party": [
+  "Hell-Dead",
+  "Lyh-Flare",
+  "Sunadruida-Hoodedcrow",
+  "johnie-rotking",
+  "kozel-mourningale"
+ ],
+ "deaths": [],
+ "deaths_by_player": {},
+ "killers": {},
+ "wipes": [],
+ "pulls": 30,
+ "pulls_by_player": {},
+ "deadly_pulls": [],
+ "cc_breaks": [],
+ "bosses": [
+  {
+   "t": "16:23",
+   "name": "Herod"
+  }
+ ],
+ "res": [],
+ "corpse_runs": {},
+ "dead_seconds": {},
+ "levels": [],
+ "loot": [
+  {
+   "item": "Jade",
+   "id": 1529,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "4:35"
+  },
+  {
+   "item": "Conjurer's Shoes of Stamina",
+   "id": 9845,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "Sunadruida Hoodedcrow",
+   "t": "5:55"
+  },
+  {
+   "item": "Aurora Cowl",
+   "id": 4041,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "Hell Dead",
+   "t": "7:03"
+  },
+  {
+   "item": "Strong Iron Lockbox",
+   "id": 4636,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "Sunadruida Hoodedcrow",
+   "t": "8:06"
+  },
+  {
+   "item": "Strong Iron Lockbox",
+   "id": 4636,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "Lyh Flare",
+   "t": "14:53"
+  },
+  {
+   "item": "Ravager",
+   "id": 7717,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "16:37"
+  },
+  {
+   "item": "Pattern: Green Silk Pack",
+   "id": 5774,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "19:12"
+  }
+ ],
+ "needs": [
+  {
+   "item": "Aurora Cowl",
+   "id": 4041,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "Hell Dead",
+   "roll": "need",
+   "t": "6:57"
+  },
+  {
+   "item": "Aurora Cowl",
+   "id": 4041,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "kozel-mourningale",
+   "roll": "need",
+   "t": "7:03"
+  },
+  {
+   "item": "Pattern: Green Silk Pack",
+   "id": 5774,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "kozel-mourningale",
+   "roll": "need",
+   "t": "18:54"
+  },
+  {
+   "item": "Sentinel Breastplate of Power",
+   "id": 7439,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "Hell Dead",
+   "roll": "need",
+   "t": "18:59"
+  }
+ ],
+ "mobs": {}
+}

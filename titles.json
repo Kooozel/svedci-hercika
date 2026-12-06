@@ -2,6 +2,7 @@
  "_info": "Tituly za včerejší večer. Klíč je anglický název statistiky z Blizzard API (nebo _xp, _lvl). forms = tvary čísla pro 1 / 2–4 / 5+, {n} je číslo. V line je {v} vyskloňované číslo. min = od kolika se titul dává, bonus = jak moc je vtipný (vyšší vyhrává). Varianty se střídají podle dne, stejná statistika stejnému člověku nejdřív za tři dny.",
  "stats": {
   "_lvl": {"emoji": "🎉", "min": 1, "bonus": 0.9, "forms": ["+{n} level", "+{n} levely", "+{n} levelů"], "titles": [
+   {"name": "Level navíc", "line": "{v}. Výbava zase o kousek zaostává."},
    {"name": "Oslavenec", "line": "{v}. Dort je v Orgrimmaru."},
    {"name": "Ding!", "line": "{v}. Ten zvuk nikdy neomrzí."},
    {"name": "Povýšený", "line": "{v}. Talentový bod čeká na rozmyšlení."},
@@ -64,6 +65,7 @@
    {"name": "Ochutnávač", "line": "{v}. Nic nezůstalo v batohu."}
   ]},
   "Need rolls made on loot": {"emoji": "🎲", "min": 2, "bonus": 0.4, "forms": ["{n}× need", "{n}× need", "{n}× need"], "titles": [
+   {"name": "Vždycky ano", "line": "{v}. Tlačítko Need má ohmatané dohladka."},
    {"name": "Lovec štěstí", "line": "{v}. Potřebuje to. Všechno."},
    {"name": "Muž v nouzi", "line": "{v}. Ten plášť se mu fakt hodí."},
    {"name": "Kostkař", "line": "{v}. Kostky jsou jeho kamarádi."},
@@ -109,6 +111,7 @@
    {"name": "Teleportér", "line": "{v}. Proč chodit pěšky."}
   ]},
   "Total 5-player dungeons entered": {"emoji": "🏰", "min": 1, "bonus": 0.2, "forms": ["{n} dungeon", "{n} dungeony", "{n} dungeonů"], "titles": [
+   {"name": "Stálý návštěvník", "line": "{v}. U vchodu už ho znají."},
    {"name": "Jeskyňář", "line": "{v}. Tma mu nevadí."},
    {"name": "Průzkumník podzemí", "line": "{v}. Tam, kam slunce nesvítí."},
    {"name": "Dobrodruh", "line": "{v}. Pro tohle se to hraje."}
