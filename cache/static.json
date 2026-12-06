@@ -1720,6 +1720,16 @@
 "req": 11,
 "sub": "Leather"
 },
+"4251": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135039.jpg",
+"inv": "SHOULDER",
+"kind": "Armor",
+"level": 26,
+"name": "Hillman's Shoulders",
+"quality": "UNCOMMON",
+"req": 21,
+"sub": "Leather"
+},
 "4255": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132723.jpg",
 "inv": "CHEST",
@@ -1970,6 +1980,26 @@
 "req": 0,
 "sub": "Parts"
 },
+"4364": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133849.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 15,
+"name": "Coarse Blasting Powder",
+"quality": "COMMON",
+"req": 0,
+"sub": "Parts"
+},
+"4365": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133714.jpg",
+"inv": "NON_EQUIP",
+"kind": "Consumable",
+"level": 20,
+"name": "Coarse Dynamite",
+"quality": "COMMON",
+"req": 0,
+"sub": "Explosives"
+},
 "4405": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134441.jpg",
 "inv": "NON_EQUIP",
@@ -2076,6 +2106,16 @@
 "kind": "Container",
 "level": 15,
 "name": "Red Woolen Bag",
+"quality": "COMMON",
+"req": 0,
+"sub": "Bag"
+},
+"5764": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133631.jpg",
+"inv": "BAG",
+"kind": "Container",
+"level": 25,
+"name": "Green Silk Pack",
 "quality": "COMMON",
 "req": 0,
 "sub": "Bag"
@@ -2510,6 +2550,16 @@
 "req": 9,
 "sub": "Leather"
 },
+"7372": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133634.jpg",
+"inv": "BAG",
+"kind": "Quiver",
+"level": 35,
+"name": "Heavy Leather Ammo Pouch",
+"quality": "UNCOMMON",
+"req": 30,
+"sub": "Ammo Pouch"
+},
 "787": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133910.jpg",
 "inv": "NON_EQUIP",
@@ -2578,6 +2628,16 @@
 "name": "Crafted Light Shot",
 "quality": "COMMON",
 "req": 5,
+"sub": "Bullet"
+},
+"8068": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132384.jpg",
+"inv": "AMMO",
+"kind": "Projectile",
+"level": 20,
+"name": "Crafted Heavy Shot",
+"quality": "COMMON",
+"req": 15,
 "sub": "Bullet"
 },
 "818": {
@@ -3711,6 +3771,24 @@
 ]
 ]
 },
+"2177": {
+"item": 4251,
+"name": "Hillman's Shoulders",
+"reagents": [
+[
+4233,
+1
+],
+[
+2319,
+4
+],
+[
+2321,
+1
+]
+]
+},
 "2195": {
 "item": 4231,
 "name": "Cured Light Hide",
@@ -4287,6 +4365,44 @@
 ]
 ]
 },
+"2425": {
+"item": 4364,
+"name": "Coarse Blasting Powder",
+"reagents": [
+[
+2836,
+1
+]
+]
+},
+"2426": {
+"item": 8068,
+"name": "Crafted Heavy Shot",
+"reagents": [
+[
+4364,
+1
+],
+[
+2840,
+1
+]
+]
+},
+"2427": {
+"item": 4365,
+"name": "Coarse Dynamite",
+"reagents": [
+[
+4364,
+3
+],
+[
+2589,
+1
+]
+]
+},
 "3324": {
 "item": 2840,
 "name": "Smelt Copper",
@@ -4422,6 +4538,28 @@
 [
 3182,
 2
+]
+]
+},
+"4023": {
+"item": 5764,
+"name": "Green Silk Pack",
+"reagents": [
+[
+4305,
+5
+],
+[
+4234,
+3
+],
+[
+2321,
+3
+],
+[
+2605,
+1
 ]
 ]
 },
@@ -5214,6 +5352,20 @@
 [
 2320,
 4
+]
+]
+},
+"5048": {
+"item": 7372,
+"name": "Heavy Leather Ammo Pouch",
+"reagents": [
+[
+4234,
+8
+],
+[
+2321,
+2
 ]
 ]
 },
@@ -9139,6 +9291,14 @@
 "AGILITY": 2,
 "ARMOR": 40,
 "STAMINA": 2
+}
+},
+"4251": {
+"v": 2,
+"values": {
+"ARMOR": 65,
+"SPIRIT": 3,
+"STAMINA": 5
 }
 },
 "4307": {
