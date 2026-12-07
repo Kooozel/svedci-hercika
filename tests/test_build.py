@@ -405,15 +405,30 @@ class Dungeons(unittest.TestCase):
         self.assertEqual(build.walk_level({"min": 35, "max": 38, "difficulty": [30, 37, 40, 43]}), 38)
         self.assertEqual(build.walk_level({"min": 28, "max": 38}), 38)
 
+    def test_start_level_is_wowhead_hard(self):
+        self.assertEqual(build.start_level({"min": 44, "max": 54, "difficulty": [40, 42, 44, 50]}), 40)
+        self.assertEqual(build.start_level({"min": 28, "max": 38}), 28)
+        r = {"name": "ZF", "zone": "z", "min": 44, "max": 54, "difficulty": [40, 42, 44, 50]}
+        self.assertEqual(build.ahead_cell(r, member("a", level=39))[:2], ("low", "za 1"))
+        self.assertEqual(build.ahead_cell(r, member("a", level=40))[:2], ("ok", "4"))
+
+    def test_ahead_names_link_to_ready_check(self):
+        ds = [{"name": "SM", "zone": "z", "min": 28, "max": 38}, {"name": "RFK", "zone": "z", "min": 30, "max": 40}]
+        team = [member("a", level=30)]
+        rows, best = build.plan_dungeons(team, ds)
+        html = build.ahead_table(rows, best, team, ready={"SM"})
+        self.assertIn('<a class="ah-go" href="#ready" data-dungeon="SM"', html)
+        self.assertNotIn('data-dungeon="RFK"', html)  # bez ready checku jen text
+
     def test_ahead_rows_drop_walks_and_far_dungeons(self):
         ds = [{"name": "RFC", "zone": "z", "min": 13, "max": 18, "done": True},
               {"name": "WC", "zone": "z", "min": 15, "max": 25, "difficulty": [15, 17, 19, 24], "done": True},
               {"name": "RFK", "zone": "z", "min": 30, "max": 40, "difficulty": [25, 28, 31, 34]},
               {"name": "SM", "zone": "z", "min": 28, "max": 38},
-              {"name": "RFD", "zone": "z", "min": 40, "max": 50}]
+              {"name": "RFD", "zone": "z", "min": build.AHEAD_UNTIL, "max": build.AHEAD_UNTIL + 10}]
         team = [member("a", level=29), member("alt", level=19)]
         rows, _ = build.plan_dungeons(team, ds)
-        # RFC je moc lehké pro všechny, RFD začíná až na 40; řazení podle toho, co uteče dřív
+        # RFC je moc lehké pro všechny, RFD začíná až na AHEAD_UNTIL; řazení podle toho, co uteče dřív
         self.assertEqual([r["name"] for r in build.ahead_rows(rows, team)], ["WC", "RFK", "SM"])
 
     def test_ahead_table_hides_far_rows_on_mobile(self):
@@ -502,7 +517,7 @@ class Dungeons(unittest.TestCase):
 
     def test_ahead_cell(self):
         rfk = {"name": "RFK", "min": 30, "max": 40, "difficulty": [25, 28, 34, 37]}
-        self.assertEqual(build.ahead_cell(rfk, member("a", level=24))[:2], ("low", "za 6"))
+        self.assertEqual(build.ahead_cell(rfk, member("a", level=24))[:2], ("low", "za 1"))  # od Hard 25, ne od min 30
         self.assertEqual(build.ahead_cell(rfk, member("a", level=30))[:2], ("ok", "4"))
         self.assertEqual(build.ahead_cell(rfk, member("a", level=33))[:2], ("soon", "1"))
         self.assertEqual(build.ahead_cell(rfk, member("a", level=34))[:2], ("last", "0"))
@@ -816,6 +831,25 @@ class Alts(unittest.TestCase):
             return build.ready_check("t", "eu", [row], row, party, catalog)[0]
         finally:
             build.api_get = orig
+
+    def test_wanted_dungeon_gets_check_without_quests(self):
+        """Dungeon z Kam dál má ready check, i když je daleko a v katalogu nemá questy."""
+        party = [{**self.char("a", 30), "name": "A Velký"}]
+        catalog = {"D": {"quests": [{"id": 1, "name": "Q", "sharable": True}]}}
+        rows = [{"name": "D", "min": 24, "max": 32, "near": True}, {"name": "Far", "min": 45, "max": 52, "near": False}]
+        orig = build.api_get
+        build.api_get = lambda *a: {}
+        try:
+            plain = build.ready_check("t", "eu", rows, rows[0], party, catalog)
+            checks = build.ready_check("t", "eu", rows, rows[0], party, catalog, {"D", "Far"})
+        finally:
+            build.api_get = orig
+        self.assertEqual([c["title"] for c in plain], ["D"])
+        far = next(c for c in checks if c["title"] == "Far")
+        self.assertTrue(far["unknown"])
+        html = build.ready_box(far, party, 1)
+        self.assertIn("zatím nemáme sepsané", html)
+        self.assertNotIn("Nemusíš nikam chodit", html)
 
     def test_each_wing_has_own_check_with_its_quests(self):
         catalog = {"SM": {"quests": [{"id": 1, "name": "Everywhere", "sharable": True},

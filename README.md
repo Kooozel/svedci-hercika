@@ -36,7 +36,7 @@ Data se berou z oficiálního Blizzard API (záloha: veřejná Armory), stránka
 - **Příští výprava:** dungeon, rozsah levelů a souhrn ready checku. Souhrn má za každého hráče, co jeho postavě chybí („Johnie ✋ 1× dojít“).
   S vybranou postavou začíná „Ty (jméno): …“ a ukazuje jen ty ostatní, kteří ještě něco potřebují; za ostatní hráče mluví o postavě
   z jejich sloupce v ready checku (odhad, nebo co jsi jim přepnul). Když se vybraná postava do dungeonu nevejde, řekne to. Odkaz vede na celý ready check. Pod tím mřížka „Kam dál“: dungeony začínající
-  pod 40 (`AHEAD_UNTIL`) × hráči, kolik levelů zbývá, než bude dungeon akorát (výš už je moc lehký). Za hráče se v každém řádku bere postava
+  pod 50 (`AHEAD_UNTIL`) × hráči, kolik levelů zbývá, než bude dungeon akorát (výš už je moc lehký). Začátek („za N“) je Wowhead „na krev“ (Hard), bez obtížnosti začátek rozsahu. Za hráče se v každém řádku bere postava
   s největší rezervou (nejnižší, která se do dungeonu vejde; jinak nejbližší pod rozsahem), tooltip buňky řekne kterou.
   Jen řádek příští výpravy bere stejnou postavu jako ready check, ať se mřížka a tabulka questů pod ní neliší.
   Tvůj sloupec a ručně přepnuté sloupce z ready checku počítají ve všech řádcích se zvolenou postavou. Hranice „do lvl“ je konec

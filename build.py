@@ -530,8 +530,9 @@ def default_lineup(r, members):
     return list(picked.values())
 
 
-def ready_check(token, region, rows, best, members, catalog):
+def ready_check(token, region, rows, best, members, catalog, wanted=()):
     """Dungeonové questy z dungeonů v dosahu a stav každé postavy včetně altů.
+    Dungeony z `wanted` (řádky Kam dál) mají ready check vždycky, ať jde každý z Kam dál otevřít; bez questů v katalogu s `unknown`.
     `holders` říká, kdo může quest nasdílet: postava jiného hráče, která se do dungeonu levelem vejde a má ho v logu."""
     with_quests = [m for m in members if "quests_active" in m]
     if not token or not with_quests:
@@ -558,11 +559,13 @@ def ready_check(token, region, rows, best, members, catalog):
 
     checks, seen = [], set()
     # nejdřív příští výprava, pak dungeony v dosahu, nakonec už odehrané (podívat se, co zbylo altům)
-    for r in sorted((r for r in rows if r["near"] or r.get("past")), key=lambda r: (r.get("past", False), r is not best)):
+    for r in sorted((r for r in rows if r["near"] or r.get("past") or r["name"] in wanted),
+                    key=lambda r: (r.get("past", False), r is not best)):
         # křídla jako "Scarlet Monastery: Library" mají jeden seznam questů, každé křídlo z něj bere,
         # co se v něm dělá (`wings` u questu, bez něj ve všech)
         key = r["name"] if r["name"] in catalog else r["name"].split(":")[0]
-        if key not in catalog or r["name"] in seen:
+        known = key in catalog
+        if (not known and r["name"] not in wanted) or r["name"] in seen:
             continue
         seen.add(r["name"])
         wing = r["name"].split(":", 1)[1].strip() if key != r["name"] else None
@@ -570,7 +573,7 @@ def ready_check(token, region, rows, best, members, catalog):
         quests = []
         lineup = default_lineup(r, with_quests)
         fits = {s for s in active if span[0] <= levels[s] <= span[1]}
-        for q in catalog[key]["quests"]:
+        for q in catalog[key]["quests"] if known else []:
             if wing and q.get("wings") and wing not in q["wings"]:
                 continue
             qid, pre = q["id"], q.get("pre")
@@ -637,12 +640,14 @@ def ready_check(token, region, rows, best, members, catalog):
         take = sum(1 for q in quests for s in lineup if q["status"][s] in ("missing", "pre", "chain"))
         share = sum(1 for q in quests for s in lineup if q["status"][s] == "share")
         past = r.get("past", False)
-        if quests and (r is best or past or any(not q["unclaimed"] for q in quests)) and not all(q["finished"] for q in quests):
+        if r["name"] in wanted or (quests and (r is best or past or any(not q["unclaimed"] for q in quests))
+                                   and not all(q["finished"] for q in quests)):
             checks.append({"title": r["name"], "min": span[0], "max": span[1],
                            "difficulty": r.get("difficulty"),
                            "best": r is best, "past": past, "done": r.get("done") if past else None,
                            "quests": quests, "members": list(active), "lineup": lineup, "take": take, "share": share,
-                           "source": catalog[key].get("source"), "tavern": catalog[key].get("tavern")})
+                           "source": catalog[key].get("source") if known else None,
+                           "tavern": catalog[key].get("tavern") if known else None, "unknown": not known})
     return checks
 
 
@@ -1820,7 +1825,7 @@ def sheet(m, today, group=()):
 
 # ---------- hlavička ----------
 
-AHEAD_UNTIL = 40  # Příští výprava ukazuje dungeony, které začínají pod tímhle levelem
+AHEAD_UNTIL = 50  # Příští výprava ukazuje dungeony, které začínají pod tímhle levelem
 AHEAD_BEFORE, AHEAD_AFTER = 2, 3  # na mobilu jen tolik dungeonů před a po příští výpravě
 
 
@@ -1831,12 +1836,18 @@ def walk_level(r):
     return min(r["max"], diff[2]) if diff else r["max"]
 
 
+def start_level(r):
+    """Level, od kdy má smysl do dungeonu jít: Wowhead Hard („na krev“), bez obtížnosti začátek rozsahu."""
+    diff = r.get("difficulty")
+    return diff[0] if diff else r["min"]
+
+
 def reserve_char(group, r):
     """Postava hráče pro Kam dál: z těch, co se do dungeonu vejdou, ta s největší rezervou do „akorát“,
     jinak nejbližší pod rozsahem, a když jsou všechny nad ním, ta nejnižší."""
     cap = walk_level(r)
-    inside = [c for c in group if r["min"] <= c["level"] <= cap]
-    below = [c for c in group if c["level"] < r["min"]]
+    inside = [c for c in group if start_level(r) <= c["level"] <= cap]
+    below = [c for c in group if c["level"] < start_level(r)]
     if inside:
         return min(inside, key=lambda c: c["level"])
     if below:
@@ -1855,14 +1866,15 @@ def ahead_rows(rows, members, by_slug=None):
     groups = player_groups(members, by_slug or {})
     keep = [r for r in rows if r["min"] < AHEAD_UNTIL
             and any(reserve_char(g, r)["level"] <= walk_level(r) for g in groups)]
-    return sorted(keep, key=lambda r: (walk_level(r), r["min"]))
+    return sorted(keep, key=lambda r: (walk_level(r), start_level(r)))
 
 
 def ahead_cell(r, m):
     """(css třída, text, tooltip) pro jednu postavu: kolik levelů zbývá do „akorát“."""
     lvl, cap, name = m["level"], walk_level(r), f'{who_name(m)} ({m.get("class") or "?"})'
-    if lvl < r["min"]:
-        return "low", f"za {r['min'] - lvl}", f"{name}: dungeon od levelu {r['min']}"
+    start = start_level(r)
+    if lvl < start:
+        return "low", f"za {start - lvl}", f"{name}: dungeon od levelu {start}"
     if lvl > cap:
         return "late", "pozdě", f"{name}: od levelu {cap + 1} už moc lehké"
     left = cap - lvl
@@ -1889,10 +1901,18 @@ def dungeon_name(name):
     return e(name) if short == name else f'<span class="ah-long">{e(name)}</span><span class="ah-short">{e(short)}</span>'
 
 
-def ahead_table(rows, best, members, by_slug=None):
+def ahead_link(name, ready):
+    """Název dungeonu v Kam dál; s ready checkem odkaz, který ho tam vybere."""
+    if name not in ready:
+        return dungeon_name(name)
+    return f'<a class="ah-go" href="#ready" data-dungeon="{e(name)}" title="ready check: {e(name)}">{dungeon_name(name)}</a>'
+
+
+def ahead_table(rows, best, members, by_slug=None, ready=()):
     """Sloupec za hráče (members = hlavní postavy), v řádku jeho postava s největší rezervou (reserve_char),
     v řádku příští výpravy ta z ready checku (pick z plan_dungeons).
-    Stránka do sloupce vybraného hráče (a ručně přepnutých v ready checku) dá jeho zvolenou postavu, proto data-min a data-cap."""
+    Stránka do sloupce vybraného hráče (a ručně přepnutých v ready checku) dá jeho zvolenou postavu, proto data-min a data-cap.
+    Název dungeonu, který má ready check (ready = jeho názvy), je odkaz: stránka ho v ready checku vybere a sjede tam."""
     by_slug = by_slug or {}
     groups = player_groups(members, by_slug)
     pl = [e(m.get("player", m["slug"])) for m in members]
@@ -1921,8 +1941,8 @@ def ahead_table(rows, best, members, by_slug=None):
             alt = f' ah-alt" style="--alt:{cls_color(c)}' if c is not m else ""
             cells += f'<td data-player="{p}"><span class="ah ah-{k}{alt}" title="{e(tip)}">{ahead_text(t)}</span></td>'
         mark = "✓ " if r.get("done") else ""
-        body.append(f'<tr{cls} data-min="{r["min"]}" data-cap="{walk_level(r)}"><th scope="row" title="{e(r["name"])}, level {r["min"]}–{r["max"]}, {e(r["zone"])}">'
-                    f'{mark}{dungeon_name(r["name"])}</th><td class="ah-cap">{walk_level(r)}</td>{cells}</tr>')
+        body.append(f'<tr{cls} data-min="{start_level(r)}" data-cap="{walk_level(r)}"><th scope="row" title="{e(r["name"])}, level {r["min"]}–{r["max"]}, {e(r["zone"])}">'
+                    f'{mark}{ahead_link(r["name"], ready)}</th><td class="ah-cap">{walk_level(r)}</td>{cells}</tr>')
     if not body:
         return ""
     return (f'<p class="eyebrow">Kam dál · levely do „akorát“</p>'
@@ -1955,7 +1975,7 @@ def next_box(rows, best, members, checks, chars=None):
             f'<h2>{e(best["name"])}{"<span class=chip chip-new>nový</span>" if best.get("new") else ""}</h2>'
             f'<p class="next-meta"><span class="nx-range">level {best["min"]}–{best["max"]}</span>'
             f'<span>{e(best["zone"])}{note}</span></p>'
-            f'{rc}{ahead_table(rows, best, members, by_slug)}</section>')
+            f'{rc}{ahead_table(rows, best, members, by_slug, {c["title"] for c in checks})}</section>')
 
 
 def next_ready(check, best, members, by_slug):
@@ -2233,6 +2253,8 @@ def mine_card(check, m, by_slug, fit):
     if m.get("level") and s not in fit:
         off = f'<p class="m-off">Level {m["level"]}, dungeon je pro {check["min"]}–{check["max"]}.</p>'
     ready = "" if take or chain else '<p class="m-ok">✓ Nemusíš nikam chodit.</p>'
+    if check.get("unknown"):
+        ready = '<p class="m-line">Questy z tohohle dungeonu zatím nemáme sepsané.</p>'
     plain = [("V logu", log, lambda q: q["name"]), ("Začne až uvnitř", inside, lambda q: q["name"]),
              ("Až s levelem", low, lambda q: f'{q["name"]} ({q["req"]})')]
     lines = "".join(f'<p class="m-line"><b>{title}:</b> {e(", ".join(fmt(q) for q in qs))}</p>' for title, qs, fmt in plain if qs)
@@ -2346,6 +2368,9 @@ def party_table(check, members, by_slug, crew):
             cls += f' style="--cls:{CLASS_COLOR.get(q["limit"]["cls"], "var(--muted)")}"'
         body.append(f'<tr data-q="{i}"{cls}><th scope="row"><div class="q-name">{quest_link(q)}{share_label(q)}</div>'
                     f'<small>{quest_meta(q)}</small></th>{"".join(cell(q, m, d) for m, d in cols)}</tr>')
+    if not body:
+        empty = "Questy z tohohle dungeonu zatím nemáme sepsané." if check.get("unknown") else "✓ Žádný quest, který by parta potřebovala."
+        body.append(f'<tr><td class="rc-empty" colspan="{len(cols) + 1}">{empty}</td></tr>')
     # na mobilu stránka sbalí řádky, kde nikdo z ukázaných postav nic nemusí (hotovo nebo nemůže vzít)
     return (f'<div class="rc-party"><h4>Celá parta</h4>'
             f'<p class="rc-ready">✓ parta je na tenhle dungeon připravená</p>'
@@ -3124,7 +3149,7 @@ table.dungeons{width:100%;border-collapse:collapse;font-size:14px;min-width:520p
 .diff .dl-on+small{color:var(--gold)}
 .st{text-align:center!important;font-weight:600;white-space:nowrap}
 .rc-party{margin:0 0 12px}.rc-party h4{margin:0 0 8px;font-size:13px}.rc-party .note{margin:6px 0 0;color:var(--muted);font-size:12px}
-.rc-table th,.rc-table td{padding:6px 8px}
+.rc-table th,.rc-table td{padding:6px 8px}.rc-table td.rc-empty{text-align:left;color:var(--muted)}
 .rc-table thead th.who-col{text-transform:none;letter-spacing:0;font-size:13px;line-height:1.25;min-width:84px}
 .rc-table thead th.who-col b{display:block}.rc-table thead th.who-col small{display:block;color:var(--muted);font-weight:400;font-size:11px}
 .rc-table thead th.who-col small.gap{color:var(--warn)}
@@ -3291,6 +3316,7 @@ background:#0003;border:1px solid #ffffff10;border-radius:10px;padding:8px 12px}
 .ahead thead th{border-top:0;font-size:12px;font-weight:600;color:var(--cls,var(--muted));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ahead th:first-child{width:34%;text-align:left}.ahead th:nth-child(2){width:9%}
 .ahead tbody th{text-align:left;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ahead .ah-go{color:inherit}.ahead .ah-go:hover{color:var(--gold);text-decoration:underline}
 .ah-cap{color:var(--gold);font-size:12px}
 .ah-best td,.ah-best th{background:#e8b85c14}.ah-best th{color:var(--gold)}
 .ah-done th{color:var(--muted);font-weight:400}
@@ -3580,6 +3606,8 @@ document.querySelectorAll('.ah-old-btn').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('.ah-more').forEach(b=>b.addEventListener('click',()=>{const t=b.previousElementSibling.querySelector('.ahead'),
   on=t.classList.toggle('ah-open');b.textContent=on?'méně dungeonů ▴':'další dungeony ('+b.dataset.n+') ▾'}));
 if(sel)sel.addEventListener('change',()=>pick(+sel.value));
+// název v Kam dál: vybere dungeon v ready checku, odkaz #ready pak sjede k němu
+document.querySelectorAll('.ah-go').forEach(a=>a.addEventListener('click',()=>{const o=selOpts.find(o=>o.dataset.title===a.dataset.dungeon);if(o)pick(+o.value)}));
 {let p='',m='',saved=null;try{m=localStorage.getItem('me')||'';p=localStorage.getItem('player')||OWNER[m]||'';
   if(localStorage.getItem('rc-best')===(bestOpt?bestOpt.dataset.title:''))saved=localStorage.getItem('rc-pick')}catch(e){}
   me(OWNER[m]&&OWNER[m]===p?m:MAINS[p]||'');const o=selOpts.find(o=>o.dataset.title===saved)||bestOpt;if(o)pick(+o.value);fitJump(viewer)}
@@ -3691,7 +3719,9 @@ def main():
     static.save()
     try:
         catalog = json.loads((ROOT / "quests.json").read_text(encoding="utf-8"))["dungeons"]
-        checks = ready_check(token, region, rows, best, chars, catalog)
+        # každý dungeon z Kam dál má ready check, ať na něj jde z tabulky kliknout
+        wanted = {r["name"] for r in ahead_rows(rows, ok, {c["slug"]: c for c in chars})}
+        checks = ready_check(token, region, rows, best, chars, catalog, wanted)
     except Exception as exc:  # ready check je bonus, stránka musí vzniknout i bez něj
         print(f"Ready check: {exc}", file=sys.stderr)
         checks = []
