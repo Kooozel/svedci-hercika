@@ -2,6 +2,7 @@ name: Stránka party
 
 on:
   # Bez cronu: GitHub plánované běhy chodily o 7–9 hodin později (14.–19. 11. 2026), 11.–13. 11. vůbec.
+  # Ráno v 5:30 workflow spouští timer na domácím serveru (server/svedci-rano.*, README Ranní běh).
   push:
     branches: [main]
   workflow_dispatch:

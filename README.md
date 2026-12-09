@@ -2,7 +2,8 @@
 
 Přehled naší party ve WoW Forever: příští dungeon, ready check dungeonových questů (co se nasdílí u vchodu
 a pro co si kdo musí dojít), postavy s XP a výbavou, profese a novinky od včerejška. Ready check a výbava potřebují API klíče.
-Data se berou z oficiálního Blizzard API (záloha: veřejná Armory), stránka se přegeneruje přes GitHub Actions při každém pushi na `main` nebo ručním spuštěním workflow.
+Data se berou z oficiálního Blizzard API (záloha: veřejná Armory), stránka se přegeneruje přes GitHub Actions při každém pushi na `main`, ručním spuštěním workflow
+a každé ráno v 5:30, kdy workflow spustí timer na domácím serveru (viz Ranní běh).
 
 ## Úpravy
 
@@ -162,6 +163,24 @@ S klíči (ze souboru mimo repozitář):
 ```bash
 (set -a; . ~/.config/bnet/credentials.env; set +a; python3 build.py)
 ```
+
+## Ranní běh (domácí server)
+
+GitHub plánované běhy chodily o hodiny později, proto workflow ráno spouští systemd timer v LXC 103 `apps`
+na domácím Proxmoxu (repo smart-home, RUNBOOK kap. 12). Timer jen zavolá `workflow_dispatch`, stránku dál
+staví GitHub Actions. Soubory jsou v `server/`. Instaluje uživatel v kontejneru (`ssh pve pct enter 103`):
+
+1. Na GitHubu: Settings → Developer settings → Fine-grained tokens, jen repozitář `svedci-hercika`,
+   oprávnění Actions: Read and write. Platnost nejvýš rok, datum vypršení si zapiš.
+2. Soubory do kontejneru, třeba z PC přes `ssh pve` a `pct push 103 …`: `svedci-rano.sh` do `/usr/local/bin/`
+   (spustitelný), `svedci-rano.service` a `svedci-rano.timer` do `/etc/systemd/system/`.
+3. `/etc/svedci-rano` (root, `chmod 600`) s řádkem `GITHUB_TOKEN=…`, volitelně `KUMA_URL=…`
+   (push monitor z Uptime Kumy, interval 25 h).
+4. `apt install curl`, pokud chybí, pak `systemctl daemon-reload && systemctl enable --now svedci-rano.timer`.
+5. Zkouška: `systemctl start svedci-rano.service`, v Actions se objeví běh „Stránka party“ (workflow_dispatch).
+   `systemctl list-timers svedci-rano.timer` ukáže příští běh.
+
+Po vypršení tokenu nový token přepiš v `/etc/svedci-rano`, nic dalšího se nemění.
 
 ## První nastavení na GitHubu
 

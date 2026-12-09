@@ -1,0 +1,11 @@
+[Unit]
+Description=Kazde rano v 5:30 prazskeho casu spusti stranku Svedci Hercika
+
+[Timer]
+OnCalendar=*-*-* 05:30 Europe/Prague
+# Když server v 5:30 neběžel, doběhne po startu (workflow ukládá historii jen do 16:00).
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,10 @@
+[Unit]
+Description=Ranni beh stranky Svedci Hercika (GitHub workflow_dispatch)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/svedci-rano
+ExecStart=/usr/local/bin/svedci-rano.sh
+DynamicUser=yes
