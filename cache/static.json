@@ -2740,6 +2740,16 @@
 "req": 40,
 "sub": "Plate"
 },
+"7941": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132405.jpg",
+"inv": "WEAPON",
+"kind": "Weapon",
+"level": 42,
+"name": "Heavy Mithril Axe",
+"quality": "UNCOMMON",
+"req": 37,
+"sub": "Axe"
+},
 "7956": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133055.jpg",
 "inv": "TWOHWEAPON",
@@ -2926,6 +2936,16 @@
 "kind": "Armor",
 "level": 41,
 "name": "Black Mageweave Vest",
+"quality": "UNCOMMON",
+"req": 36,
+"sub": "Cloth"
+},
+"9999": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134589.jpg",
+"inv": "LEGS",
+"kind": "Armor",
+"level": 41,
+"name": "Black Mageweave Leggings",
 "quality": "UNCOMMON",
 "req": 36,
 "sub": "Cloth"
@@ -5879,6 +5899,28 @@
 ]
 ]
 },
+"5342": {
+"item": 7941,
+"name": "Heavy Mithril Axe",
+"reagents": [
+[
+3860,
+12
+],
+[
+3864,
+2
+],
+[
+7966,
+1
+],
+[
+4234,
+4
+]
+]
+},
 "5387": {
 "item": 3860,
 "name": "Smelt Mithril",
@@ -6886,6 +6928,20 @@
 "6580": {
 "item": 9998,
 "name": "Black Mageweave Vest",
+"reagents": [
+[
+4339,
+2
+],
+[
+4291,
+3
+]
+]
+},
+"6581": {
+"item": 9999,
+"name": "Black Mageweave Leggings",
 "reagents": [
 [
 4339,
@@ -10906,6 +10962,13 @@
 "STAMINA": 12
 }
 },
+"7941": {
+"v": 2,
+"values": {
+"DPS": 24.1,
+"STAMINA": 7
+}
+},
 "7956": {
 "v": 2,
 "values": {
@@ -11146,6 +11209,14 @@
 "ARMOR": 54,
 "SPELL_POWER": 11,
 "SPIRIT": 12
+}
+},
+"9999": {
+"v": 2,
+"values": {
+"ARMOR": 47,
+"SPELL_POWER": 8,
+"SPIRIT": 14
 }
 }
 }
