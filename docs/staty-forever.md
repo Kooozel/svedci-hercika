@@ -1,6 +1,6 @@
 # Hodnocení výbavy podle statů ve WoW Forever (podklad)
 
-Stav k 13. 11. 2026. Podklad pro to, aby `upgrade()` v `build.py` neporovnával jen item level.
+Stav k 13. 11. 2026, kap. 1.4 doplněna 3. 12. 2026. Podklad pro to, aby `upgrade()` v `build.py` neporovnával jen item level.
 
 **Jak číst zdroje.** U každého tvrzení je zdroj a jeho druh:
 
@@ -17,6 +17,8 @@ Stav k 13. 11. 2026. Podklad pro to, aby `upgrade()` v `build.py` neporovnával 
   (vrátí jen kostru), proto jsem je nepoužil.
 - **[wiki]** komunitní wiki (warcraft.wiki.gg). **[guide]** komerční nebo fanouškovské guidy.
   Obojí je sekundární a beru to jen tam, kde nic lepšího není.
+- **[fórum]** komunitní vlákna na fóru Blizzard API (<https://us.forums.blizzard.com/en/blizzard/c/api-discussion/18>).
+  Píšou je vývojáři třetích stran, ne Blizzard. Vlákno jde stáhnout jako JSON přes `…/t/{id}.json`.
 - **[odhad]** můj návrh. Není doložený.
 
 ---
@@ -133,6 +135,41 @@ Hodnoty jsou skutečné hodnoty toho konkrétního kusu, **včetně náhodného 
 `spell_crit`, `dodge`, `parry`, `block`, `armor`, `defense`, `mana_regen`, `mana_regen_combat`,
 `main_hand_damage_min/max/speed` a `ranged_damage_min/max`. `build.py` už část z nich ukládá do `cstats`.
 Hodí se ke kontrole vzorců (kap. 3.1). Ratingy (`*_hit`, `expertise`, `mastery`) jsou ve Forever nulové.
+
+### 1.4 Stav k 3. 12. 2026: co přibylo od 13. 11.
+
+**Oficiálně nic.** [Blizzard] Dokumentace Forever API pořád není. Dev notes mají poslední příspěvek `/10`
+ze 4. 11. a ten se týká jen UI. Dál platí jen skutečné odpovědi a komunitní průzkum.
+
+**Item API pořád zná zhruba polovinu předmětů** (kap. 1.1). [fórum] 24. 11. vrátilo 31 ze 63 nošených kusů
+čtyř EU postav `404` v `static-forever-eu` i `static-forever-us` (vlákno 60802). 1. 12. chybělo 42 z 90
+předmětů z aukcí a vyhledávání podle jména vrací jiné předměty (vlákno 60334, příspěvky 8 a 10). Chybí
+hlavně caster kusy z levelů 30–55. Pro `upgrade()` tedy dál platí, že staty bereme z profilu a z Wowheadu.
+
+**404 u profilu má dvě příčiny.** [fórum] Kromě levelu pod 10 nebo postavy, která se ještě neodhlásila, vrací
+profil `404` i tehdy, když má hráč v Battle.net vypnuté *Account Settings → Privacy → Game Data & Profile →
+Community Sites and Apps*. Armory i guild roster ho přitom ukazují (vlákno 60709, příspěvek 3).
+`character-media` může naběhnout až o mnoho hodin později než profil (vlákno 60334, příspěvek 5).
+
+**Endpointy profilu, které `build.py` nepoužívá.** [API, `kozel-mourningale`, 3. 12.]
+
+| endpoint | stav |
+|---|---|
+| `/pvp-summary` | funguje: `honorable_kills` a `pvp_map_statistics[].match_statistics {played, won, lost}` po bojištích |
+| `/reputations` | funguje, vrací seznam frakcí |
+| `/collections` | funguje, odkazuje na `pets` a `mounts` |
+| `/appearance` | funguje |
+| `/encounters/dungeons` | odpovídá `200`, ale bez dat (jen `_links`) |
+| `/titles` | odpovídá `200`, ale bez titulů |
+
+`/hunter-pets` u `zrza-jegod` funguje, i když fórum 5. 11. hlásilo `404`.
+
+**Rulesety a aukce.** [API + fórum] Realmy nejsou, místo nich je `/data/wow/ruleset/index` (`dynamic-forever-*`).
+Podle komunity je 1 PvP, 2 Normal, 3 RP, 4 Hardcore a 15 RP PvP (vlákno 60822). Aukce běží od 6. 11.:
+`/data/wow/ruleset/{id}/auctions/` (lomítko na konci je nutné), pak `/auctions/{houseId}` a
+`/auctions/{houseId}/commodities`. Každý ruleset vrací stejných 15 aukcí se stejnými daty. Mapování podle
+komunity: 110/113/116 Alliance/Horde/Blackwater PvP, 111/114/117 Normal, 112/115/118 Hardcore, 119–121 RP,
+123–125 RP PvP. Hardcore aukce jsou prázdné.
 
 ---
 
