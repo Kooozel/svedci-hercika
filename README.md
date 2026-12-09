@@ -75,8 +75,8 @@ a každé ráno v 5:30, kdy workflow spustí timer na domácím serveru (viz Ran
   výrazně pomůžou (velký upgrade nebo prázdný slot, class je unese, level stačí), u nich kdo co přinese
   (kůže od skinnera, Copper Rod od kováře…), kdo umí třpytky (enchanty, bez jmen, komu chybí) a kdo je na stropu
   skillu. Řemeslníky, příjemce i dodavatele jmenuje celým „přezdívka · jméno postavy“, ať je jasné, na koho se přelogovat; s vybranou postavou, pro kterou nic není, napíše „Pro postavu Kozel · Kozel Rohatý teď nikdo nic nevyrobí.“ Pod tím je přehled se skillem číslem (strop v tooltipu; na mobilu řádek = hráč a jeho profese). Číslo má barvu povolání postavy, která to umí (celé jméno v tooltipu),
-  hlášky k vedlejším profesím skoro na nule a jedna věta o profesích, které nikdo nemá. Detaily receptů a předmětů se ukládají do `cache/static.json`, takže se
-  z API stahuje jen to nové (běh workflow cache commitne). Smazáním souboru se stáhne znovu.
+  hlášky k vedlejším profesím skoro na nule a jedna věta o profesích, které nikdo nemá. Detaily receptů a předmětů, ikony a data questů (XP, omezení na classu a rasu) se ukládají do `cache/static.json`, takže se
+  z API stahuje jen to nové (běh workflow cache commitne). Co API zrovna nevrátí, se do cache neuloží a zkusí se příště. Smazáním souboru se stáhne znovu.
   Nové recepty se ukážou v novinkách.
 - **Soukromí:** na stránku a do historie jde jen den posledního přihlášení, ne přesný čas.
 - **Kronika:** zápisy z výprav v `kronika.json`. Na hlavní stránce je první odstavec posledního zápisu,

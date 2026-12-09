@@ -1060,6 +1060,49 @@ def tip(iid):
     return build.tooltip_values(TOOLTIPS[str(iid)]["tooltip"])
 
 
+class StaticCache(unittest.TestCase):
+    """Ikony a questy se ukládají do cache/static.json, ať je build nestahuje každý běh znovu."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.orig_path, self.orig_get = build.Static.PATH, build.api_get
+        build.Static.PATH = Path(self.tmp.name) / "static.json"
+        self.calls = []
+
+    def tearDown(self):
+        build.Static.PATH, build.api_get = self.orig_path, self.orig_get
+        self.tmp.cleanup()
+
+    def api(self, answer):
+        def get(token, region, path, kind):
+            self.calls.append(path)
+            return answer(path)
+        build.api_get = get
+
+    def test_icon_and_quest_fetched_once_across_runs(self):
+        self.api(lambda path: {"assets": [{"key": "icon", "value": "i.jpg"}]} if "media" in path
+                 else {"rewards": {"experience": 900}, "requirements": {"classes": [{"name": "Mage"}]}})
+        first = build.Static("t", "eu")
+        self.assertEqual(first.icon("item", 5), "i.jpg")
+        self.assertEqual(first.quest(7), {"xp": 900, "classes": ["Mage"], "races": []})
+        first.save()
+        second = build.Static("t", "eu")
+        self.assertEqual((second.icon("item", 5), second.quest(7)["xp"]), ("i.jpg", 900))
+        self.assertEqual(len(self.calls), 2)
+
+    def test_failure_not_stored(self):
+        def broken(path):
+            raise OSError("timeout")
+        self.api(broken)
+        static = build.Static("t", "eu")
+        self.assertIsNone(static.icon("spell", 3))
+        self.assertIsNone(static.icon("spell", 3))  # v jednom běhu se znovu nezkouší
+        self.assertEqual(static.quest(7), {"xp": None, "classes": [], "races": []})
+        static.save()
+        self.assertEqual(len(self.calls), 2)
+        self.assertFalse(build.Static.PATH.exists())
+
+
 class Tooltip(unittest.TestCase):
     """Staty lootu ze skutečných Wowhead tooltipů pro Forever (tests/fixtures)."""
 

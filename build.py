@@ -322,25 +322,15 @@ def achievements(data):
     return sorted(done), explore
 
 
-_ICONS = {}
-
-
 def media_icon(token, region, kind, oid):
-    """Ikona z Game Data API (media). Chybějící ikona nevadí, item se ukáže bez ní."""
-    if (kind, oid) not in _ICONS:
-        try:
-            assets = api_get(token, region, f"/data/wow/media/{kind}/{oid}", "static").get("assets") or []
-            _ICONS[kind, oid] = next((a["value"] for a in assets if a["key"] == "icon"), None)
-        except Exception:
-            _ICONS[kind, oid] = None
-    return _ICONS[kind, oid]
+    """Ikona z Game Data API (media), None když ji API nemá. Chyba spojení vyletí ven."""
+    assets = api_get(token, region, f"/data/wow/media/{kind}/{oid}", "static").get("assets") or []
+    return next((a["value"] for a in assets if a["key"] == "icon"), None)
 
 
-def add_icons(token, region, members):
-    """Ikony výbavy, class, talentových stromů a talentů."""
-    def icon(kind, oid):
-        return media_icon(token, region, kind, oid)
-
+def add_icons(static, members):
+    """Ikony výbavy, class, talentových stromů a talentů (uložené v cache/static.json)."""
+    icon = static.icon
     for m in members:
         if not m.get("ok") or m.get("source") != "api":
             continue
@@ -530,7 +520,20 @@ def default_lineup(r, members):
     return list(picked.values())
 
 
-def ready_check(token, region, rows, best, members, catalog, wanted=()):
+def no_quest_info():
+    return {"xp": None, "classes": [], "races": []}
+
+
+def quest_info(token, region, qid):
+    """XP a omezení na classu nebo rasu z Game Data API (requirements.classes / races). Chyba vyletí ven."""
+    d = api_get(token, region, f"/data/wow/quest/{qid}", "static")
+    req = d.get("requirements") or {}
+    return {"xp": (d.get("rewards") or {}).get("experience"),
+            "classes": [c["name"] for c in req.get("classes") or []],
+            "races": [r["name"] for r in req.get("races") or []]}
+
+
+def ready_check(token, region, rows, best, members, catalog, wanted=(), static=None):
     """Dungeonové questy z dungeonů v dosahu a stav každé postavy včetně altů.
     Dungeony z `wanted` (řádky Kam dál) mají ready check vždycky, ať jde každý z Kam dál otevřít; bez questů v katalogu s `unknown`.
     `holders` říká, kdo může quest nasdílet: postava jiného hráče, která se do dungeonu levelem vejde a má ho v logu."""
@@ -545,16 +548,14 @@ def ready_check(token, region, rows, best, members, catalog, wanted=()):
     details = {}
 
     def quest_detail(qid):
-        """XP a omezení na classu nebo rasu z Game Data API (requirements.classes / races)."""
+        """Z cache/static.json, když ji main předá (`static`); jinak jen na tenhle běh."""
+        if static:
+            return static.quest(qid)
         if qid not in details:
             try:
-                d = api_get(token, region, f"/data/wow/quest/{qid}", "static")
+                details[qid] = quest_info(token, region, qid)
             except Exception:
-                d = {}
-            req = d.get("requirements") or {}
-            details[qid] = {"xp": (d.get("rewards") or {}).get("experience"),
-                            "classes": [c["name"] for c in req.get("classes") or []],
-                            "races": [r["name"] for r in req.get("races") or []]}
+                details[qid] = no_quest_info()
         return details[qid]
 
     checks, seen = [], set()
@@ -654,7 +655,7 @@ def ready_check(token, region, rows, best, members, catalog, wanted=()):
 # ---------- profese: recepty, upgrady a dodavatelé ----------
 
 class Static:
-    """Detaily receptů a předmětů z Game Data API uložené v cache/static.json.
+    """Detaily receptů, předmětů, questů a ikony z Game Data API uložené v cache/static.json.
     Ve hře se skoro nemění, takže se stahuje jen to, co v cache ještě není. Smazáním souboru se stáhne znovu."""
     PATH = ROOT / "cache" / "static.json"
 
@@ -664,8 +665,9 @@ class Static:
             self.data = json.loads(self.PATH.read_text(encoding="utf-8"))
         except Exception:
             self.data = {}
-        self.data.setdefault("recipes", {})
-        self.data.setdefault("items", {})
+        for kind in ("recipes", "items", "icons", "quests"):
+            self.data.setdefault(kind, {})
+        self.failed = set()  # co dnes selhalo, se v tomhle běhu už nezkouší a do cache nejde
 
     def _get(self, kind, oid, fetch):
         store = self.data[kind]
@@ -679,6 +681,29 @@ class Static:
                 return None
             self.dirty = True
         return store[str(oid)]
+
+    def _cached(self, kind, key, fetch, fallback=None):
+        """Jako _get, ale chyba spojení se neuloží (zkusí se zas příští běh) a vrátí `fallback`."""
+        store = self.data[kind]
+        if key in store:
+            return store[key]
+        if not self.token or (kind, key) in self.failed:
+            return fallback
+        try:
+            store[key] = fetch()
+        except Exception:
+            self.failed.add((kind, key))
+            return fallback
+        self.dirty = True
+        return store[key]
+
+    def icon(self, kind, oid):
+        """Ikona (URL), None když ji API nemá nebo neodpovědělo. Chybějící ikona nevadí, věc se ukáže bez ní."""
+        return self._cached("icons", f"{kind}/{oid}", lambda: media_icon(self.token, self.region, kind, oid))
+
+    def quest(self, qid):
+        return self._cached("quests", str(qid), lambda: quest_info(self.token, self.region, qid),
+                            no_quest_info())
 
     def recipe(self, rid):
         def fetch(rid):
@@ -694,7 +719,7 @@ class Static:
                     "inv": (d.get("inventory_type") or {}).get("type"), "level": d.get("level"),
                     "req": d.get("required_level") or 0, "kind": (d.get("item_class") or {}).get("name"),
                     "sub": (d.get("item_subclass") or {}).get("name"),
-                    "icon": media_icon(self.token, self.region, "item", iid)}
+                    "icon": self.icon("item", iid)}
         return self._get("items", iid, fetch)
 
     def tooltip(self, iid):
@@ -3693,8 +3718,9 @@ def main():
         m["solo"] = count[m.get("player", m["slug"])] == 1
     if not ok:
         sys.exit("Nepodařilo se načíst žádnou postavu, stránku neměním.")
+    static = Static(token, region)
     if token:
-        add_icons(token, region, loaded)
+        add_icons(static, loaded)
     rows, best = plan_dungeons(ok, dungeons, chars)
     # ručně domluvená příští výprava přebije odhad podle levelů
     best = next((r for r in rows if r["name"] == party.get("next")), best)
@@ -3704,7 +3730,6 @@ def main():
             m["weights"] = weights_for(m, weights)
     except Exception as exc:
         print(f"Váhy: {exc}", file=sys.stderr)
-    static = Static(token, region)
     try:  # co vyrobit je bonus, stránka musí vzniknout i bez něj
         plan = crafting(chars, static)
     except Exception as exc:
@@ -3716,15 +3741,15 @@ def main():
     except Exception as exc:
         print(f"Loot: {exc}", file=sys.stderr)
         loot = []
-    static.save()
     try:
         catalog = json.loads((ROOT / "quests.json").read_text(encoding="utf-8"))["dungeons"]
         # každý dungeon z Kam dál má ready check, ať na něj jde z tabulky kliknout
         wanted = {r["name"] for r in ahead_rows(rows, ok, {c["slug"]: c for c in chars})}
-        checks = ready_check(token, region, rows, best, chars, catalog, wanted)
+        checks = ready_check(token, region, rows, best, chars, catalog, wanted, static)
     except Exception as exc:  # ready check je bonus, stránka musí vzniknout i bez něj
         print(f"Ready check: {exc}", file=sys.stderr)
         checks = []
+    static.save()
     built = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     today = local_day(built)
     base = load_baseline(party, built)
