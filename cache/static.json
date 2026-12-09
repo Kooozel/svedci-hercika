@@ -1,5 +1,25 @@
 {
 "items": {
+"10003": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132939.jpg",
+"inv": "HAND",
+"kind": "Armor",
+"level": 43,
+"name": "Black Mageweave Gloves",
+"quality": "UNCOMMON",
+"req": 38,
+"sub": "Cloth"
+},
+"10019": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132952.jpg",
+"inv": "HAND",
+"kind": "Armor",
+"level": 45,
+"name": "Dreamweave Gloves",
+"quality": "RARE",
+"req": 40,
+"sub": "Cloth"
+},
 "10045": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134591.jpg",
 "inv": "LEGS",
@@ -29,6 +49,26 @@
 "quality": "UNCOMMON",
 "req": 10,
 "sub": "Cloth"
+},
+"10051": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133643.jpg",
+"inv": "BAG",
+"kind": "Container",
+"level": 35,
+"name": "Red Mageweave Bag",
+"quality": "COMMON",
+"req": 0,
+"sub": "Bag"
+},
+"10056": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135027.jpg",
+"inv": "BODY",
+"kind": "Armor",
+"level": 43,
+"name": "Orange Mageweave Shirt",
+"quality": "COMMON",
+"req": 0,
+"sub": "Miscellaneous"
 },
 "10421": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132624.jpg",
@@ -229,6 +269,36 @@
 "quality": "COMMON",
 "req": 0,
 "sub": "Bandages"
+},
+"13856": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132504.jpg",
+"inv": "WAIST",
+"kind": "Armor",
+"level": 51,
+"name": "Runecloth Belt",
+"quality": "UNCOMMON",
+"req": 46,
+"sub": "Cloth"
+},
+"14048": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132904.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 55,
+"name": "Bolt of Runecloth",
+"quality": "COMMON",
+"req": 0,
+"sub": "Cloth"
+},
+"14342": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132895.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 55,
+"name": "Mooncloth",
+"quality": "COMMON",
+"req": 0,
+"sub": "Cloth"
 },
 "1529": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134134.jpg",
@@ -969,6 +1039,16 @@
 "quality": "UNCOMMON",
 "req": 11,
 "sub": "Cloth"
+},
+"2604": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134732.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 10,
+"name": "Red Dye",
+"quality": "COMMON",
+"req": 0,
+"sub": "Other"
 },
 "2605": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134743.jpg",
@@ -1770,6 +1850,16 @@
 "req": 0,
 "sub": "Cloth"
 },
+"4304": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134257.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 40,
+"name": "Thick Leather",
+"quality": "COMMON",
+"req": 0,
+"sub": "Leather"
+},
 "4305": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132907.jpg",
 "inv": "NON_EQUIP",
@@ -2530,6 +2620,26 @@
 "req": 32,
 "sub": "Cloth"
 },
+"7064": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132939.jpg",
+"inv": "HAND",
+"kind": "Armor",
+"level": 42,
+"name": "Crimson Silk Gloves",
+"quality": "UNCOMMON",
+"req": 37,
+"sub": "Cloth"
+},
+"7068": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/135805.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 25,
+"name": "Elemental Fire",
+"quality": "COMMON",
+"req": 0,
+"sub": "Elemental"
+},
 "7071": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133607.jpg",
 "inv": "NON_EQUIP",
@@ -2700,6 +2810,16 @@
 "req": 0,
 "sub": "Other"
 },
+"8343": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132906.jpg",
+"inv": "NON_EQUIP",
+"kind": "Trade Goods",
+"level": 40,
+"name": "Heavy Silken Thread",
+"quality": "COMMON",
+"req": 0,
+"sub": "Cloth"
+},
 "8544": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/133689.jpg",
 "inv": "NON_EQUIP",
@@ -2799,9 +2919,53 @@
 "quality": "COMMON",
 "req": 12,
 "sub": "Potions"
+},
+"9998": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132718.jpg",
+"inv": "CHEST",
+"kind": "Armor",
+"level": 41,
+"name": "Black Mageweave Vest",
+"quality": "UNCOMMON",
+"req": 36,
+"sub": "Cloth"
 }
 },
 "recipes": {
+"10396": {
+"item": 14048,
+"name": "Bolt of Runecloth",
+"reagents": [
+[
+14047,
+5
+]
+]
+},
+"10397": {
+"item": 13856,
+"name": "Runecloth Belt",
+"reagents": [
+[
+14048,
+3
+],
+[
+14341,
+1
+]
+]
+},
+"10487": {
+"item": 14342,
+"name": "Mooncloth",
+"reagents": [
+[
+14256,
+2
+]
+]
+},
 "11183": {
 "item": 15869,
 "name": "Silver Skeleton Key",
@@ -5353,6 +5517,36 @@
 ]
 ]
 },
+"4878": {
+"item": 7064,
+"name": "Crimson Silk Gloves",
+"reagents": [
+[
+4305,
+6
+],
+[
+7068,
+2
+],
+[
+6371,
+2
+],
+[
+4304,
+2
+],
+[
+2604,
+4
+],
+[
+4291,
+2
+]
+]
+},
 "4987": {
 "item": 7276,
 "name": "Handstitched Leather Cloak",
@@ -6689,6 +6883,92 @@
 ]
 ]
 },
+"6580": {
+"item": 9998,
+"name": "Black Mageweave Vest",
+"reagents": [
+[
+4339,
+2
+],
+[
+4291,
+3
+]
+]
+},
+"6584": {
+"item": 10003,
+"name": "Black Mageweave Gloves",
+"reagents": [
+[
+4339,
+2
+],
+[
+8343,
+2
+]
+]
+},
+"6589": {
+"item": 10056,
+"name": "Orange Mageweave Shirt",
+"reagents": [
+[
+4339,
+1
+],
+[
+6261,
+1
+],
+[
+8343,
+1
+]
+]
+},
+"6598": {
+"item": 10019,
+"name": "Dreamweave Gloves",
+"reagents": [
+[
+4339,
+4
+],
+[
+8153,
+4
+],
+[
+10286,
+2
+],
+[
+8343,
+2
+]
+]
+},
+"6610": {
+"item": 10051,
+"name": "Red Mageweave Bag",
+"reagents": [
+[
+4339,
+5
+],
+[
+2604,
+2
+],
+[
+8343,
+2
+]
+]
+},
 "6636": {
 "item": 10421,
 "name": "Rough Copper Vest",
@@ -6944,6 +7224,22 @@
 }
 },
 "tooltips": {
+"10003": {
+"v": 2,
+"values": {
+"ARMOR": 35,
+"SPELL_POWER": 15
+}
+},
+"10019": {
+"v": 2,
+"values": {
+"ARMOR": 41,
+"INTELLECT": 4,
+"SPELL_POWER": 18,
+"SPIRIT": 7
+}
+},
 "10045": {
 "v": 2,
 "values": {
@@ -7322,6 +7618,14 @@
 "ARMOR": 528,
 "BLOCK": 10,
 "DEFENSE_SKILL_RATING": 5
+}
+},
+"13856": {
+"v": 2,
+"values": {
+"ARMOR": 37,
+"INTELLECT": 12,
+"SPELL_POWER": 8
 }
 },
 "1454": {
@@ -10302,6 +10606,14 @@
 "SPELL_POWER": 12
 }
 },
+"7064": {
+"v": 2,
+"values": {
+"ARMOR": 35,
+"FIRE_SPELL_DAMAGE": 14,
+"INTELLECT": 6
+}
+},
 "7276": {
 "v": 2,
 "values": {
@@ -10826,6 +11138,14 @@
 "ARMOR": 331,
 "DEFENSE_SKILL_RATING": 5,
 "STRENGTH": 12
+}
+},
+"9998": {
+"v": 2,
+"values": {
+"ARMOR": 54,
+"SPELL_POWER": 11,
+"SPIRIT": 12
 }
 }
 }
