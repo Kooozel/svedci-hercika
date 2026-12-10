@@ -740,6 +740,16 @@
 "req": 20,
 "sub": "Mail"
 },
+"250548": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/457760.jpg",
+"inv": "FEET",
+"kind": "Armor",
+"level": 45,
+"name": "Warder's Boots",
+"quality": "RARE",
+"req": 40,
+"sub": "Plate"
+},
 "250620": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132554.jpg",
 "inv": "FEET",
@@ -2879,6 +2889,16 @@
 "quality": "COMMON",
 "req": 31,
 "sub": "Other"
+},
+"9036": {
+"icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134744.jpg",
+"inv": "NON_EQUIP",
+"kind": "Consumable",
+"level": 42,
+"name": "Magic Resistance Potion",
+"quality": "COMMON",
+"req": 32,
+"sub": "Potions"
 },
 "9154": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/134833.jpg",
@@ -6365,6 +6385,24 @@
 ]
 ]
 },
+"54760": {
+"item": 250548,
+"name": "Warder's Boots",
+"reagents": [
+[
+3859,
+4
+],
+[
+3486,
+4
+],
+[
+7971,
+4
+]
+]
+},
 "55184": {
 "item": 252437,
 "name": "Forceful Medium Armor Kit",
@@ -6807,6 +6845,24 @@
 ],
 [
 3372,
+1
+]
+]
+},
+"6002": {
+"item": 9036,
+"name": "Magic Resistance Potion",
+"reagents": [
+[
+3358,
+1
+],
+[
+8831,
+1
+],
+[
+8925,
 1
 ]
 ]
@@ -7989,6 +8045,16 @@
 "ARMOR": 163,
 "STAMINA": 9,
 "STRENGTH": 10
+}
+},
+"250548": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 330,
+"DEFENSE_SKILL_RATING": 9,
+"SPELL_POWER": 9,
+"STAMINA": 13
 }
 },
 "250620": {
