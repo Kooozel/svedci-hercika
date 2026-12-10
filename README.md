@@ -25,7 +25,7 @@ a každé ráno v 5:30, kdy workflow spustí timer na domácím serveru (viz Ran
 - **Tituly a počítadla:** ze statistik všech postav hráče dohromady (smrti, jídlo, need rolly, lety…) dostane každý člověk jeden titul za včerejší večer,
   bez žebříčku a stejnou statistiku dostane stejný člověk nejdřív za tři dny (`TITLE_PAUSE`). Kdo nehrál, dostane hezký titul.
   Tituly a jejich varianty jsou v `titles.json` (klidně připiš další), počítadla za partu jsou `COUNTERS` v `build.py`.
-  Počítadla jsou sbalená do jednoho řádku (tři součty a pokořené milníky), dlaždice se ukážou na klik.
+  Počítadla jsou sbalená do jednoho řádku (tři součty a pokořené milníky), dlaždice se ukážou na klik. Každá dlaždice říká, kdo vede (součet postav hráče, při remíze všichni vedoucí); klik ji otočí jako kartu a na rubu je pořadí všech hráčů.
   Statistika, kterou `titles.json` nezná, dostane obecný titul „Objevitel“. Vlastní klíče: `_lvl`, `_xp`, `_skill`,
   `_explore` (objevená místa z achievementů Explore, `{zone}`).
   Nový člen party dostane první den uvítací titul z `newcomers`.
@@ -57,9 +57,9 @@ a každé ráno v 5:30, kdy workflow spustí timer na domácím serveru (viz Ran
   kartu znovu neotevře a sama od sebe se neotevře žádná.
 - **Kdo jsi:** při první návštěvě stránka ukáže jen volbu hráče (za něj stejný odhad jako u ostatních: naposledy hraná postava, která se vejde do příští výpravy) a „jen koukám“.
   Jinou postavu si zvolíš v liště, stránka si ji pamatuje v prohlížeči (`localStorage`, `me`) a lišta, výprava, ready check,
-  loot i Dílna berou všude tu samou. Odkaz `#char-…` volbu přeskočí.
+  loot berou všude tu samou. Odkaz `#char-…` volbu přeskočí.
 - **Ready check:** nahoře jsou čipy tvých postav (jméno v barvě classy a level) pro přepnutí alta. Vybraná postava je vpravo v liště
-  („Hraju za“: klik otevře menu tvých postav, stránka nikam neodskočí; „změnit hráče“ otevře znovu úvodní volbu) a podle ní se řídí ready check, loot, Dílna a tvoje místo ve skupinové fotce. Dungeon se předvybere podle levelu vybrané postavy, pod ním je,
+  („Hraju za“: klik otevře menu tvých postav, stránka nikam neodskočí; „změnit hráče“ otevře znovu úvodní volbu) a podle ní se řídí ready check, loot a tvoje místo ve skupinové fotce. Dungeon se předvybere podle levelu vybrané postavy, pod ním je,
   co si má dojít, co jí může někdo nasdílet a co začíná uvnitř. Nasdílet může postava jiného hráče, která se do dungeonu levelem vejde.
   Scarlet Monastery má ve výběru každé křídlo zvlášť („Scarlet Monastery: Library · 29–39“) s vlastním rozsahem a stupnicí obtížnosti.
   Questy mají křídla jeden společný seznam v `quests.json`, `wings` u questu říká, ve kterých křídlech se dělá (bez něj ve všech, třeba Hearts of Zeal).
@@ -71,11 +71,8 @@ a každé ráno v 5:30, kdy workflow spustí timer na domácím serveru (viz Ran
   „Můžeš nasdílet … potřebuje“ jmenuje jen postavy, které jsou zrovna ve sloupcích. Předquest v logu je „⛓ dokončit“
   a na kartě vlastní skupina „Dokonči řetěz“.
   Na mobilu je tabulka bez popisů questů a posouvá se do strany. Volbu si pamatuje prohlížeč.
-- **Řemesla:** „Dílna“ nabídne nejvýš tři kusy (`CRAFT_MAX`), které někdo z party umí vyrobit a jinému nebo sobě
-  výrazně pomůžou (velký upgrade nebo prázdný slot, class je unese, level stačí), u nich kdo co přinese
-  (kůže od skinnera, Copper Rod od kováře…), kdo umí třpytky (enchanty, bez jmen, komu chybí) a kdo je na stropu
-  skillu. Řemeslníky, příjemce i dodavatele jmenuje celým „přezdívka · jméno postavy“, ať je jasné, na koho se přelogovat; s vybranou postavou, pro kterou nic není, napíše „Pro postavu Kozel · Kozel Rohatý teď nikdo nic nevyrobí.“ Pod tím je přehled se skillem číslem (strop v tooltipu; na mobilu řádek = hráč a jeho profese). Číslo má barvu povolání postavy, která to umí (celé jméno v tooltipu),
-  hlášky k vedlejším profesím skoro na nule a jedna věta o profesích, které nikdo nemá. Detaily receptů a předmětů, ikony a data questů (XP, omezení na classu a rasu) se ukládají do `cache/static.json`, takže se
+- **Řemesla:** přehled se skillem číslem (strop v tooltipu; na mobilu řádek = hráč a jeho profese). Číslo má barvu povolání postavy, která to umí (celé jméno v tooltipu),
+  hlášky k vedlejším profesím skoro na nule a jedna věta o profesích, které nikdo nemá. Detaily předmětů, ikony a data questů (XP, omezení na classu a rasu) se ukládají do `cache/static.json`, takže se
   z API stahuje jen to nové (běh workflow cache commitne). Co API zrovna nevrátí, se do cache neuloží a zkusí se příště. Smazáním souboru se stáhne znovu.
   Nové recepty se ukážou v novinkách.
 - **Soukromí:** na stránku a do historie jde jen den posledního přihlášení, ne přesný čas.
@@ -131,7 +128,7 @@ a každé ráno v 5:30, kdy workflow spustí timer na domácím serveru (viz Ran
   `cache/static.json` (stahuje se jen nové, klíče k tomu nejsou potřeba). Ručně zapsané `values` u kusu mají přednost,
   `stats` je jen popisek na stránku. Nošená výbava má staty z API. Ruční `stat` určuje, komu se kus ukáže
   (pro koho je myšlený), test hlídá, že neodporuje statům kusu (výjimky v `LABEL_OK` v testech).
-- **Upgrady podle statů:** loot i Dílna sečtou staty kusu podle vah (`weights.json`) a porovnají
+- **Upgrady podle statů:** loot sečte staty kusu podle vah (`weights.json`) a porovnají
   s tím, co postava nosí (prsten a trinket se slabším z obou, 2H zbraň s main hand a off hand dohromady).
   Stránka ukáže jen hrubě velký upgrade (aspoň o 20 % a 4 body lepší), malý upgrade (aspoň o 10 % a 1 bod)
   nebo nic moc, a to hláškou z `hlasky.json` („bere všema deseti“, „neurazí“, „ani za pivo“), přesná čísla schválně

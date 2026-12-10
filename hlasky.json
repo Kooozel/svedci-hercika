@@ -1,16 +1,10 @@
 {
- "_info": "Hlášky na stránku. Každý seznam má aspoň tři varianty, střídají se podle dne. Štítky (loot, legenda) jsou celý den na celé stránce stejné, věty u postav se liší postava od postavy a na jedné stránce se neopakují. {names}, {what}, {rank}, {craft}, {v}, {name} se doplní. Klidně připiš další.",
+ "_info": "Hlášky na stránku. Každý seznam má aspoň tři varianty, střídají se podle dne. Štítky (loot, legenda) jsou celý den na celé stránce stejné, věty u postav se liší postava od postavy a na jedné stránce se neopakují. {names}, {what}, {rank}, {v}, {name} se doplní. Klidně připiš další.",
  "loot": {
   "fight": ["🎲 bude se o to rvát", "🎲 dohodněte se u piva", "🎲 víc zájemců, kámen nůžky papír"],
   "nobody": ["💰 do krámu, na rundu", "💰 prodat a propít", "💰 enchanterovi na prach"]
  },
  "trash_boe": ["Občas z trashe padne něco modrého. Kdo to vytáhne, platí rundu.", "Z trashe sem tam vypadne modrá věc. Nálezce kupuje pivo.", "Trash umí překvapit modrou věcí. Šťastlivec platí rundu."],
- "craft": {
-  "offer": ["Za rundu.", "Stačí hezky poprosit.", "Cena: jedno pivo.", "Dodací lhůta: až bude nálada."],
-  "enchant": ["Kdo chce, ať přinese prach.", "Třpytky za pivo.", "Stačí přinést prach a dobrou náladu."],
-  "cap": ["ať zajde za mistrem.", "trenér už čeká (i s nataženou dlaní).", "dál to bez učitele nepůjde."],
-  "empty": ["V dílně je klid, nikdo nic nepotřebuje.", "Dílna má zavřeno, všichni jsou oblečení.", "Nic k výrobě. Jde se na pivo."]
- },
  "missing": {
   "Alchemy": ["lektvary kupujeme", "lektvary jen z obchodu", "lektvary pije každý svoje"],
   "Blacksmithing": ["meče kupujeme", "kovárna je zavřená", "kladivo nikdo nedrží"],
@@ -22,5 +16,5 @@
   "Skinning": ["kůži nikdo nestahuje", "zvířátka necháváme v kožichu", "nůž na kůže nikdo nemá"],
   "Tailoring": ["šít neumí nikdo", "jehla nikde", "hadry kupujeme"]
  },
- "titles_note": ["Není to žebříček. Kdo vede, ten platí.", "Žádný žebříček, jen pomluvy podložené statistikou.", "Není to soutěž. Ale kdyby byla…"]
+ "titles_note": ["Kdo vede, ten platí.", "Žebříček je podložený statistikou, pomluvy jsou zdarma.", "Vedoucí platí rundu, poslední ji nosí."]
 }

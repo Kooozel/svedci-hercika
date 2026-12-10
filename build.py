@@ -711,13 +711,6 @@ class Static:
         return self._cached("quests", str(qid), lambda: quest_info(self.token, self.region, qid),
                             no_quest_info())
 
-    def recipe(self, rid):
-        def fetch(rid):
-            r = api_get(self.token, self.region, f"/data/wow/recipe/{rid}", "static")
-            return {"name": r["name"], "item": (r.get("crafted_item") or {}).get("id"),
-                    "reagents": [[x["reagent"]["id"], x["quantity"]] for x in r.get("reagents") or []]}
-        return self._get("recipes", rid, fetch)
-
     def item(self, iid):
         def fetch(iid):
             d = api_get(self.token, self.region, f"/data/wow/item/{iid}", "static")
@@ -974,95 +967,6 @@ def boss_loot(rows, best, members, static, catalog):
     return out
 
 
-# odkud se surovina bere: druh předmětu -> sběrná profese (cloth, maso a vendor věci se neukazují)
-GATHER = {"Leather": "Skinning", "Metal & Stone": "Mining", "Herb": "Herbalism", "Enchanting": "Enchanting"}
-ENCHANT_SLOT = {"Chest": ["CHEST"], "Bracer": ["WRIST"], "Boots": ["FEET"], "Cloak": ["BACK"], "Gloves": ["HANDS"],
-                "Shield": ["OFF_HAND"], "2H Weapon": ["MAIN_HAND"], "Weapon": ["MAIN_HAND"]}
-SLOT_CZ = {"CHEST": "hruď", "WRIST": "zápěstí", "FEET": "boty", "BACK": "plášť", "HANDS": "ruce",
-           "OFF_HAND": "štít", "MAIN_HAND": "zbraň"}
-
-
-def crafting(members, static):
-    """Co se vyplatí vyrobit: upgrady pro partu (nejlepší kus na slot), suroviny od jiných členů party,
-    enchanty pro kusy bez enchantu a profese na stropu skillu."""
-    by_slug = {m["slug"]: m for m in members}
-    makers, has_prof = {}, {}
-    for m in members:
-        for p in m.get("professions") or []:
-            has_prof.setdefault(p["name"], []).append(m["slug"])
-        for r in m.get("recipes") or []:
-            rec = static.recipe(r["id"])
-            if rec and rec["item"]:
-                makers.setdefault(rec["item"], set()).add(m["slug"])
-
-    def supplier(iid, crafter):
-        """Kdo z party surovinu dodá; None = neřešit (udělá si sám, vendor, padá z mobů)."""
-        if crafter in makers.get(iid, ()):
-            return None
-        if makers.get(iid):
-            return sorted(makers[iid])
-        it = static.item(iid)
-        prof = GATHER.get((it or {}).get("sub"))
-        if not prof or crafter in has_prof.get(prof, []):
-            return None
-        return sorted(has_prof.get(prof, [])) or [f"nikdo ({prof})"]
-
-    best = {}
-    for m in members:
-        for r in m.get("recipes") or []:
-            rec = static.recipe(r["id"])
-            if not rec or not rec["item"]:
-                continue
-            it = static.item(rec["item"])
-            if not it:
-                continue
-            tip = static.tooltip(rec["item"]) if it.get("inv") in ITEM_SLOTS else None
-            if tip and tip.get("values"):
-                it = {**it, "values": tip["values"]}  # API staty receptových kusů nemá, bere se Wowhead
-            bop = bool(tip and tip.get("bop"))  # Binds when picked up: jen pro výrobce, předat nejde
-            for t in members:
-                if bop and t["slug"] != m["slug"]:
-                    continue
-                d = upgrade(it, t)
-                if d is None:
-                    continue
-                key = (t["slug"], ITEM_SLOTS[it["inv"]][0])
-                w = t.get("weights")
-                points = item_score(it["values"], key[1], w) if w and "values" in it else 0
-                score = (points, it.get("level") or 0, t["slug"] == m["slug"])
-                if key not in best or score > best[key]["score"]:
-                    reagents = []
-                    for iid, qty in rec["reagents"]:
-                        who = supplier(iid, m["slug"])
-                        if who:
-                            reagents.append({"name": (static.item(iid) or {}).get("name", "?"), "qty": qty, "from": who})
-                    best[key] = {"score": score, "item": {**it, "id": rec["item"]}, "crafter": m["slug"], "prof": r.get("prof"),
-                                 "target": t["slug"], "upgrade": d, "reagents": reagents,
-                                 "loses": next((g["name"] for g in t.get("gear") or []
-                                                if g["slot"] == key[1] and g.get("enchanted")), None)}
-    ups = sorted(best.values(), key=lambda u: (u["upgrade"] != "empty", u["target"], -(u["item"].get("level") or 0)))
-
-    enchants = {}
-    for m in members:
-        for r in m.get("recipes") or []:
-            name = r["name"]
-            if not name.startswith("Enchant ") or " - " not in name:
-                continue
-            slot_word, effect = name.removeprefix("Enchant ").split(" - ", 1)
-            for slot in ENCHANT_SLOT.get(slot_word, []):
-                e_ = enchants.setdefault(slot, {"effects": set(), "by": set(), "targets": []})
-                e_["effects"].add(effect)
-                e_["by"].add(m["slug"])
-    for slot, e_ in enchants.items():
-        e_["targets"] = [t["slug"] for t in members
-                         if any(g["slot"] == slot and not g.get("enchanted") for g in t.get("gear") or [])]
-    enchants = {s: v for s, v in enchants.items() if v["targets"]}
-
-    capped = [(m["slug"], p["name"], p["skill"]) for m in members if not m.get("alt") for p in m.get("professions") or []
-              if p["primary"] and p["max"] and p["skill"] >= p["max"] and p["max"] < 300]
-    return {"ups": ups, "enchants": enchants, "capped": capped, "names": {s: nick(m) for s, m in by_slug.items()}}
-
-
 # ---------- co se změnilo od včerejška ----------
 
 def snap_attrs(m):
@@ -1201,6 +1105,7 @@ COUNTERS = [
     ("Beverages consumed", "🍺", "vypitých nápojů"), ("Flight paths taken", "🦇", "letů wyvernou"),
     ("Number of times hearthed", "🏠", "hearthstonů"), ("Need rolls made on loot", "🎲", "need rollů"),
     ("Quests abandoned", "🗑️", "vzdaných questů"), ("Critters killed", "🐇", "zabitých zvířátek"),
+    ("Fish caught", "🎣", "chycených ryb"), ("Times camped", "🏕️", "táboření"), ("Health potions consumed", "🧪", "lektvarů na život"),
 ]
 
 
@@ -1437,6 +1342,18 @@ def chronicle_titles(chronicle, base, today, slugs, owners=None):
     return out
 
 
+def counter_ranking(members, stat):
+    """Pořadí ve statistice [(postava, číslo)] od nejvíc: součet po hráčích (alty se přičtou),
+    za hráče jeho hlavní postava."""
+    sums, face = {}, {}
+    for m in members:
+        p = m.get("player", m["slug"])
+        sums[p] = sums.get(p, 0) + (m.get("stats") or {}).get(stat, 0)
+        if p not in face or (face[p].get("alt") and not m.get("alt")):
+            face[p] = m
+    return sorted(((face[p], n) for p, n in sums.items()), key=lambda x: -x[1])
+
+
 def party_counters(members, base):
     olds = base["members"] if has_daily(base) else {}
     out = []
@@ -1447,7 +1364,10 @@ def party_counters(members, base):
                              - ((olds[m["slug"]] or {}).get("stats") or {}).get(stat, 0)
                              for m in members if m["slug"] in olds) if olds else None
         crossed = last_milestone(total) if before is not None and last_milestone(total) > before else None
-        out.append({"emoji": emoji, "label": label, "total": total,
+        rank = counter_ranking(members, stat)
+        lead_n = rank[0][1] if rank else 0  # při remíze vedou všichni, při nule nikdo
+        out.append({"emoji": emoji, "label": label, "total": total, "rank": rank, "lead_n": lead_n,
+                    "lead": [m for m, n in rank if n == lead_n] if lead_n else [],
                     "delta": total - before if before is not None else None,
                     "next": milestones(total), "crossed": crossed})
     return out
@@ -1585,15 +1505,10 @@ def doll_slot(slot, worn, weakest, m):
     return f'<span class="sl sl-empty" title="{e(label)}: prázdné">{e(label)}</span>'
 
 
-CRAFTSMAN = {"Alchemy": "alchymista", "Blacksmithing": "kovář", "Enchanting": "enchanter", "Engineering": "inženýr",
-             "Herbalism": "bylinkář", "Leatherworking": "koželuh", "Mining": "horník", "Skinning": "stahovač kůží",
-             "Tailoring": "krejčí", "Cooking": "kuchař", "First Aid": "zdravotník", "Fishing": "rybář"}
 ACTIVITY = {"Alchemy": "alchymie", "Blacksmithing": "kovařina", "Enchanting": "enchanting", "Engineering": "inženýrství",
             "Herbalism": "bylinkaření", "Leatherworking": "koželužství", "Mining": "hornictví",
             "Skinning": "stahování kůží", "Tailoring": "krejčovina", "Cooking": "vaření", "First Aid": "obvazování",
             "Fishing": "rybaření"}
-CRAFT_VERB = {"Tailoring": "ušít", "Blacksmithing": "ukovat", "Leatherworking": "sešít z kůže",
-              "Engineering": "smontovat", "Alchemy": "uvařit"}
 
 
 def prof_num(p):
@@ -2162,8 +2077,20 @@ def evening_box(members, base, titles, counters):
         foot = f'<small>{delta}další milník {num(c["next"])}</small>'
         if c["crossed"]:
             foot = f'<small class="c-hit">🎉 přes {num(c["crossed"])}!</small>{foot}'
-        tiles.append(f'<li class="ctr{" ctr-hit" if c["crossed"] else ""}"><span class="c-emoji">{c["emoji"]}</span>'
-                     f'<b>{num(c["total"])}</b><span>{e(c["label"])}</span>{foot}</li>')
+        lead = ""
+        if c["lead"]:
+            names = and_join([f'<b style="color:{cls_color(m)}">{e(nick(m))}</b>' for m in c["lead"]])
+            lead = f'<small class="c-lead">{"vede" if len(c["lead"]) == 1 else "vedou"} {names} · {num(c["lead_n"])}</small>'
+        rows = "".join(f'<span class="cr-row{" cr-zero" if not n else ""}"><i>{i}.</i>'
+                       f'<b style="color:{cls_color(m)}">{e(nick(m))}</b><span>{num(n)}</span></span>'
+                       for i, (m, n) in enumerate(c["rank"], 1))
+        # dlaždice je karta: klik ji otočí a na rubu je pořadí hráčů
+        tiles.append(f'<li class="ctr{" ctr-hit" if c["crossed"] else ""}"><button type="button" class="ctr-card" aria-pressed="false" '
+                     f'title="Otočit: pořadí hráčů"><span class="ctr-inner"><span class="ctr-face ctr-front">'
+                     f'<span class="c-emoji">{c["emoji"]}</span><i class="c-turn" aria-hidden="true">↻</i>'
+                     f'<b>{num(c["total"])}</b><span>{e(c["label"])}</span>{lead}{foot}</span>'
+                     f'<span class="ctr-face ctr-back"><span class="cr-head">{c["emoji"]} {e(c["label"])}</span>{rows}</span>'
+                     f'</span></button></li>')
     hit = [c for c in counters if c["crossed"]]
     summary = "".join(f'<span class="c-s"> · <b>{num(c["total"])}</b> {e(c["label"])}</span>' for c in counters[:3])
     if hit:
@@ -2171,7 +2098,7 @@ def evening_box(members, base, titles, counters):
                 else pl(len(hit), ("{n} milník", "{n} milníky", "{n} milníků")))
         summary += f' · <span class="c-hit">🎉 {e(text)}</span>'
     head = "Tituly za včerejší večer" if daily else "Tituly za celou dobu"
-    note = (Q.line("titles_note", "note", "Není to žebříček.")
+    note = (Q.line("titles_note", "note", "Kdo vede, ten platí.")
             if daily else "Od zítřka se tituly budou dávat za včerejší večer.")
     # na šířku nejvýš 5 vedle sebe; víc titulů do vyrovnaných řad (6 = 3 + 3), ať jeden neuskočí sám
     n = len(titles)
@@ -2677,69 +2604,6 @@ def ready_section(checks, members, best=None):
 
 # ---------- profese a dungeony ----------
 
-CRAFT_MAX = 3  # Dílna ukáže nejvýš tolik nabídek, ať to není výrobní plán
-
-
-def craft_box(plan, members):
-    """Dílna: pár nabídek, co kdo komu umí vyrobit (jen kusy, které berou všema deseti, nebo do prázdného slotu),
-    kdo co musí přinést, kdo umí třpytky (bez jmen, komu chybí) a kdo je na stropu.
-    S vybranou postavou se ukážou nabídky přímo pro ni."""
-    by_slug = {m["slug"]: m for m in members}
-
-    def who(slug):
-        m = by_slug.get(slug)
-        if not m:
-            return e(slug)
-        return f'<b style="color:{cls_color(m)}">{e(who_name(m))}</b>'
-
-    def one_per_player(slugs):
-        out = {}  # hlavní postava má přednost před altem
-        for s_ in sorted(slugs, key=lambda x: bool(by_slug.get(x, {}).get("alt"))):
-            out.setdefault(by_slug.get(s_, {}).get("player", s_), s_)
-        return list(out.values())
-
-    def suppliers(slugs):
-        names = [who(s_) for s_ in one_per_player(slugs)]
-        return ", ".join(names) if len(names) <= 2 else f'{", ".join(names[:2])} a další'
-
-    def offer_rows(ups):
-        offers = {}  # stejný kus od stejného řemeslníka pro víc lidí = jedna nabídka
-        for u in ups:
-            if u["upgrade"] not in ("big", "empty"):
-                continue
-            o = offers.setdefault((u["item"]["id"], u["crafter"]), {**u, "targets": []})
-            o["targets"].append(u["target"])
-        rows = []
-        for o in list(offers.values())[:CRAFT_MAX]:
-            targets = and_join(["sobě" if t == o["crafter"] else who(t) for t in o["targets"]])
-            verb = CRAFT_VERB.get(o.get("prof"), "vyrobit")
-            need = " · ".join([f'{suppliers(r["from"])} přinese {r["qty"]}× {e(r["name"])}'
-                               for r in o["reagents"]] + ([f'přijde o třpytky na {e(o["loses"])}'] if o["loses"] else []))
-            rows.append(f'<li><span class="cf-title">{who(o["crafter"])} umí {verb} {item_link(o["item"])} → {targets}</span>'
-                        f'<span class="cf-gain">{e(Q.line("craft.offer", o["crafter"] + str(o["item"]["id"])))}</span>'
-                        f'{f"<span class=cf-need>{need}</span>" if need else ""}</li>')
-        return "".join(rows)
-
-    general = offer_rows([u for u in plan["ups"] if not by_slug.get(u["target"], {}).get("alt")])
-    personal = "".join(f'<ul class="craft craft-for" data-for="{e(m["slug"])}" hidden>{rows}</ul>' for m in members
-                       if (rows := offer_rows([u for u in plan["ups"] if u["target"] == m["slug"]])))
-    rest = []
-    if plan["enchants"]:
-        by = one_per_player(sorted({s_ for en in plan["enchants"].values() for s_ in en["by"]}))
-        slots = and_join([SLOT_CZ.get(slot, slot) for slot in plan["enchants"]])
-        rest.append(f'<li class="cf-ench"><span class="cf-title">✨ {and_join([who(s_) for s_ in by])} '
-                    f'{"umí" if len(by) == 1 else "umějí"} zatřpytit {e(slots)}.</span>'
-                    f'<span class="cf-gain">{e(Q.line("craft.enchant", "ench"))}</span></li>')
-    for slug, prof, skill in plan["capped"]:
-        rest.append(f'<li class="cf-cap" title="{e(prof)} {skill}/{skill}"><span class="cf-title">⚠️ {who(slug)} je na stropu jako '
-                    f'{e(CRAFTSMAN.get(prof, prof))}, {e(Q.line("craft.cap", slug + prof))}</span></li>')
-    body = (f'<ul class="craft craft-all">{general}</ul>{personal}'
-            f'<p class="muted craft-none" hidden>Pro postavu <b class="craft-who"></b> teď nikdo nic nevyrobí.</p>'
-            f'{f"""<ul class="craft">{"".join(rest)}</ul>""" if rest else ""}' if general or personal or rest
-            else f'<p class="muted">{e(Q.line("craft.empty", "craft", "Nic k výrobě."))}</p>')
-    return f'<div class="craft-box"><h3 class="sub-h">Dílna</h3>{body}</div>'
-
-
 def gain_text(g):
     """Text a tooltip štítku upgradu (upgrade() / loot_fit)."""
     if g is None:
@@ -3050,7 +2914,7 @@ def render_chronicle(party, entries, members):
 '''
 
 
-def render(party, members, rows, best, built, checks, base, titles, counters, chronicle, today, plan=None, loot=None, chars=None):
+def render(party, members, rows, best, built, checks, base, titles, counters, chronicle, today, loot=None, chars=None):
     """members = hlavní postavy (místa v partě), chars = všechny načtené postavy včetně altů."""
     global Q
     Q = Quips(Q.data, today)  # hlášky na dnešek, nové počítání opakování
@@ -3097,8 +2961,7 @@ def render(party, members, rows, best, built, checks, base, titles, counters, ch
   {ready_section(checks, chars, best)}
   {loot_section(loot, chars)}
   {chronicle_box(chronicle, ok)}
-  <section id="profese"><h2 class="sec">Řemesla</h2>{craft_box(plan, chars) if plan else ""}
-    <h3 class="sub-h">Přehled</h3>{professions_box(chars)}</section>
+  <section id="profese"><h2 class="sec">Řemesla</h2>{professions_box(chars)}</section>
   <section><details class="all-dungeons"><summary>Kam jednou… (všech {len(rows)} dungeonů)</summary>
     {dungeon_table(rows, best, ok)}
     <p class="note">✓ sedí · −N chybí N levelů · +N je o N levelů výš. Rozsahy podle
@@ -3373,10 +3236,27 @@ display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
 .t-name{font:700 16px Cinzel,Georgia,serif;color:var(--gold)}
 .title small{color:var(--muted);font-size:12px}
 .counters{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.ctr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;font-size:13px}
-.ctr b{font:700 22px Cinzel,Georgia,serif;color:var(--text)}
+.ctr{perspective:800px;font-size:13px}
+.ctr-card{all:unset;box-sizing:border-box;display:block;width:100%;height:100%;cursor:pointer;color:var(--text)}
+.ctr-card:focus-visible .ctr-face{outline:2px solid var(--gold);outline-offset:2px}
+.ctr-inner{display:grid;height:100%;transition:transform .45s ease;transform-style:preserve-3d}
+.ctr-card[aria-pressed=true] .ctr-inner{transform:rotateY(180deg)}
+.ctr-face{grid-area:1/1;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden;position:relative;
+transition:visibility 0s .22s}
+.ctr-back{transform:rotateY(180deg);visibility:hidden;gap:1px}
+.ctr-card[aria-pressed=true] .ctr-back{visibility:visible}.ctr-card[aria-pressed=true] .ctr-front{visibility:hidden}
+.ctr-front>b{font:700 22px Cinzel,Georgia,serif;color:var(--text)}
 .c-emoji{font-size:18px}.ctr small{color:var(--muted);font-size:11px;margin-top:2px}
-.ctr-hit{border-color:var(--gold);background:#2c2014}.c-hit{color:var(--gold)!important;font-weight:600}
+.c-turn{position:absolute;top:8px;right:10px;font-style:normal;color:var(--muted);font-size:13px;opacity:.6}
+.ctr-card:hover .c-turn{opacity:1;color:var(--gold)}
+.cr-head{color:var(--muted);font-size:11px;margin-bottom:3px}
+.cr-row{display:grid;grid-template-columns:1.4em minmax(0,1fr) auto;gap:4px;font-size:12px;align-items:baseline}
+.cr-row i{font-style:normal;color:var(--muted)}.cr-row b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cr-zero{opacity:.45}
+.ctr-hit .ctr-face{border-color:var(--gold);background:#2c2014}.c-hit{color:var(--gold)!important;font-weight:600}
+@media(prefers-reduced-motion:reduce){.ctr-inner,.ctr-face{transition:none}}
+.ctr small.c-lead{color:var(--text);font-size:12px}.c-lead b{font:inherit;font-weight:600}
 .counters-box{margin-top:14px}.counters-box summary{cursor:pointer;color:var(--muted);font-size:14px;margin-bottom:10px}
 .counters-box summary b{color:var(--text)}
 .c-more{color:var(--gold);white-space:nowrap}
@@ -3537,7 +3417,6 @@ background:#0003;border:1px solid #ffffff10;border-radius:10px;padding:8px 12px}
 .nw-avs{display:flex}.nw-avs .nw-av{width:26px;height:26px;margin-right:-8px;filter:grayscale(1);opacity:.6;border-color:var(--line)}
 .nw-quiet>span:last-child{margin-left:8px}
 .sub-h{font:600 13px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:18px 0 8px}
-.craft-box{display:flex;flex-direction:column;gap:10px}.craft-box .sub-h,.craft-box p{margin:0}
 .loot-dg{margin-bottom:12px}
 .loot-dg>summary{list-style:none;cursor:pointer;background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
 .loot-dg>summary::-webkit-details-marker{display:none}
@@ -3567,7 +3446,7 @@ border:1px solid color-mix(in srgb,var(--cls) 40%,transparent)}
 .lt-flag{font-size:12px;padding:1px 8px;border-radius:999px;background:#4a3a14;color:var(--warn);font-weight:600}
 .lt-who.dim{color:var(--muted);background:transparent;border-color:var(--line)}
 .lt-who.dim b{color:color-mix(in srgb,var(--cls) 60%,var(--muted))}.lt-who.dim small{color:var(--muted)}.lt-who.lt-x,.lt-flag[hidden],.lt-none[hidden]{display:none}
-.craft[hidden],.craft-none[hidden],.loot-empty[hidden]{display:none}.lt-whos:has(.lt-me) .lt-none{display:none}#loot.loot-mine .lt-off{display:none}.loot-dg[hidden]{display:none}
+.loot-empty[hidden]{display:none}.lt-whos:has(.lt-me) .lt-none{display:none}#loot.loot-mine .lt-off{display:none}.loot-dg[hidden]{display:none}
 .loot-all{font:600 13px Inter,system-ui,sans-serif;color:var(--gold);background:none;border:0;padding:0;cursor:pointer}
 .lt-who.lt-second{background:transparent;border-style:dashed;color:var(--muted)}
 .legend summary{cursor:pointer;list-style:none}.legend summary::-webkit-details-marker{display:none}
@@ -3585,14 +3464,6 @@ color:var(--gold);font-weight:700;font-size:13px;vertical-align:1px}.legend[open
 .lq-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
 .lq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .lq-name{font-weight:600;font-size:14px}
-.craft{list-style:none;margin:0;padding:0;display:grid;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:12px}
-.craft li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;padding:9px 14px;
-border-top:1px solid #ffffff10;font-size:14px}
-.craft li:first-child{border-top:0}
-.cf-gain{font-size:12px;color:var(--muted);font-style:italic;text-align:right}
-.cf-need{grid-column:1/-1;font-size:12px;color:var(--muted)}
-.cf-title{font-weight:500}.cf-title .item{font-weight:600}
-@media(max-width:600px){.craft li{grid-template-columns:minmax(0,1fr)}.cf-gain{text-align:left}}
 .boss-quip{margin:2px 0 6px;font-style:italic;color:var(--gold);font-size:13px}
 .src-note{color:var(--muted);font-size:12px;cursor:help}.pg-low{margin:4px 0 0}
 .prof-grid2{display:grid;grid-template-columns:minmax(110px,1.3fr) repeat(var(--cols),minmax(0,1fr));gap:8px 14px;align-items:start;
@@ -3617,6 +3488,7 @@ footer a{display:inline-block;padding:8px 2px}
 """
 
 JS = """
+document.querySelectorAll('.ctr-card').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
 const OWNER=JSON.parse(document.getElementById('rc-chars')?.textContent||'{}');
 const NAMES=JSON.parse(document.getElementById('rc-names')?.textContent||'{}');
 const MAINS=JSON.parse(document.getElementById('rc-mains')?.textContent||'{}');
@@ -3713,10 +3585,6 @@ function syncLoot(){syncLootCols();const t=selOpts.find(o=>o.value===sel?.value)
   lootBox?.classList.toggle('loot-mine',!!viewer&&!lootAll);
   if(lootBtn){lootBtn.hidden=!viewer;lootBtn.textContent=lootAll?'jen kusy pro mou postavu':'ukázat i kusy pro ostatní'}}
 lootBtn?.addEventListener('click',()=>{lootAll=!lootAll;syncLoot()});
-function syncCraft(){const mine=[...document.querySelectorAll('.craft-for')];mine.forEach(u=>u.hidden=u.dataset.for!==viewer);
-  const has=mine.some(u=>!u.hidden);document.querySelector('.craft-all')?.toggleAttribute('hidden',!!viewer);
-  const none=document.querySelector('.craft-none');if(!none)return;none.toggleAttribute('hidden',!viewer||has);
-  const nm=NAMES[viewer];none.querySelector('.craft-who').textContent=nm?nm[6]:'tuhle'}
 function pick(i){panels.forEach(a=>a.hidden=a.id!=='rc-'+i);if(sel)sel.value=String(i);
   const t=selOpts.find(o=>o.value==i);
   // výběr platí jen pro současnou příští výpravu, po jejím odehrání se zapomene
@@ -3749,7 +3617,7 @@ function me(slug){viewer=slug;
   orderSel();if(slug)showFig(slug);syncChips();
   const on=document.querySelector('.me-chips:not([hidden]) .mc[aria-pressed=true]');
   if(on)on.parentElement.scrollLeft=on.offsetLeft-on.parentElement.offsetLeft-2;
-  syncLoot();syncCraft();
+  syncLoot();
   try{localStorage.setItem('player',OWNER[slug]||'');if(slug)localStorage.setItem('me',slug);else localStorage.removeItem('me')}catch(e){}}
 document.querySelectorAll('.mc[data-me]').forEach(b=>b.addEventListener('click',()=>{me(b.dataset.me);fitJump(b.dataset.me)}));
 const menu=document.querySelector('.me-menu');
@@ -3878,11 +3746,6 @@ def main():
             m["weights"] = weights_for(m, weights)
     except Exception as exc:
         print(f"Váhy: {exc}", file=sys.stderr)
-    try:  # co vyrobit je bonus, stránka musí vzniknout i bez něj
-        plan = crafting(chars, static)
-    except Exception as exc:
-        print(f"Profese: {exc}", file=sys.stderr)
-        plan = None
     try:  # bossové a loot jsou bonus, stránka musí vzniknout i bez nich
         bosses = json.loads((ROOT / "bosses.json").read_text(encoding="utf-8"))["dungeons"]
         loot = boss_loot(rows, best, chars, static, bosses)
@@ -3923,7 +3786,7 @@ def main():
          "members": history_members(chars, base)},
         ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "index.html").write_text(render(party, members, rows, best, built, checks, base, titles, counters,
-                                                    chronicle, today, plan, loot, chars), encoding="utf-8")
+                                                    chronicle, today, loot, chars), encoding="utf-8")
     public = [{k: v for k, v in m.items() if k not in ("quests_done", "yday", "weights")} for m in loaded]
     (OUT / "party.json").write_text(json.dumps({"built": built, "members": public, "ready_check": checks,
                                                 "baseline": base,

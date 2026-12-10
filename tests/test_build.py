@@ -67,6 +67,33 @@ class Titles(unittest.TestCase):
         self.assertEqual(deaths["delta"], 2)
         self.assertIsNone(deaths["crossed"])  # 300 přinesl nováček, ne včerejší večer
 
+    def test_counter_leader_sums_alts_of_one_player(self):
+        a, alt, b = (member("a", stats={"Fish caught": 30}), member("a2", stats={"Fish caught": 30}),
+                     member("b", stats={"Fish caught": 50}))
+        a["player"], alt["player"], alt["alt"], b["player"] = "Kozel", "Kozel", True, "Zrza"
+        fish = next(c for c in build.party_counters([a, alt, b], base([])) if c["label"] == "chycených ryb")
+        self.assertEqual(([m["slug"] for m in fish["lead"]], fish["lead_n"]), (["a"], 60))  # hlavní postava hráče
+
+    def test_counter_tile_flips_to_ranking(self):
+        a, b, c = (member("a", stats={"Total deaths": 2}), member("b", stats={"Total deaths": 9}), member("c"))
+        deaths = next(x for x in build.party_counters([a, b, c], base([])) if x["label"] == "smrtí")
+        self.assertEqual([(m["slug"], n) for m, n in deaths["rank"]], [("b", 9), ("a", 2), ("c", 0)])
+        html = build.evening_box([a, b, c], base([]), {"a": {"emoji": "🎉", "title": "T", "detail": ""}},
+                                 build.party_counters([a, b, c], base([])))
+        self.assertIn('<button type="button" class="ctr-card" aria-pressed="false"', html)
+        self.assertIn('class="ctr-face ctr-back"', html)
+        self.assertNotIn("na prach", html)  # disenchant mezi počítadly není
+
+    def test_counter_leader_tie_and_nobody(self):
+        a, b = member("a", stats={"Total deaths": 4}), member("b", stats={"Total deaths": 4})
+        deaths = next(c for c in build.party_counters([a, b], base([])) if c["label"] == "smrtí")
+        self.assertEqual([m["slug"] for m in deaths["lead"]], ["a", "b"])
+        html = build.evening_box([a, b], base([]), {"a": {"emoji": "🎉", "title": "T", "detail": ""}},
+                                 build.party_counters([a, b], base([])))
+        self.assertIn("vedou", html)
+        crit = next(c for c in build.party_counters([a, b], base([])) if c["label"] == "zabitých zvířátek")
+        self.assertEqual(crit["lead"], [])
+
     def test_new_synthetic_key_is_not_a_huge_jump(self):
         old = member("a", stats={"Total deaths": 5})
         now = member("a", stats={"Total deaths": 5, "_explore": 40, "_explore:Durotar": 40})
@@ -327,15 +354,6 @@ class ManyAlts(unittest.TestCase):
         self.assertEqual(html.count("Tichý tahoun"), 1)
         who = re.sub(r"<[^>]+>", "", html.split('class="t-who">')[1].split("</span><b")[0])
         self.assertEqual(who, "A · A Velký, B · B Velký, C · C Nemrtvý")  # všude přezdívka · celé jméno
-
-    def test_craft_box_names_characters_in_full(self):
-        a, b = self.char("a", "a"), self.char("b", "b")
-        a["name"], b["name"] = "Kozel Rohatý", "Horaes Velký"
-        a["nick"], b["nick"] = "Kozel", "Hora"
-        plan = {"ups": [], "enchants": {}, "capped": [("a", "Tailoring", 75)]}
-        html = build.craft_box(plan, [a, b])
-        self.assertIn("Kozel · Kozel Rohatý</b> je na stropu", html)
-        self.assertIn('Pro postavu <b class="craft-who"></b>', html)  # jméno doplní stránka podle vybrané postavy
 
     def test_title_names_always_nick_and_full_name(self):
         m = self.char("a", "kozel")
@@ -674,59 +692,14 @@ class Sheet(unittest.TestCase):
         self.assertEqual(build.first_gen({"name": "Nový Kluk"}), "Nový")
 
 class FakeStatic:
-    def __init__(self, recipes, items):
-        self.recipes, self.items = recipes, items
-
-    def recipe(self, rid):
-        return self.recipes.get(rid)
+    def __init__(self, items):
+        self.items = items
 
     def item(self, iid):
         return self.items.get(iid)
 
     def tooltip(self, iid):
         return (getattr(self, "tooltips", None) or {}).get(iid)
-
-
-class Crafting(unittest.TestCase):
-    boots = {"name": "Gemmed Copper Boots", "inv": "FEET", "level": 15, "req": 10, "kind": "Armor", "sub": "Mail"}
-    cuffs = {"name": "Linen Cuffs", "inv": "WRIST", "level": 12, "req": 5, "kind": "Armor", "sub": "Cloth"}
-    leather = {"name": "Light Leather", "sub": "Leather"}
-    thread = {"name": "Fine Thread", "sub": "Cloth"}
-
-    def party(self):
-        smith = member("j", cls="paladin", gear=[{"slot": "FEET", "level": 10, "inv": "FEET", "name": "Old Boots"},
-                                                  {"slot": "WRIST", "level": 5, "inv": "WRIST", "name": "Old Cuffs"}])
-        smith["professions"] = [{"name": "Blacksmithing", "primary": True, "skill": 60, "max": 75}]
-        smith["recipes"] = [{"id": 1, "name": "Gemmed Copper Boots"}]
-        skinner = member("z", cls="hunter", gear=[])
-        skinner["professions"] = [{"name": "Skinning", "primary": True, "skill": 75, "max": 75}]
-        skinner["recipes"] = []
-        tailor = member("k", cls="priest", gear=[{"slot": "WRIST", "level": 5, "inv": "WRIST", "name": "Rag Cuffs", "enchanted": True}])
-        tailor["professions"] = [{"name": "Tailoring", "primary": True, "skill": 60, "max": 150}]
-        tailor["recipes"] = [{"id": 2, "name": "Linen Cuffs"}, {"id": 3, "name": "Enchant Chest - Minor Health"}]
-        return [smith, skinner, tailor]
-
-    def plan(self):
-        static = FakeStatic({1: {"item": 10, "reagents": [[20, 2], [21, 1]]}, 2: {"item": 11, "reagents": []},
-                             3: {"item": None, "reagents": []}},
-                            {10: self.boots, 11: self.cuffs, 20: self.leather, 21: self.thread})
-        return build.crafting(self.party(), static)
-
-    def test_upgrade_with_supplier(self):
-        up = next(u for u in self.plan()["ups"] if u["item"]["name"] == "Gemmed Copper Boots")
-        self.assertEqual((up["crafter"], up["target"], up["upgrade"]), ("j", "j", 5))
-        self.assertEqual(up["reagents"], [{"name": "Light Leather", "qty": 2, "from": ["z"]}])  # thread se neřeší
-
-    def test_cloth_not_offered_to_paladin_with_worn_bracers(self):
-        targets = {u["target"] for u in self.plan()["ups"] if u["item"]["name"] == "Linen Cuffs"}
-        self.assertEqual(targets, {"k", "z"})  # paladin má zápěstí, hunter je má prázdné
-        cuffs_k = next(u for u in self.plan()["ups"] if u["target"] == "k")
-        self.assertEqual(cuffs_k["loses"], "Rag Cuffs")  # nové zápěstí přepíše enchantnuté
-
-    def test_capped_and_enchants(self):
-        plan = self.plan()
-        self.assertEqual(plan["capped"], [("z", "Skinning", 75)])
-        self.assertNotIn("CHEST", plan["enchants"])  # nikdo nemá hruď, není co enchantovat
 
 
 class ReadyCheckLimits(unittest.TestCase):
@@ -1147,7 +1120,7 @@ class Tooltip(unittest.TestCase):
         self.assertEqual(tip(9776), ({"ARMOR": 53}, True))
 
     def test_loot_item_gets_values_manual_wins(self):
-        static = FakeStatic({}, {})
+        static = FakeStatic({})
         static.tooltips = {271201: {"v": build.TOOLTIP_V, "values": {"ARMOR": 104, "STRENGTH": 3}}, 9776: {"values": {"ARMOR": 53}, "random": True}}
         it = build.loot_item({"id": 271201, "name": "Atrophic Girdle", "inv": "WAIST", "stats": "+3 Str",
                               "values": {"STRENGTH": 4}}, static)
@@ -1267,27 +1240,6 @@ class Scoring(unittest.TestCase):
         self.assertIn("+3 ilvl", build.loot_who({"k": {"gain": 3, "lvl": 0}}, by_slug))  # v tooltipu
         self.assertIn("nic moc", build.loot_who({"k": {"gain": None, "lvl": 0}}, by_slug))
 
-    def test_crafting_uses_tooltip_stats(self):
-        smith = armed("paladin", ["tank"], [worn("FEET", {"ARMOR": 100, "STAMINA": 2}, level=10)])
-        static = FakeStatic({1: {"item": 10, "reagents": []}}, {10: {"name": "Boots", "inv": "FEET", "level": 15,
-                                                                  "req": 10, "kind": "Armor", "sub": "Mail"}})
-        static.tooltips = {10: {"values": {"ARMOR": 180, "STAMINA": 6}}}
-        smith["recipes"] = [{"id": 1, "name": "Boots", "prof": "Blacksmithing"}]
-        smith["professions"] = [{"name": "Blacksmithing", "primary": True, "skill": 50, "max": 75}]
-        up = build.crafting([smith], static)["ups"]
-        self.assertEqual([(u["item"]["name"], u["upgrade"]) for u in up], [("Boots", "big")])
-
-    def test_crafting_bop_only_for_crafter(self):
-        tailor = armed("mage", ["dps"], [worn("CHEST", {"ARMOR": 10}, level=10)])
-        friend = armed("priest", ["healer"], [worn("CHEST", {"ARMOR": 10}, level=10)])
-        static = FakeStatic({1: {"item": 10, "reagents": []}}, {10: {"name": "Gown", "inv": "CHEST", "level": 20,
-                                                                  "req": 15, "kind": "Armor", "sub": "Cloth"}})
-        static.tooltips = {10: {"values": {"ARMOR": 37, "INTELLECT": 5}, "bop": True}}
-        tailor["recipes"] = [{"id": 1, "name": "Gown", "prof": "Tailoring"}]
-        up = build.crafting([tailor, friend], static)["ups"]
-        self.assertEqual([u["target"] for u in up], [tailor["slug"]])
-
-
 SCHOOLS = ("SHADOW", "FROST", "FIRE", "ARCANE", "NATURE", "HOLY")
 CASTER_KEYS = {"INTELLECT", "SPIRIT", "SPELL_POWER", "SPELL_DAMAGE_DONE", "SPELL_HEALING_DONE", "MANA_REGEN"} | {
     f"{x}_SPELL_DAMAGE" for x in SCHOOLS}
@@ -1346,10 +1298,10 @@ class Quips(unittest.TestCase):
 
     def test_no_repeat_on_page_and_daily_change(self):
         q = build.Quips(self.data, date(2026, 11, 13))
-        lines = [q.line("craft.offer", s) for s in ("a", "b", "c")]
+        lines = [q.line("trash_boe", s) for s in ("a", "b", "c")]
         self.assertEqual(len(set(lines)), 3)  # 3 postavy, nikdo nemá stejnou
         again = build.Quips(self.data, date(2026, 11, 13))
-        self.assertEqual(again.line("craft.offer", "a"), lines[0])  # stejný den, stejný build
+        self.assertEqual(again.line("trash_boe", "a"), lines[0])  # stejný den, stejný build
         days = {build.Quips(self.data, date(2026, 11, d)).label("loot.fight") for d in range(1, 8)}
         self.assertGreater(len(days), 1)  # štítek se během týdne mění
 
@@ -1401,7 +1353,7 @@ class BossLoot(unittest.TestCase):
             {"name": "Mirror", "inv": "SHIELD", "sub": "Shield", "level": 24, "req": 19, "stat": "Strength"},
             {"name": "Plate", "inv": "CHEST", "sub": "Plate", "level": 27, "req": 22}]}],
             "quests": [{"quest": "Q", "loot": [{"id": 7}]}]}}
-        static = FakeStatic({}, {7: {"name": "Cuffs", "inv": "WRIST", "kind": "Armor", "sub": "Cloth", "level": 24, "req": 0}})
+        static = FakeStatic({7: {"name": "Cuffs", "inv": "WRIST", "kind": "Armor", "sub": "Cloth", "level": 24, "req": 0}})
         row = {"name": "D", "min": 15, "max": 20, "near": True}
         return build.boss_loot([row], row, self.party(), static, catalog)[0]
 
@@ -1448,7 +1400,7 @@ class BossLoot(unittest.TestCase):
         heal = {"name": "H", "inv": "TWOHWEAPON", "sub": "Sword", "level": 27, "stat": "Healing"}
         def who(it):  # jen hlavní volba, druhá má vlastní test
             return {m["slug"] for m in party
-                    if (f := build.loot_fit(build.loot_item(it, FakeStatic({}, {})), m)) and not f["second"]}
+                    if (f := build.loot_fit(build.loot_item(it, FakeStatic({})), m)) and not f["second"]}
         self.assertEqual(who(frost), {"h"})  # frost staff hlavně mág
         self.assertEqual(who(shadow), {"k"})  # shadow damage hlavně priest
         self.assertEqual(who(heal), {"j"})  # 2H meč s healem: priest ho neunese, paladin ano
@@ -1461,7 +1413,7 @@ class BossLoot(unittest.TestCase):
         party = self.party()
         heal = {"name": "T", "inv": "FEET", "sub": "Cloth", "level": 24, "stat": "Healing"}
         frost = {"name": "F", "inv": "TWOHWEAPON", "sub": "Staff", "level": 24, "stat": "Frost"}
-        fit = lambda it, i: build.loot_fit(build.loot_item(it, FakeStatic({}, {})), party[i])
+        fit = lambda it, i: build.loot_fit(build.loot_item(it, FakeStatic({})), party[i])
         self.assertFalse(fit(heal, 0)["second"])  # priest: heal je hlavně jeho
         self.assertTrue(fit(heal, 1)["second"])  # mág: využije jen Int a Sta
         self.assertTrue(fit(frost, 0)["second"])  # priest frost damage nepotřebuje
@@ -1470,8 +1422,8 @@ class BossLoot(unittest.TestCase):
     def test_tank_keeps_shield(self):
         party = self.party()  # Johnie je tank
         bucket = {"name": "B", "inv": "HOLDABLE", "level": 22, "stat": "Healing"}
-        self.assertIsNone(build.loot_fit(build.loot_item(bucket, FakeStatic({}, {})), party[2]))
-        self.assertIsNotNone(build.loot_fit(build.loot_item(bucket, FakeStatic({}, {})), party[0]))
+        self.assertIsNone(build.loot_fit(build.loot_item(bucket, FakeStatic({})), party[2]))
+        self.assertIsNotNone(build.loot_fit(build.loot_item(bucket, FakeStatic({})), party[0]))
 
 
 class OneChoice(unittest.TestCase):
