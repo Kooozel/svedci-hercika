@@ -214,26 +214,21 @@ class ManyAlts(unittest.TestCase):
         finally:
             build.api_get = orig
 
-    def test_give_list_offers_all_takers_and_page_keeps_column_ones(self):
-        """„Můžeš nasdílet“ nese všechny, komu quest dá, i ty mimo level; stránka nechá jen postavy ze sloupců."""
-        party = [self.char("a", "a", active=[1]), self.char("b", "b"), self.char("b2", "b"), self.char("c", "c", level=15)]
-        html = build.ready_box(self.check(party), party, 0)
-        self.assertIn('<li data-takers="b b2 c">', html)
-        self.assertNotIn("potřebuje:", html)  # text doplní stránka podle sloupců
-
     def test_party_table_header_switch_only_for_player_with_more_chars(self):
         party = [self.char("a", "a", active=[1]), self.char("b", "b"), self.char("b2", "b")]
         head = build.ready_box(self.check(party), party, 0).split("<thead>")[1].split("</thead>")[0]
         self.assertEqual(head.count('class="col-sw"'), 2)  # obě postavy hráče b, hráč a jen jméno
 
     def test_chain_with_prequest_in_log_is_own_state(self):
-        q = {"id": 1, "name": "Q", "prev": "P", "status": {"a": "pre"}, "start": "", "req": 0}
+        q = {"id": 1, "name": "Q", "prev": "P", "status": {"a": "pre"}, "start": "", "req": 0,
+             "chain": {"ids": [7, 8], "title": None, "steps": [], "progress": {"a": 1}}}
         self.assertIn("⛓ dokončit", build.quest_cell(q, "pre", ""))
         self.assertEqual(build.char_todo({"quests": [q]}, {"slug": "a"}), ([], [], [q]))
         self.assertEqual(build.todo_state([], [], [q]), "⛓ 1× dokončit")
         html = build.mine_card({"quests": [q], "min": 1, "max": 60}, {"slug": "a", "level": 20}, {}, ["a"])
-        self.assertIn("⛓ Dokonči řetěz", html)
-        self.assertNotIn("Musíš dojít", html)
+        self.assertIn('<span class="cs-prog">1/2</span>', html)
+        self.assertIn("máš v logu", html)
+        self.assertIn("Musíš si dojít", html)
         self.assertNotIn("Nemusíš nikam chodit", html)
 
     def test_party_table_has_one_visible_column_per_player(self):
@@ -251,11 +246,6 @@ class ManyAlts(unittest.TestCase):
         self.assertIn('class="rc-fold"', html)
         self.assertIn("parta je na tenhle dungeon připravená", html)
         self.assertIn('class="st st-over st-done"', build.quest_cell({}, "done", ""))
-
-    def test_sharing_names_player_once_for_many_characters(self):
-        party = [self.char("a", "a"), self.char("b", "b", active=[1]), self.char("b2", "b", active=[1])]
-        html = build.ready_box(self.check(party), party, 0)
-        self.assertIn("může nasdílet B (2 postavy)", html)
 
     def test_idle_alt_stays_out_of_history_but_stays_in_baseline(self):
         main, alt = {**member("a"), "player": "a"}, {**member("a2"), "player": "a", "alt": True}
@@ -811,7 +801,29 @@ class ReadyCheckLimits(unittest.TestCase):
         html = build.ready_box(check, members, 0)
         self.assertIn('class="mine" data-slug="j"', html)
         self.assertIn('data-player="h" data-slug="h" data-def', html)
-        self.assertIn("✋ Musíš dojít", html)
+        self.assertIn('<ol class="m-stops">', html)
+        self.assertNotIn("📍", html)
+
+    def test_chain_unlocks_at_step(self):
+        """Quest, který řetěz odemkne, je u kroku, po kterém jde vzít, ne v samostatném řádku."""
+        steps = [{"id": i, "name": f"S{i}"} for i in (7, 8, 9)]
+        mk = lambda qid, name, ids: {"id": qid, "name": name, "prev": "P", "status": {"a": "chain"}, "start": "", "req": 0,
+                                    "zone": "Z", "chain": {"ids": ids, "title": "Řetěz X", "steps": steps, "progress": {"a": 1}}}
+        qs = [mk(1, "Krátký", [7, 8]), mk(2, "Dlouhý", [7, 8, 9])]
+        html = build.chain_now(qs, "a")
+        rows = re.findall(r'<li class="cs[^"]*">.*?</li>', html)
+        self.assertEqual(len(rows), 3)
+        self.assertIn("Krátký", rows[1])
+        self.assertIn("Dlouhý", rows[2])
+        self.assertNotIn("🔓", html)
+        self.assertIn('<span class="cs-prog">1/3</span>', html)
+
+    def test_place_in_meta_unless_note_says_it(self):
+        q = {"req": 30, "start": "", "prev": "", "boss": "Var'Taka", "pos": [2, 8]}
+        self.assertIn("uvnitř: Var&#x27;Taka, 2. boss z 8", build.quest_meta(q))
+        self.assertNotIn("uvnitř", build.quest_meta({**q, "note": "zabít Var'Taka"}))
+        self.assertIn("kde: venku před vchodem", build.quest_meta({"req": 0, "start": "", "prev": "", "at": "venku před vchodem"}))
+        self.assertNotIn("kde:", build.quest_meta({"req": 0, "start": "", "prev": "", "at": "piráti Saltseer", "note": "z pirátů Saltseer"}))
 
 
 class Alts(unittest.TestCase):
@@ -1004,7 +1016,7 @@ class Alts(unittest.TestCase):
         self.assertIn('<span class="mc-name">A2 Velký</span><span class="mc-lvl">25</span>', html)
         self.assertIn('id="rc-mains">{"a": "a"', html)  # pamatuje se hráč, za něj jeho postava
         self.assertNotIn('data-who="', html)
-        self.assertIn("může nasdílet B", html)
+        self.assertNotIn("U vchodu", html)  # kdo komu nasdílí, ukazuje tabulka
         self.assertNotIn("Kdo jde", html)
 
 

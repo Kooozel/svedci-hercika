@@ -533,10 +533,11 @@ def quest_info(token, region, qid):
             "races": [r["name"] for r in req.get("races") or []]}
 
 
-def ready_check(token, region, rows, best, members, catalog, wanted=(), static=None):
+def ready_check(token, region, rows, best, members, catalog, wanted=(), static=None, bosses=None):
     """Dungeonové questy z dungeonů v dosahu a stav každé postavy včetně altů.
     Dungeony z `wanted` (řádky Kam dál) mají ready check vždycky, ať jde každý z Kam dál otevřít; bez questů v katalogu s `unknown`.
-    `holders` říká, kdo může quest nasdílet: postava jiného hráče, která se do dungeonu levelem vejde a má ho v logu."""
+    `holders` říká, kdo může quest nasdílet: postava jiného hráče, která se do dungeonu levelem vejde a má ho v logu.
+    `bosses` (bosses.json) dá questu s `boss` pořadí bosse v dungeonu („boss 5 z 8“)."""
     with_quests = [m for m in members if "quests_active" in m]
     if not token or not with_quests:
         return []
@@ -574,6 +575,7 @@ def ready_check(token, region, rows, best, members, catalog, wanted=(), static=N
         quests = []
         lineup = default_lineup(r, with_quests)
         fits = {s for s in active if span[0] <= levels[s] <= span[1]}
+        order = [b["name"] for b in ((bosses or {}).get(r["name"]) or {}).get("bosses", []) if not b.get("trash")]
         for q in catalog[key]["quests"] if known else []:
             if wing and q.get("wings") and wing not in q["wings"]:
                 continue
@@ -630,6 +632,10 @@ def ready_check(token, region, rows, best, members, catalog, wanted=(), static=N
                 "id": qid, "name": q["name"], "xp": det["xp"], "req": q.get("req"), "limit": limit,
                 "sharable": q.get("sharable"), "start": q.get("start"), "note": q.get("note"),
                 "prev": pre["name"] if pre else None, "status": status, "holders": holders,
+                "zone": q.get("zone"), "boss": q.get("boss"), "at": q.get("at"), "entrance": q.get("entrance", False),
+                "pos": (order.index(q["boss"]) + 1, len(order)) if q.get("boss") in order else None,
+                "chain": {"ids": pre["ids"], "title": pre.get("title"), "steps": pre.get("steps") or [],
+                          "progress": {s: sum(1 for i in pre["ids"] if i in done[s]) for s in active}} if pre else None,
                 "unclaimed": unclaimed,
                 "finished": finished,
             })
@@ -2228,65 +2234,145 @@ def quest_link(q):
     return f'<a class="ql" href="https://www.wowhead.com/forever/quest={q["id"]}" target="_blank" rel="noopener">{e(q["name"])}</a>'
 
 
-def or_list(names):
-    return names[0] if len(names) < 2 else f'{", ".join(names[:-1])} nebo {names[-1]}'
 
 
-def people_names(chars):
-    """Jména do věty: přezdívka hráče, u víc postav s počtem."""
-    groups = {}
-    for m in chars:
-        groups.setdefault(m.get("player", m["slug"]), []).append(m)
-    return [nick(g[0]) if len(g) == 1 else f'{nick(g[0])} ({pl(len(g), ("{n} postava", "{n} postavy", "{n} postav"))})'
-            for g in groups.values()]
 
 
-def mine_group(cls, title, items):
-    if not items:
-        return ""
-    return f'<div class="m-g {cls}"><h4>{title} <span class="m-n">({len(items)})</span></h4><ul>{"".join(items)}</ul></div>'
+
+
+def chain_now(qs, s):
+    """Řetěz předquestů v zastávce: všechny kroky po řadě, hotové odškrtnuté, u kroku na řadě co a kde udělat
+    a u kroku, po kterém jde vzít quest do dungeonu, šipka na ten quest. Pod kroky název řetězu a postup.
+    Jeden blok, i když odemyká víc questů (The Drowned City a The Only Good Brinescale…)."""
+    longest = max((q["chain"] for q in qs), key=lambda c: len(c["ids"]))
+    steps = {st["id"]: st for q in qs for st in q["chain"]["steps"]}
+    ids, title = longest["ids"], next((q["chain"]["title"] for q in qs if q["chain"]["title"]), None)
+    done_n = longest["progress"][s]
+    in_log = any(q["status"][s] == "pre" for q in qs)
+    log = ' <span class="cs-log">máš v logu</span>' if in_log else ""
+    foot = f'<p class="cs-head">⛓ {e(title or "Řetěz předquestů")} <span class="cs-prog">{done_n}/{len(ids)}</span>'
+    if not steps:  # kroky nemáme rozepsané, aspoň text z poznámky
+        return f'<li class="m-chain">{foot}{log}</p><small>{e(longest_text(qs))}</small></li>'
+    opens = {}
+    for q in sorted(qs, key=lambda q: len(q["chain"]["ids"])):
+        opens.setdefault(len(q["chain"]["ids"]), []).append(quest_link(q))
+    items = []
+    for n, i in enumerate(ids, 1):
+        st = steps.get(i, {})
+        name = e(st.get("name") or f"krok {n}")
+        link = f'<a class="ql" href="https://www.wowhead.com/forever/quest={i}" target="_blank" rel="noopener">{name}</a>'
+        unlock = f'<em class="cs-open" title="po tomhle kroku jde vzít">→ {", ".join(opens[n])}</em>' if n in opens else ""
+        if n <= done_n:
+            items.append(f'<li class="cs cs-done"><i>✓</i><span>{link}{unlock}</span></li>')
+        elif n == done_n + 1:
+            items.append(f'<li class="cs cs-now"><i>{n}</i><span>{link}{log}{unlock}'
+                         + (f'<small>{e(st["do"])}</small>' if st.get("do") else "") + '</span></li>')
+        else:
+            items.append(f'<li class="cs"><i>{n}</i><span>{link}{unlock}</span></li>')
+    return f'<li class="m-chain"><ol class="cs-list">{"".join(items)}</ol>{foot}</p></li>'
+
+
+def longest_text(qs):
+    return max((q["prev"] for q in qs if q["prev"]), key=len, default="")
+
+
+def place_of(q):
+    """Kde se quest v dungeonu plní: (pořadí, název, boss k z N), nebo None, když místo nemáme."""
+    if q.get("pos"):
+        return (1, q["pos"][0]), q["boss"], f'{q["pos"][0]}/{q["pos"][1]}'
+    at = q.get("boss") or q.get("at")
+    if not at:
+        return None
+    return (0 if at.startswith("venku") else 0.5, 0), at.split(",")[0], ""
 
 
 def mine_card(check, m, by_slug, fit):
-    """Co má udělat vybraná postava, aby byla na dungeon připravená.
-    U „Můžeš nasdílet“ jsou v data-takers všechny postavy, kterým quest může dát; stránka z nich ukáže jen ty,
-    které jsou zrovna ve sloupcích tabulky, ať se seznam s tabulkou nerozchází."""
+    """Co má udělat vybraná postava, malou kartou: verdikt a pod ním plán po zastávkách. Zastávka je zóna,
+    kam musí dojít (questy s tím, za kým jít, a řetězy předquestů), pak zóny, kam musí jen když nepůjde ten,
+    kdo quest nasdílí, a nakonec questy u vchodu. Kdo co má, ukazuje tabulka."""
     s = m["slug"]
-    take, chain, get, give, inside, low, log = [], [], [], [], [], [], []
-    line = lambda q, detail: f'<li><b>{quest_link(q)}</b>{"".join(f"<small>{e(d)}</small>" for d in detail if d)}</li>'
+    stops, maybe, gate, must, cond, chains, low, nozone = {}, {}, [], set(), {}, {}, [], []
     for q in check["quests"]:
         st = q["status"][s]
+        zone = q.get("zone") or ""
         if st == "missing":
-            take.append(line(q, [q["start"], q.get("note")]))
+            tag = ' <span class="share share-yes" title="dojde si jeden, ostatním ho nasdílí">↗ sdílitelný</span>' if q["sharable"] else ""
+            item = f'<li><b>{quest_link(q)}</b>{tag}' + (f'<small>{e(q["start"])}</small>' if q["start"] else "") + '</li>'
+            if q.get("entrance"):
+                gate.append(item)
+            else:
+                stops.setdefault(zone, []).append(item)
+                must.add(zone)
+                if not zone:
+                    nozone.append(q["name"])
         elif st == "share":
-            names = or_list(people_names([by_slug[h] for h in q["holders"][s]]))
-            get.append(line(q, [f"může nasdílet {names}", f'jinak {q["start"]}' if q["start"] else None]))
-        elif st == "pre":
-            chain.append(line(q, [f'předquest máš v logu, nejdřív dokonči {q["prev"]}']))
-        elif st == "chain":
-            take.append(line(q, [f'nejdřív {q["prev"]}']))
-        elif st == "active":
-            log.append(q)
-            takers = [o for o, h in q.get("holders", {}).items() if s in h and o in by_slug]
-            if takers:
-                give.append(f'<li data-takers="{e(" ".join(takers))}"><b>{quest_link(q)}</b><small class="m-takers"></small></li>')
-        elif st == "inside":
-            inside.append(q)
+            # nemusíš jen tehdy, když ten, kdo quest má, opravdu půjde
+            givers = list(dict.fromkeys(nick(by_slug[h]) for h in q["holders"][s] if h in by_slug))
+            many = len(givers) > 2  # má ho skoro celá parta, jména by verdikt jen natáhla
+            who = "nikdo z party" if many else " nebo ".join(givers)
+            cond.setdefault(zone, []).append(who)
+            tag = f"nasdílí kdokoli z party ({', '.join(givers)})" if many else f"nasdílí {who}, když půjde"
+            maybe.setdefault(zone, []).append((q, tag, many))
+        elif st in ("pre", "chain") and q.get("chain"):
+            chains.setdefault(q["chain"]["ids"][0], []).append(q)
+            must.add(zone)
+            if not zone:
+                nozone.append(q["name"])
         elif st == "level":
             low.append(q)
+    for qs in chains.values():
+        stops.setdefault(qs[0].get("zone") or "", []).append(chain_now(qs, s))
     off = ""
     if m.get("level") and s not in fit:
         off = f'<p class="m-off">Level {m["level"]}, dungeon je pro {check["min"]}–{check["max"]}.</p>'
-    ready = "" if take or chain else '<p class="m-ok">✓ Nemusíš nikam chodit.</p>'
     if check.get("unknown"):
-        ready = '<p class="m-line">Questy z tohohle dungeonu zatím nemáme sepsané.</p>'
-    plain = [("V logu", log, lambda q: q["name"]), ("Začne až uvnitř", inside, lambda q: q["name"]),
-             ("Až s levelem", low, lambda q: f'{q["name"]} ({q["req"]})')]
-    lines = "".join(f'<p class="m-line"><b>{title}:</b> {e(", ".join(fmt(q) for q in qs))}</p>' for title, qs, fmt in plain if qs)
-    return (f'<div class="mine" data-slug="{e(s)}" style="--cls:{cls_color(m)}" hidden>{off}{ready}'
-            f'{mine_group("m-take", "✋ Musíš dojít", take)}{mine_group("m-chain", "⛓ Dokonči řetěz", chain)}'
-            f'{mine_group("m-get", "↗ Můžou ti nasdílet", get)}'
-            f'{mine_group("m-give", "↗ Můžeš nasdílet", give)}{lines}</div>')
+        return (f'<div class="mine" data-slug="{e(s)}" style="--cls:{cls_color(m)}" hidden>{off}'
+                f'<p class="m-line">Questy z tohohle dungeonu zatím nemáme sepsané.</p></div>')
+    goes = sorted(must, key=lambda z: (z == "", z))
+    ifs = {z: " a ".join(dict.fromkeys(w)) for z, w in cond.items() if z not in must}
+    extra = "".join(f" · {z or 'jinde'}, když nepůjde {w}" for z, w in ifs.items())
+    pick = any(q["status"][s] == "missing" and q.get("entrance") for q in check["quests"])
+    if goes == [""]:  # zóny u questů nemáme, cesty nespočítáme
+        n = sum(1 for q in check["quests"] if q["status"][s] in ("missing", "pre", "chain") and not q.get("entrance"))
+        verdict = f'<p class="m-verdict m-v-go">Musíš si dojít: {e(pl(n, ("{n} quest", "{n} questy", "{n} questů")) + extra)}</p>'
+    elif goes:
+        # quest bez zóny v quests.json: místo „jinde“ jeho název, cestu za něj nepočítáme
+        zoned = [z for z in goes if z]
+        rest = f" · a ještě {', '.join(dict.fromkeys(nozone))}" if "" in goes else ""
+        verdict = (f'<p class="m-verdict m-v-go">Zbývá {pl(len(zoned), ("{n} cesta", "{n} cesty", "{n} cest"))}: '
+                   f'{e(", ".join(zoned) + rest + extra)}</p>')
+    elif pick:
+        verdict = f'<p class="m-verdict m-v-ok">Nikam zvlášť nemusíš, quest vezmeš u vchodu{e(extra)}</p>'
+    elif ifs:
+        who = " a ".join(dict.fromkeys(ifs.values()))
+        verdict = f'<p class="m-verdict m-v-ok">✓ Nikam nemusíš, když půjde {e(who)}</p>'
+    else:
+        verdict = '<p class="m-verdict m-v-ok">✓ Nemusíš nikam chodit</p>'
+    # quest k nasdílení v zóně, kam jdeš tak jako tak: přibalit k zastávce i s podmínkou
+    for z in goes:
+        stops[z] += [f'<li><b>{quest_link(q)}</b> <span class="share share-yes">↗ {e(tag)}</span>'
+                     + (f'<small>když nepůjde: {e(q["start"])}</small>' if q["start"] else "") + '</li>'
+                     for q, tag, _ in maybe.get(z, [])]
+    plan, n = [], 0
+    def stop(num, zone, items, sub="", cls=""):
+        return (f'<li class="m-stop{cls}"><span class="m-n">{num}</span><div><p class="m-zone">{e(zone)}'
+                + (f'<small>{e(sub)}</small>' if sub else "") + f'</p><ul class="m-qs">{"".join(items)}</ul></div></li>')
+    for z in goes:
+        n += 1
+        plan.append(stop(n, z or "jinde", stops[z]))
+    for z, who in ifs.items():
+        # podmínku nese nadpis zastávky, u questu zbývá jen výčet jmen, když ho má skoro celá parta
+        items = [f'<li><b>{quest_link(q)}</b>' + (f' <span class="share share-yes">↗ {e(tag)}</span>' if many else "")
+                 + (f'<small>{e(q["start"])}</small>' if q["start"] else "") + '</li>' for q, tag, many in maybe[z]]
+        plan.append(stop("?", z or "jinde", items, f"jen když nepůjde {who}", " m-if"))
+    if gate:
+        n += 1
+        plan.append(stop(n, "U vchodu", gate))
+    stops_html = f'<ol class="m-stops">{"".join(plan)}</ol>' if plan else ""
+    low_text = ", ".join(f"{q['name']} ({q['req']})" for q in low)
+    low_html = f'<p class="m-low"><span class="m-lbl">Až s levelem</span>{e(low_text)}</p>' if low else ""
+    return (f'<div class="mine" data-slug="{e(s)}" style="--cls:{cls_color(m)}" hidden>{off}{verdict}'
+            f'{stops_html}{low_html}</div>')
 
 
 def char_todo(check, m):
@@ -2304,7 +2390,23 @@ def todo_state(go, get, chain=()):
     return " · ".join(b for b in bits if b) or "✓ připraveno"
 
 
-def quest_cell(q, st, holders):
+def chain_tip(q, slug):
+    """Tooltip buňky řetězu: kolik kroků je hotových a co je na řadě."""
+    c = q.get("chain")
+    if not c or slug not in c["progress"]:
+        return f'nejdřív: {q["prev"]}'
+    k, ids = c["progress"][slug], c["ids"]
+    names = {st["id"]: st["name"] for st in c["steps"]}
+    nxt = names.get(ids[k]) if k < len(ids) else None
+    return f'řetěz: hotovo {k} z {len(ids)}' + (f', na řadě {nxt}' if nxt else "") + f' ({q["prev"]})'
+
+
+def chain_count(q, slug):
+    c = q.get("chain")
+    return f'{c["progress"][slug]}/{len(c["ids"])}' if c and slug in c["progress"] else ""
+
+
+def quest_cell(q, st, holders, slug=None):
     if st == "na":
         return f'<td class="st st-na" title="nemůže vzít: {e(q["limit"]["why"])}">—</td>'
     if st == "active":
@@ -2321,14 +2423,30 @@ def quest_cell(q, st, holders):
     if st == "inside":
         return '<td class="st st-over" title="quest začíná až v dungeonu (předmět nebo postava uvnitř)">uvnitř</td>'
     if st == "pre":
-        return '<td class="st st-pre" title="má v logu předquest, musí dokončit řetěz">⛓ dokončit</td>'
-    return f'<td class="st st-over" title="nejdřív: {e(q["prev"])}">⛓</td>'
+        n = chain_count(q, slug)
+        return f'<td class="st st-pre" title="má v logu předquest, {e(chain_tip(q, slug))}">⛓ {n or "dokončit"}</td>'
+    n = chain_count(q, slug)
+    return f'<td class="st st-over" title="{e(chain_tip(q, slug))}">⛓{" " + n if n else ""}</td>'
+
+
+def place_text(q):
+    """Kde v dungeonu se quest plní, slovy pro řádek tabulky. Když to už říká poznámka
+    (je v ní aspoň jedno delší slovo z místa, třeba Saltseer z „piráti Saltseer“), nic."""
+    place = place_of(q)
+    note = (q.get("note") or "").lower()
+    if not place or any(w in note for w in place[1].lower().split() if len(w) >= 5):
+        return None
+    if place[2]:
+        k, n = place[2].split("/")
+        return f'uvnitř: {e(place[1])}, {k}. boss z {n}'
+    return f'kde: {e(place[1])}'
 
 
 def quest_meta(q):
     bits = [f'od lvl {q["req"]}' if q["req"] else None,
             f'start: {e(q["start"])}' if q["start"] and q["start"] != "dungeon" else None,
             f'nejdřív: {e(q["prev"])}' if q["prev"] else None,
+            place_text(q),
             e(q["note"]) if q.get("note") else None]
     return " · ".join(b for b in bits if b)
 
@@ -2383,7 +2501,8 @@ def party_table(check, members, by_slug, crew):
         st = q["status"][m["slug"]]
         givers = q.get("holders", {}).get(m["slug"], [])
         names = ", ".join(by_slug[h]["name"] for h in givers if h in by_slug)
-        return quest_cell(q, st, names).replace("<td ", f"<td {attrs(m, default)} ", 1)
+        ini = f' data-ini="{e(nick(m)[:1])}"'  # mobil: iniciála hráče u stavu (tabulka jako řádky)
+        return quest_cell(q, st, names, m["slug"]).replace("<td ", f"<td {attrs(m, default)}{ini} ", 1)
 
     body = []
     for i, q in enumerate(check["quests"]):
@@ -2403,8 +2522,8 @@ def party_table(check, members, by_slug, crew):
             f'<thead><tr><th>Quest</th>{"".join(head(m, d) for m, d in cols)}</tr></thead>'
             f'<tbody>{"".join(body)}</tbody></table></div>'
             f'<button type="button" class="rc-fold" aria-expanded="false" hidden></button>'
-            f'<p class="note">✓ má v logu · ↗ dostane nasdílet · dojít = musí si ho vzít · ⛓ nejdřív předquest · '
-            f'⛓ dokončit = předquest má v logu · uvnitř = začne v dungeonu. U ostatních je odhad: naposledy hraná postava, '
+            f'<p class="note">✓ má v logu · ↗ dostane nasdílet · dojít = musí si ho vzít · ⛓ 1/3 = řetěz předquestů, '
+            f'kolik kroků má hotových (zvýrazněný = krok má v logu) · uvnitř = začne v dungeonu. U ostatních je odhad: naposledy hraná postava, '
             f'která se do dungeonu vejde. Jméno nahoře sloupec přepne (jen u tebe, do zavření karty).</p></div>')
 
 
@@ -3137,11 +3256,31 @@ border-bottom:2px solid color-mix(in srgb,var(--cls) 45%,transparent);filter:sat
 .rc-head h3{font-size:18px}.rc-source{margin-left:auto;font-size:13px;display:flex;gap:12px}
 .mine{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--cls);border-radius:0 10px 10px 0;padding:12px 14px;margin-bottom:12px;display:grid;gap:10px}
 .mine[hidden],.mine [hidden]{display:none}
-.m-g h4{margin:0 0 4px;font-size:13px}.m-n{font-weight:400}
-.m-take h4{color:var(--warn)}.m-get h4{color:var(--share)}.m-give h4{color:#8fe39a}
-.m-g ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
-.m-g b{font-weight:600}.m-g b a{color:var(--text)}.m-g small{display:block;color:var(--muted);font-size:12px}
-.m-ok{margin:0;color:var(--ok);font-size:14px}.m-off{margin:0;color:var(--warn);font-size:13px}
+.m-off{margin:0;color:var(--warn);font-size:13px}
+.m-verdict{margin:0;padding:8px 12px;border-radius:8px;font-weight:600;font-size:14px}
+.m-v-go{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
+.m-v-ok{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok)}
+.m-stops{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.m-stop{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start}
+.m-n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 12px Inter,system-ui,sans-serif;
+  background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.m-if .m-n{background:none;border:1px dashed var(--muted);color:var(--muted)}
+.m-zone{margin:1px 0 4px;font-weight:600;font-size:14px}.m-zone small{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+.m-qs{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.m-qs a.ql{color:var(--text)}.m-qs b{font-weight:600}.m-qs .share{margin-left:6px;vertical-align:1px}
+.m-qs small{display:block;color:var(--muted);font-size:12px}.cs-log{font-size:11px;font-weight:600;color:var(--warn);margin-left:4px}
+.m-low{margin:0;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.m-low .m-lbl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
+.cs-head{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.cs-prog{font-size:12px;font-weight:600;color:var(--warn);margin-left:2px}
+.cs-list{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.cs{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:baseline;font-size:13px}
+.cs a.ql{color:var(--muted)}.m-qs .cs-now a.ql{color:var(--text);font-weight:600}
+.cs i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;align-self:start;font:600 11px Inter,system-ui,sans-serif;font-style:normal;color:var(--muted)}
+.cs-done{opacity:.6}.cs-done i{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.cs-now i{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.cs-open{font-style:normal;font-size:12px;color:var(--ok);margin-left:8px}.m-qs .cs-open a.ql{color:inherit;font-weight:400}
+
 .m-line{margin:0;color:var(--muted);font-size:13px}.m-line b{font-weight:600}
 .others{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 12px}
 .others h4{margin:0 0 8px;font-size:13px}.others>ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
@@ -3199,6 +3338,19 @@ table.dungeons{width:100%;border-collapse:collapse;font-size:14px;min-width:520p
 @media(max-width:600px){.rc-fold:not([hidden]){display:block}.rc-party:not(.fold-open) tr.q-fold{display:none}
   .rc-party.all-fold:not(.fold-open) .table-wrap{display:none}.rc-party.all-fold .rc-ready{display:block}
   table.rc-table{min-width:0}.rc-table thead th.who-col{min-width:56px}.rc-table .wc-name{display:none}.rc-table td.st{font-size:12px}}
+/* mobil: tabulka jako řádky, pod questem stav každého hráče s iniciálou, bez posouvání do strany */
+@media(max-width:600px){.rc-wrap{overflow:visible;-webkit-mask-image:none!important;mask-image:none!important}
+  table.rc-table,.rc-table thead,.rc-table tbody{display:block;width:100%}
+  .rc-table thead tr,.rc-table tbody tr{display:flex;flex-wrap:wrap;gap:4px}
+  .rc-table [hidden]{display:none!important}
+  .rc-table thead th:first-child{display:none}
+  .rc-table thead th.who-col{flex:1 1 0;min-width:0;padding:4px 2px;text-align:center}
+  .rc-table thead th.who-col small{display:none}
+  .rc-table tbody tr{padding:8px 0;border-top:1px solid var(--line)}
+  .rc-table tbody>tr>th:first-child{flex:1 0 100%;position:static;max-width:none;min-width:0;padding:0 0 2px;box-shadow:none!important;background:none}
+  .rc-table td.st{flex:1 1 0;min-width:0;padding:3px 2px;border:0;border-radius:6px;background:var(--panel2);font-size:12px;text-align:center}
+  .rc-table td.st::before{content:attr(data-ini);display:block;font-size:10px;color:var(--muted);font-weight:600}
+  .rc-table td.me-col{background:color-mix(in srgb,var(--gold) 18%,var(--panel2))}}
 .share{font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
 .share-cls{background:color-mix(in srgb,var(--cls) 18%,transparent);color:var(--cls);border:1px solid color-mix(in srgb,var(--cls) 45%,transparent)}
 .share-race{background:#3a2626;color:#e0a0a0}
@@ -3490,7 +3642,6 @@ function syncNext(){const rc=document.querySelector('.nx-rc');if(!rc)return;cons
 // sloupce hráčů: můj je vybraná postava, ostatní odhad, nebo co jsem jim ručně přepnul (jen do zavření karty)
 let cols={};try{cols=JSON.parse(sessionStorage.getItem('cols')||'{}')}catch(e){}
 function colOf(p){if(viewer&&OWNER[viewer]===p)return viewer;const c=cols[p];return c&&OWNER[c]===p?c:''}
-function charLabel(s){const n=NAMES[s];return n[1].split(' ')[0]===n[0]?n[1]:n[1]+' ('+n[0]+')'}
 function syncCols(){
   panels.forEach(rc=>{const t=rc.querySelector('.rc-table');if(!t)return;
     const byP={},shown=new Set();
@@ -3500,10 +3651,7 @@ function syncCols(){
       ths.forEach(th=>th.classList.toggle('col-manual',has&&want!==viewer))});
     t.querySelectorAll('[data-player]').forEach(c=>{c.hidden=!shown.has(c.dataset.slug);c.classList.toggle('me-col',!!viewer&&c.dataset.slug===viewer)});
     fold(rc);
-    // „Můžeš nasdílet“ jen těm, kdo jsou zrovna ve sloupcích
-    rc.querySelectorAll('.mine li[data-takers]').forEach(li=>{const who=words(li.dataset.takers).filter(s=>shown.has(s)&&NAMES[s]).map(charLabel);
-      li.hidden=!who.length;li.querySelector('.m-takers').textContent=who.length?'potřebuje: '+who.join(', '):''});
-    rc.querySelectorAll('.mine .m-give').forEach(g=>{const n=g.querySelectorAll('li:not([hidden])').length;g.hidden=!n;g.querySelector('.m-n').textContent='('+n+')'})});
+  });
   syncAhead();syncNext();if(sel)syncLoot()}
 const AH=new WeakMap();
 function aheadCell(r,s){const [,,,lvl,cl,,lb]=NAMES[s],who=lb+' ('+cl+')',min=+r.dataset.min,cap=+r.dataset.cap;
@@ -3745,7 +3893,11 @@ def main():
         catalog = json.loads((ROOT / "quests.json").read_text(encoding="utf-8"))["dungeons"]
         # každý dungeon z Kam dál má ready check, ať na něj jde z tabulky kliknout
         wanted = {r["name"] for r in ahead_rows(rows, ok, {c["slug"]: c for c in chars})}
-        checks = ready_check(token, region, rows, best, chars, catalog, wanted, static)
+        try:  # pořadí bossů pro „kde se quest plní“; bez něj se ukáže jen jméno bosse
+            boss_db = json.loads((ROOT / "bosses.json").read_text(encoding="utf-8"))["dungeons"]
+        except Exception:
+            boss_db = {}
+        checks = ready_check(token, region, rows, best, chars, catalog, wanted, static, boss_db)
     except Exception as exc:  # ready check je bonus, stránka musí vzniknout i bez něj
         print(f"Ready check: {exc}", file=sys.stderr)
         checks = []
