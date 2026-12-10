@@ -1,4 +1,202 @@
 {
+"icons": {
+"item/10288": "https://render.worldofwarcraft.com/forever-eu/icons/56/133693.jpg",
+"item/10330": "https://render.worldofwarcraft.com/forever-eu/icons/56/134583.jpg",
+"item/11263": "https://render.worldofwarcraft.com/forever-eu/icons/56/135469.jpg",
+"item/11983": "https://render.worldofwarcraft.com/forever-eu/icons/56/133347.jpg",
+"item/11996": "https://render.worldofwarcraft.com/forever-eu/icons/56/133355.jpg",
+"item/127": "https://render.worldofwarcraft.com/forever-eu/icons/56/135011.jpg",
+"item/14123": "https://render.worldofwarcraft.com/forever-eu/icons/56/133766.jpg",
+"item/14573": "https://render.worldofwarcraft.com/forever-eu/icons/56/135037.jpg",
+"item/14591": "https://render.worldofwarcraft.com/forever-eu/icons/56/133117.jpg",
+"item/15424": "https://render.worldofwarcraft.com/forever-eu/icons/56/132395.jpg",
+"item/15451": "https://render.worldofwarcraft.com/forever-eu/icons/56/134583.jpg",
+"item/15495": "https://render.worldofwarcraft.com/forever-eu/icons/56/132609.jpg",
+"item/15697": "https://render.worldofwarcraft.com/forever-eu/icons/56/132543.jpg",
+"item/16789": "https://render.worldofwarcraft.com/forever-eu/icons/56/135145.jpg",
+"item/16975": "https://render.worldofwarcraft.com/forever-eu/icons/56/132491.jpg",
+"item/2105": "https://render.worldofwarcraft.com/forever-eu/icons/56/135018.jpg",
+"item/2138": "https://render.worldofwarcraft.com/forever-eu/icons/56/135641.jpg",
+"item/2303": "https://render.worldofwarcraft.com/forever-eu/icons/56/134706.jpg",
+"item/2310": "https://render.worldofwarcraft.com/forever-eu/icons/56/133150.jpg",
+"item/251965": "https://render.worldofwarcraft.com/forever-eu/icons/56/132615.jpg",
+"item/252425": "https://render.worldofwarcraft.com/forever-eu/icons/56/132539.jpg",
+"item/253945": "https://render.worldofwarcraft.com/forever-eu/icons/56/134590.jpg",
+"item/253949": "https://render.worldofwarcraft.com/forever-eu/icons/56/132767.jpg",
+"item/253983": "https://render.worldofwarcraft.com/forever-eu/icons/56/132767.jpg",
+"item/263411": "https://render.worldofwarcraft.com/forever-eu/icons/56/134914.jpg",
+"item/2653": "https://render.worldofwarcraft.com/forever-eu/icons/56/132938.jpg",
+"item/270032": "https://render.worldofwarcraft.com/forever-eu/icons/56/132611.jpg",
+"item/271719": "https://render.worldofwarcraft.com/forever-eu/icons/56/133756.jpg",
+"item/271740": "https://render.worldofwarcraft.com/forever-eu/icons/56/132609.jpg",
+"item/271767": "https://render.worldofwarcraft.com/forever-eu/icons/56/135147.jpg",
+"item/273026": "https://render.worldofwarcraft.com/forever-eu/icons/56/133684.jpg",
+"item/273031": "https://render.worldofwarcraft.com/forever-eu/icons/56/133370.jpg",
+"item/273032": "https://render.worldofwarcraft.com/forever-eu/icons/56/133370.jpg",
+"item/273036": "https://render.worldofwarcraft.com/forever-eu/icons/56/132609.jpg",
+"item/273037": "https://render.worldofwarcraft.com/forever-eu/icons/56/135131.jpg",
+"item/273042": "https://render.worldofwarcraft.com/forever-eu/icons/56/132551.jpg",
+"item/273044": "https://render.worldofwarcraft.com/forever-eu/icons/56/132658.jpg",
+"item/273047": "https://render.worldofwarcraft.com/forever-eu/icons/56/135038.jpg",
+"item/273049": "https://render.worldofwarcraft.com/forever-eu/icons/56/466975.jpg",
+"item/273840": "https://render.worldofwarcraft.com/forever-eu/icons/56/136155.jpg",
+"item/274068": "https://render.worldofwarcraft.com/forever-eu/icons/56/133278.jpg",
+"item/274084": "https://render.worldofwarcraft.com/forever-eu/icons/56/135614.jpg",
+"item/274291": "https://render.worldofwarcraft.com/forever-eu/icons/56/133118.jpg",
+"item/2763": "https://render.worldofwarcraft.com/forever-eu/icons/56/135637.jpg",
+"item/276895": "https://render.worldofwarcraft.com/forever-eu/icons/56/237431.jpg",
+"item/277206": "https://render.worldofwarcraft.com/forever-eu/icons/56/133768.jpg",
+"item/279842": "https://render.worldofwarcraft.com/forever-eu/icons/56/135054.jpg",
+"item/279845": "https://render.worldofwarcraft.com/forever-eu/icons/56/133345.jpg",
+"item/279846": "https://render.worldofwarcraft.com/forever-eu/icons/56/132493.jpg",
+"item/280766": "https://render.worldofwarcraft.com/forever-eu/icons/56/133633.jpg",
+"item/281265": "https://render.worldofwarcraft.com/forever-eu/icons/56/133288.jpg",
+"item/281268": "https://render.worldofwarcraft.com/forever-eu/icons/56/133348.jpg",
+"item/281284": "https://render.worldofwarcraft.com/forever-eu/icons/56/132760.jpg",
+"item/286731": "https://render.worldofwarcraft.com/forever-eu/icons/56/132498.jpg",
+"item/286979": "https://render.worldofwarcraft.com/forever-eu/icons/56/132956.jpg",
+"item/2870": "https://render.worldofwarcraft.com/forever-eu/icons/56/132750.jpg",
+"item/287060": "https://render.worldofwarcraft.com/forever-eu/icons/56/135641.jpg",
+"item/2947": "https://render.worldofwarcraft.com/forever-eu/icons/56/135426.jpg",
+"item/3033": "https://render.worldofwarcraft.com/forever-eu/icons/56/132384.jpg",
+"item/3283": "https://render.worldofwarcraft.com/forever-eu/icons/56/132719.jpg",
+"item/3456": "https://render.worldofwarcraft.com/forever-eu/icons/56/132161.jpg",
+"item/3719": "https://render.worldofwarcraft.com/forever-eu/icons/56/133759.jpg",
+"item/4107": "https://render.worldofwarcraft.com/forever-eu/icons/56/132938.jpg",
+"item/4109": "https://render.worldofwarcraft.com/forever-eu/icons/56/132541.jpg",
+"item/4197": "https://render.worldofwarcraft.com/forever-eu/icons/56/135036.jpg",
+"item/4237": "https://render.worldofwarcraft.com/forever-eu/icons/56/132493.jpg",
+"item/4239": "https://render.worldofwarcraft.com/forever-eu/icons/56/132939.jpg",
+"item/4318": "https://render.worldofwarcraft.com/forever-eu/icons/56/132939.jpg",
+"item/4320": "https://render.worldofwarcraft.com/forever-eu/icons/56/132539.jpg",
+"item/4326": "https://render.worldofwarcraft.com/forever-eu/icons/56/133754.jpg",
+"item/4614": "https://render.worldofwarcraft.com/forever-eu/icons/56/133294.jpg",
+"item/4643": "https://render.worldofwarcraft.com/forever-eu/icons/56/133754.jpg",
+"item/4946": "https://render.worldofwarcraft.com/forever-eu/icons/56/132535.jpg",
+"item/53": "https://render.worldofwarcraft.com/forever-eu/icons/56/135005.jpg",
+"item/5355": "https://render.worldofwarcraft.com/forever-eu/icons/56/132493.jpg",
+"item/5961": "https://render.worldofwarcraft.com/forever-eu/icons/56/134589.jpg",
+"item/6096": "https://render.worldofwarcraft.com/forever-eu/icons/56/135005.jpg",
+"item/6125": "https://render.worldofwarcraft.com/forever-eu/icons/56/132719.jpg",
+"item/6282": "https://render.worldofwarcraft.com/forever-eu/icons/56/134581.jpg",
+"item/6410": "https://render.worldofwarcraft.com/forever-eu/icons/56/132603.jpg",
+"item/6449": "https://render.worldofwarcraft.com/forever-eu/icons/56/132656.jpg",
+"item/6505": "https://render.worldofwarcraft.com/forever-eu/icons/56/135141.jpg",
+"item/6670": "https://render.worldofwarcraft.com/forever-eu/icons/56/132716.jpg",
+"item/6695": "https://render.worldofwarcraft.com/forever-eu/icons/56/133291.jpg",
+"item/6720": "https://render.worldofwarcraft.com/forever-eu/icons/56/133119.jpg",
+"item/6742": "https://render.worldofwarcraft.com/forever-eu/icons/56/132524.jpg",
+"item/6748": "https://render.worldofwarcraft.com/forever-eu/icons/56/133356.jpg",
+"item/6750": "https://render.worldofwarcraft.com/forever-eu/icons/56/133348.jpg",
+"item/6802": "https://render.worldofwarcraft.com/forever-eu/icons/56/135317.jpg",
+"item/6898": "https://render.worldofwarcraft.com/forever-eu/icons/56/134335.jpg",
+"item/6910": "https://render.worldofwarcraft.com/forever-eu/icons/56/134594.jpg",
+"item/7001": "https://render.worldofwarcraft.com/forever-eu/icons/56/135466.jpg",
+"item/7055": "https://render.worldofwarcraft.com/forever-eu/icons/56/132493.jpg",
+"item/7058": "https://render.worldofwarcraft.com/forever-eu/icons/56/135008.jpg",
+"item/7281": "https://render.worldofwarcraft.com/forever-eu/icons/56/132603.jpg",
+"item/7358": "https://render.worldofwarcraft.com/forever-eu/icons/56/132939.jpg",
+"item/7434": "https://render.worldofwarcraft.com/forever-eu/icons/56/132539.jpg",
+"item/7714": "https://render.worldofwarcraft.com/forever-eu/icons/56/135643.jpg",
+"item/7722": "https://render.worldofwarcraft.com/forever-eu/icons/56/133276.jpg",
+"item/7724": "https://render.worldofwarcraft.com/forever-eu/icons/56/132953.jpg",
+"item/7749": "https://render.worldofwarcraft.com/forever-eu/icons/56/134335.jpg",
+"item/7751": "https://render.worldofwarcraft.com/forever-eu/icons/56/132537.jpg",
+"item/9448": "https://render.worldofwarcraft.com/forever-eu/icons/56/133679.jpg",
+"item/9458": "https://render.worldofwarcraft.com/forever-eu/icons/56/134956.jpg",
+"item/9588": "https://render.worldofwarcraft.com/forever-eu/icons/56/133345.jpg",
+"item/9623": "https://render.worldofwarcraft.com/forever-eu/icons/56/132659.jpg",
+"item/9624": "https://render.worldofwarcraft.com/forever-eu/icons/56/134588.jpg",
+"playable-class/1": "https://render.worldofwarcraft.com/forever-eu/icons/56/626008.jpg",
+"playable-class/11": "https://render.worldofwarcraft.com/forever-eu/icons/56/625999.jpg",
+"playable-class/2": "https://render.worldofwarcraft.com/forever-eu/icons/56/626003.jpg",
+"playable-class/3": "https://render.worldofwarcraft.com/forever-eu/icons/56/626000.jpg",
+"playable-class/4": "https://render.worldofwarcraft.com/forever-eu/icons/56/626005.jpg",
+"playable-class/5": "https://render.worldofwarcraft.com/forever-eu/icons/56/626004.jpg",
+"playable-class/8": "https://render.worldofwarcraft.com/forever-eu/icons/56/626001.jpg",
+"playable-class/9": "https://render.worldofwarcraft.com/forever-eu/icons/56/626007.jpg",
+"playable-specialization/134": "https://render.worldofwarcraft.com/forever-eu/icons/56/132276.jpg",
+"playable-specialization/163": "https://render.worldofwarcraft.com/forever-eu/icons/56/132222.jpg",
+"playable-specialization/237": "https://render.worldofwarcraft.com/forever-eu/icons/56/135932.jpg",
+"playable-specialization/26": "https://render.worldofwarcraft.com/forever-eu/icons/56/132292.jpg",
+"playable-specialization/267": "https://render.worldofwarcraft.com/forever-eu/icons/56/135893.jpg",
+"playable-specialization/355": "https://render.worldofwarcraft.com/forever-eu/icons/56/136145.jpg",
+"playable-specialization/38": "https://render.worldofwarcraft.com/forever-eu/icons/56/132090.jpg",
+"playable-specialization/39": "https://render.worldofwarcraft.com/forever-eu/icons/56/132320.jpg",
+"playable-specialization/50": "https://render.worldofwarcraft.com/forever-eu/icons/56/132164.jpg",
+"playable-specialization/573": "https://render.worldofwarcraft.com/forever-eu/icons/56/136041.jpg",
+"playable-specialization/613": "https://render.worldofwarcraft.com/forever-eu/icons/56/135987.jpg",
+"playable-specialization/78": "https://render.worldofwarcraft.com/forever-eu/icons/56/136207.jpg",
+"spell/11213": "https://render.worldofwarcraft.com/forever-eu/icons/56/136170.jpg",
+"spell/11232": "https://render.worldofwarcraft.com/forever-eu/icons/56/136129.jpg",
+"spell/11237": "https://render.worldofwarcraft.com/forever-eu/icons/56/136096.jpg",
+"spell/11242": "https://render.worldofwarcraft.com/forever-eu/icons/56/136116.jpg",
+"spell/12043": "https://render.worldofwarcraft.com/forever-eu/icons/56/136031.jpg",
+"spell/1223755": "https://render.worldofwarcraft.com/forever-eu/icons/56/135539.jpg",
+"spell/1223984": "https://render.worldofwarcraft.com/forever-eu/icons/56/132217.jpg",
+"spell/1224697": "https://render.worldofwarcraft.com/forever-eu/icons/56/135896.jpg",
+"spell/1225132": "https://render.worldofwarcraft.com/forever-eu/icons/56/135969.jpg",
+"spell/12282": "https://render.worldofwarcraft.com/forever-eu/icons/56/132282.jpg",
+"spell/12285": "https://render.worldofwarcraft.com/forever-eu/icons/56/132337.jpg",
+"spell/12286": "https://render.worldofwarcraft.com/forever-eu/icons/56/132155.jpg",
+"spell/1293241": "https://render.worldofwarcraft.com/forever-eu/icons/56/132158.jpg",
+"spell/1309631": "https://render.worldofwarcraft.com/forever-eu/icons/56/136037.jpg",
+"spell/1310661": "https://render.worldofwarcraft.com/forever-eu/icons/56/132204.jpg",
+"spell/1310994": "https://render.worldofwarcraft.com/forever-eu/icons/56/236258.jpg",
+"spell/1311015": "https://render.worldofwarcraft.com/forever-eu/icons/56/236264.jpg",
+"spell/1311034": "https://render.worldofwarcraft.com/forever-eu/icons/56/135925.jpg",
+"spell/1326079": "https://render.worldofwarcraft.com/forever-eu/icons/56/236222.jpg",
+"spell/1328621": "https://render.worldofwarcraft.com/forever-eu/icons/56/134206.jpg",
+"spell/13732": "https://render.worldofwarcraft.com/forever-eu/icons/56/136189.jpg",
+"spell/13983": "https://render.worldofwarcraft.com/forever-eu/icons/56/136056.jpg",
+"spell/14057": "https://render.worldofwarcraft.com/forever-eu/icons/56/132366.jpg",
+"spell/14520": "https://render.worldofwarcraft.com/forever-eu/icons/56/132156.jpg",
+"spell/14521": "https://render.worldofwarcraft.com/forever-eu/icons/56/136090.jpg",
+"spell/14524": "https://render.worldofwarcraft.com/forever-eu/icons/56/135463.jpg",
+"spell/14748": "https://render.worldofwarcraft.com/forever-eu/icons/56/135940.jpg",
+"spell/15058": "https://render.worldofwarcraft.com/forever-eu/icons/56/136222.jpg",
+"spell/15270": "https://render.worldofwarcraft.com/forever-eu/icons/56/136188.jpg",
+"spell/15275": "https://render.worldofwarcraft.com/forever-eu/icons/56/136207.jpg",
+"spell/17003": "https://render.worldofwarcraft.com/forever-eu/icons/56/135879.jpg",
+"spell/17056": "https://render.worldofwarcraft.com/forever-eu/icons/56/135881.jpg",
+"spell/17069": "https://render.worldofwarcraft.com/forever-eu/icons/56/136041.jpg",
+"spell/17104": "https://render.worldofwarcraft.com/forever-eu/icons/56/136074.jpg",
+"spell/17106": "https://render.worldofwarcraft.com/forever-eu/icons/56/135863.jpg",
+"spell/17111": "https://render.worldofwarcraft.com/forever-eu/icons/56/136081.jpg",
+"spell/17783": "https://render.worldofwarcraft.com/forever-eu/icons/56/136157.jpg",
+"spell/17810": "https://render.worldofwarcraft.com/forever-eu/icons/56/136118.jpg",
+"spell/18094": "https://render.worldofwarcraft.com/forever-eu/icons/56/136223.jpg",
+"spell/18174": "https://render.worldofwarcraft.com/forever-eu/icons/56/136230.jpg",
+"spell/18182": "https://render.worldofwarcraft.com/forever-eu/icons/56/136126.jpg",
+"spell/18265": "https://render.worldofwarcraft.com/forever-eu/icons/56/136188.jpg",
+"spell/18288": "https://render.worldofwarcraft.com/forever-eu/icons/56/136132.jpg",
+"spell/18462": "https://render.worldofwarcraft.com/forever-eu/icons/56/136208.jpg",
+"spell/18551": "https://render.worldofwarcraft.com/forever-eu/icons/56/136031.jpg",
+"spell/18562": "https://render.worldofwarcraft.com/forever-eu/icons/56/134914.jpg",
+"spell/18827": "https://render.worldofwarcraft.com/forever-eu/icons/56/136139.jpg",
+"spell/19416": "https://render.worldofwarcraft.com/forever-eu/icons/56/135865.jpg",
+"spell/19426": "https://render.worldofwarcraft.com/forever-eu/icons/56/132312.jpg",
+"spell/19552": "https://render.worldofwarcraft.com/forever-eu/icons/56/136076.jpg",
+"spell/19572": "https://render.worldofwarcraft.com/forever-eu/icons/56/132179.jpg",
+"spell/19583": "https://render.worldofwarcraft.com/forever-eu/icons/56/136080.jpg",
+"spell/19596": "https://render.worldofwarcraft.com/forever-eu/icons/56/132120.jpg",
+"spell/19616": "https://render.worldofwarcraft.com/forever-eu/icons/56/132091.jpg",
+"spell/20127": "https://render.worldofwarcraft.com/forever-eu/icons/56/132110.jpg",
+"spell/20143": "https://render.worldofwarcraft.com/forever-eu/icons/56/135892.jpg",
+"spell/20150": "https://render.worldofwarcraft.com/forever-eu/icons/56/134952.jpg",
+"spell/20177": "https://render.worldofwarcraft.com/forever-eu/icons/56/135882.jpg",
+"spell/20189": "https://render.worldofwarcraft.com/forever-eu/icons/56/132282.jpg",
+"spell/20468": "https://render.worldofwarcraft.com/forever-eu/icons/56/135962.jpg",
+"spell/20925": "https://render.worldofwarcraft.com/forever-eu/icons/56/135880.jpg",
+"spell/24443": "https://render.worldofwarcraft.com/forever-eu/icons/56/132163.jpg",
+"spell/400574": "https://render.worldofwarcraft.com/forever-eu/icons/56/135735.jpg",
+"spell/400588": "https://render.worldofwarcraft.com/forever-eu/icons/56/236221.jpg",
+"spell/402000": "https://render.worldofwarcraft.com/forever-eu/icons/56/135948.jpg",
+"spell/402174": "https://render.worldofwarcraft.com/forever-eu/icons/56/237545.jpg",
+"spell/415370": "https://render.worldofwarcraft.com/forever-eu/icons/56/132266.jpg",
+"spell/427712": "https://render.worldofwarcraft.com/forever-eu/icons/56/136227.jpg",
+"spell/437032": "https://render.worldofwarcraft.com/forever-eu/icons/56/132851.jpg"
+},
 "items": {
 "10003": {
 "icon": "https://render.worldofwarcraft.com/forever-eu/icons/56/132939.jpg",
@@ -2969,6 +3167,507 @@
 "quality": "UNCOMMON",
 "req": 36,
 "sub": "Cloth"
+}
+},
+"quests": {
+"1013": {
+"classes": [],
+"races": [],
+"xp": 5600
+},
+"1014": {
+"classes": [],
+"races": [],
+"xp": 8850
+},
+"1048": {
+"classes": [],
+"races": [],
+"xp": 12250
+},
+"1049": {
+"classes": [],
+"races": [
+"Windshaper Skyborne",
+"Orc",
+"Tauren",
+"Troll"
+],
+"xp": 8450
+},
+"1051": {
+"classes": [],
+"races": [],
+"xp": 3300
+},
+"1098": {
+"classes": [],
+"races": [],
+"xp": 5350
+},
+"1102": {
+"classes": [],
+"races": [],
+"xp": 8500
+},
+"1109": {
+"classes": [],
+"races": [],
+"xp": 6950
+},
+"1113": {
+"classes": [],
+"races": [],
+"xp": 7850
+},
+"1144": {
+"classes": [],
+"races": [],
+"xp": 7250
+},
+"1160": {
+"classes": [],
+"races": [],
+"xp": 5000
+},
+"1221": {
+"classes": [],
+"races": [],
+"xp": 5000
+},
+"1486": {
+"classes": [],
+"races": [],
+"xp": 3100
+},
+"1487": {
+"classes": [],
+"races": [],
+"xp": 4000
+},
+"1491": {
+"classes": [],
+"races": [],
+"xp": 2650
+},
+"1740": {
+"classes": [
+"Warlock"
+],
+"races": [],
+"xp": 5100
+},
+"1838": {
+"classes": [
+"Warrior"
+],
+"races": [],
+"xp": 3650
+},
+"1951": {
+"classes": [
+"Mage"
+],
+"races": [],
+"xp": 6300
+},
+"1956": {
+"classes": [
+"Mage"
+],
+"races": [],
+"xp": 7800
+},
+"2202": {
+"classes": [],
+"races": [],
+"xp": 6750
+},
+"2278": {
+"classes": [],
+"races": [],
+"xp": 8200
+},
+"2283": {
+"classes": [],
+"races": [],
+"xp": 4800
+},
+"2342": {
+"classes": [],
+"races": [],
+"xp": 7000
+},
+"2418": {
+"classes": [],
+"races": [],
+"xp": 3500
+},
+"2768": {
+"classes": [],
+"races": [],
+"xp": 12600
+},
+"2770": {
+"classes": [],
+"races": [],
+"xp": 14200
+},
+"2841": {
+"classes": [],
+"races": [],
+"xp": 8200
+},
+"2846": {
+"classes": [],
+"races": [],
+"xp": 12100
+},
+"2865": {
+"classes": [],
+"races": [],
+"xp": 7800
+},
+"2904": {
+"classes": [],
+"races": [],
+"xp": 5800
+},
+"2936": {
+"classes": [],
+"races": [],
+"xp": 9700
+},
+"2945": {
+"classes": [],
+"races": [],
+"xp": 6400
+},
+"3042": {
+"classes": [],
+"races": [],
+"xp": 7800
+},
+"3341": {
+"classes": [],
+"races": [],
+"xp": 9050
+},
+"3523": {
+"classes": [],
+"races": [],
+"xp": 675
+},
+"3525": {
+"classes": [],
+"races": [],
+"xp": 10100
+},
+"3527": {
+"classes": [],
+"races": [],
+"xp": 10500
+},
+"5722": {
+"classes": [],
+"races": [],
+"xp": 1800
+},
+"5723": {
+"classes": [],
+"races": [],
+"xp": 2150
+},
+"5724": {
+"classes": [],
+"races": [],
+"xp": 2950
+},
+"5725": {
+"classes": [],
+"races": [],
+"xp": 2950
+},
+"5728": {
+"classes": [],
+"races": [],
+"xp": 2350
+},
+"5761": {
+"classes": [],
+"races": [],
+"xp": 2350
+},
+"6521": {
+"classes": [],
+"races": [],
+"xp": 7350
+},
+"6522": {
+"classes": [],
+"races": [],
+"xp": 5900
+},
+"6561": {
+"classes": [],
+"races": [],
+"xp": 7850
+},
+"6563": {
+"classes": [],
+"races": [],
+"xp": 1750
+},
+"6565": {
+"classes": [],
+"races": [],
+"xp": 6300
+},
+"6626": {
+"classes": [],
+"races": [],
+"xp": 8200
+},
+"6921": {
+"classes": [],
+"races": [],
+"xp": 6550
+},
+"6922": {
+"classes": [],
+"races": [],
+"xp": 7250
+},
+"6981": {
+"classes": [],
+"races": [],
+"xp": 5150
+},
+"7028": {
+"classes": [],
+"races": [],
+"xp": 10250
+},
+"7029": {
+"classes": [],
+"races": [],
+"xp": 10250
+},
+"7044": {
+"classes": [],
+"races": [],
+"xp": 6650
+},
+"7046": {
+"classes": [],
+"races": [],
+"xp": 11100
+},
+"7064": {
+"classes": [],
+"races": [],
+"xp": 11900
+},
+"7066": {
+"classes": [],
+"races": [],
+"xp": 11900
+},
+"7067": {
+"classes": [],
+"races": [],
+"xp": 10650
+},
+"7068": {
+"classes": [],
+"races": [],
+"xp": 6750
+},
+"709": {
+"classes": [],
+"races": [],
+"xp": 6150
+},
+"914": {
+"classes": [],
+"races": [],
+"xp": 4300
+},
+"92401": {
+"classes": [],
+"races": [],
+"xp": 4600
+},
+"92421": {
+"classes": [],
+"races": [],
+"xp": 4600
+},
+"92422": {
+"classes": [],
+"races": [],
+"xp": 4600
+},
+"93404": {
+"classes": [],
+"races": [],
+"xp": 11100
+},
+"94968": {
+"classes": [],
+"races": [],
+"xp": 11500
+},
+"94972": {
+"classes": [],
+"races": [],
+"xp": 11050
+},
+"94973": {
+"classes": [],
+"races": [],
+"xp": 3300
+},
+"94975": {
+"classes": [],
+"races": [],
+"xp": 8200
+},
+"95036": {
+"classes": [
+"Paladin"
+],
+"races": [
+"Undead"
+],
+"xp": 1750
+},
+"95042": {
+"classes": [
+"Paladin"
+],
+"races": [],
+"xp": 2000
+},
+"95204": {
+"classes": [],
+"races": [],
+"xp": 5450
+},
+"95216": {
+"classes": [],
+"races": [],
+"xp": 5450
+},
+"95309": {
+"classes": [],
+"races": [],
+"xp": 12100
+},
+"95664": {
+"classes": [],
+"races": [],
+"xp": 1400
+},
+"95682": {
+"classes": [],
+"races": [],
+"xp": 6950
+},
+"95697": {
+"classes": [],
+"races": [],
+"xp": 6950
+},
+"95775": {
+"classes": [],
+"races": [],
+"xp": 8450
+},
+"95776": {
+"classes": [],
+"races": [],
+"xp": 9500
+},
+"95789": {
+"classes": [],
+"races": [],
+"xp": 10450
+},
+"95791": {
+"classes": [],
+"races": [],
+"xp": 10450
+},
+"959": {
+"classes": [],
+"races": [],
+"xp": 2650
+},
+"962": {
+"classes": [],
+"races": [],
+"xp": 3300
+},
+"96332": {
+"classes": [],
+"races": [],
+"xp": 9700
+},
+"96334": {
+"classes": [],
+"races": [],
+"xp": 9700
+},
+"96335": {
+"classes": [],
+"races": [],
+"xp": 2850
+},
+"96774": {
+"classes": [],
+"races": [],
+"xp": 8800
+},
+"96775": {
+"classes": [],
+"races": [],
+"xp": 10100
+},
+"96776": {
+"classes": [],
+"races": [],
+"xp": 11900
+},
+"96984": {
+"classes": [],
+"races": [],
+"xp": 9400
+},
+"96986": {
+"classes": [],
+"races": [],
+"xp": 9400
+},
+"96987": {
+"classes": [],
+"races": [],
+"xp": 9400
+},
+"96988": {
+"classes": [],
+"races": [],
+"xp": 9400
+},
+"97196": {
+"classes": [],
+"races": [],
+"xp": 8600
+},
+"97288": {
+"classes": [],
+"races": [],
+"xp": 3450
 }
 },
 "recipes": {
