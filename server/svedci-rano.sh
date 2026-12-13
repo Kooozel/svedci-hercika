@@ -1,5 +1,5 @@
 #!/bin/sh
-# LXC 103 apps: ráno spustí workflow „Stránka party“ (pages.yml) přes GitHub API (workflow_dispatch).
+# Ráno spustí workflow „Stránka party“ (pages.yml) přes GitHub API (workflow_dispatch).
 # Stránku dál staví GitHub Actions, tady se nic nestaví. Spouští ho svedci-rano.timer.
 # Proměnné z /etc/svedci-rano (root, 600, ne v gitu):
 #   GITHUB_TOKEN  fine-grained PAT jen na Kooozel/svedci-hercika, Actions: Read and write
