@@ -128,6 +128,12 @@ Hodnoty jsou skutečné hodnoty toho konkrétního kusu, **včetně náhodného 
 - Štít má navíc `shield_block.value`.
 - `href` v odkazech ukazuje na `static-1.60.1_70399-forever-eu`, takže Forever je podle API verze 1.60.1.
 
+### 1.2b Co API nevrací
+
+- Tašky ani banku, jen nasazenou výbavu (2026-11-11).
+- Postavy pod levelem 10: profil vrací 404 a Armory HTTP 500 (2026-11-15, Johnie Tusklord). Nová postava s 404
+  je tedy nejspíš pod 10, nebo se ještě neodhlásila. Vyhledávání postav API nemá.
+
 ### 1.3 `/profile/wow/character/{slug}/statistics`
 
 [API] Vrací spočítané hodnoty postavy: `strength/agility/intellect/stamina/spirit {base, effective}`,
