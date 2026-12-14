@@ -34,7 +34,7 @@ ROLES = {
     ("priest", "discipline"): ["heal"],
     ("shaman", "restoration"): ["heal"],
     ("druid", "restoration"): ["heal"],
-    ("druid", "feral"): ["tank", "dps"],
+    ("druid", "feral-combat"): ["tank", "dps"],
 }
 ROLE_LABEL = {"tank": "Tank", "heal": "Healer", "dps": "DPS"}
 
@@ -215,10 +215,13 @@ def fetch_api(token, region, slug):
                                            "spell": ((t.get("spell_tooltip") or {}).get("spell") or {}).get("id")}
                                           for t in s.get("talents") or []]
                for s in active.get("specializations") or [] if s.get("talents")}
+    # druhá (neaktivní) sada talentů: dual spec, na kartě jen jako doplněk
+    dual = [(s["specialization_name"], s["spent_points"]) for g in groups if g is not active
+            for s in g.get("specializations") or [] if s.get("spent_points")]
     tree_ids = {s["specialization_name"]: (s.get("specialization") or {}).get("id")
-                for s in active.get("specializations") or []}
+                for g in groups for s in g.get("specializations") or []}
     profs = get("/professions")
-    extra = {"talents": talents, "tree_ids": tree_ids, "recipes": [{"prof": p["profession"]["name"], "id": r["id"], "name": r["name"]}
+    extra = {"talents": talents, "tree_ids": tree_ids, "dual": dual, "recipes": [{"prof": p["profession"]["name"], "id": r["id"], "name": r["name"]}
                          for g in ("primaries", "secondaries") for p in profs.get(g) or []
                          for t in p.get("tiers") or [] for r in t.get("known_recipes") or []
                          if r["name"] != p["profession"]["name"]]}  # API vrací i samotnou profesi (Fishing)
@@ -368,11 +371,19 @@ def fetch_armory(region, slug):
     )
 
 
-def member(*, slug, region, name, surname, cls, specs, professions, level, xp=None, **rest):
-    # Body můžou být ve víc stromech; hlavní spec je ten s nejvíc body.
+def main_spec(cls_slug, specs):
+    """Hlavní spec je strom s nejvíc body; vrací (spec, body, role)."""
     spec_name, spec_points = max(specs, key=lambda s: s[1], default=(None, 0))
-    cls_slug = cls.lower()
     spec_slug = spec_name.lower().replace(" ", "-") if spec_name else None
+    return spec_name, spec_points, ROLES.get((cls_slug, spec_slug), ["dps"]) if spec_name else []
+
+
+def member(*, slug, region, name, surname, cls, specs, professions, level, xp=None, dual=(), **rest):
+    cls_slug = cls.lower()
+    spec_name, spec_points, roles = main_spec(cls_slug, specs)
+    if dual:  # neaktivní sada talentů (dual spec): {"spec", "trees", "roles"}
+        d_spec, _, d_roles = main_spec(cls_slug, dual)
+        rest["dual"] = {"spec": d_spec, "trees": [list(s) for s in dual], "roles": d_roles}
     profs = []
     for prof_name, primary, tiers, skill_key, max_key in professions:
         tier = max(tiers or [{}], key=lambda t: t.get(max_key, 0))
@@ -388,7 +399,7 @@ def member(*, slug, region, name, surname, cls, specs, professions, level, xp=No
         "spec": spec_name,
         "spec_points": spec_points,
         "trees": [list(s) for s in specs],
-        "roles": ROLES.get((cls_slug, spec_slug), ["dps"]) if spec_name else [],
+        "roles": roles,
         "professions": profs,
         "level": level,
         "xp": xp,
@@ -1686,6 +1697,10 @@ def talent_group(m):
         if rows:
             lists.append(f'<h5>{e(tree)}</h5><ul>{rows}</ul>')
     free_line = f'<span class="tal-free">Nerozdané body <b>{free}</b></span>' if free else ""
+    if d := m.get("dual"):
+        d_split = " / ".join(str(p) for _, p in tree_points({**m, "trees": d["trees"]}))
+        free_line += (f'<span class="tal-dual">Druhý spec <b>{e(d["spec"])}</b> '
+                      f'<span class="tal-split">{d_split}</span></span>')
     head = (f'<h4>Talenty <span class="tal-split">{split}</span>{"<span class=tal-more>talenty</span>" if lists else ""}</h4>'
             f'<span class="tal-cards">{"".join(cards)}</span>{free_line}')
     if not lists:
@@ -1753,11 +1768,19 @@ def sheet(m, today, group=()):
     spec_icon = (m.get("tree_icons") or {}).get(m["spec"]) if m["spec"] else None
     spec = (f'<img class="ic ic-cls" src="{e(spec_icon)}" alt="">' if spec_icon else "") + (e(m["spec"]) if m["spec"] else "")
     cls_icon = f'<img class="ic ic-cls" src="{e(m["class_icon"])}" alt="">' if m.get("class_icon") else ""
+    if d := m.get("dual"):
+        d_icon = (m.get("tree_icons") or {}).get(d["spec"])
+        spec += (f' {role_chips(m["roles"])} <span class="dual">· druhý spec '
+                 + (f'<img class="ic ic-cls" src="{e(d_icon)}" alt="">' if d_icon else "")
+                 + f'{e(d["spec"])} {role_chips(d["roles"])}</span>')
+        roles_html = ""
+    else:
+        roles_html = role_chips(m["roles"])
     return f'''<article class="sheet" id="char-{e(m["slug"])}" data-slug="{e(m["slug"])}" style="--cls:{cls_color(m)}" hidden>
   <header class="card-head">
     <div class="who">
       <h3>{e(m["name"])} <a class="sheet-armory" href="{e(m["url"])}" target="_blank" rel="noopener">Armory ↗</a></h3>
-      <p class="cls">{e(m["race"])} {cls_icon}<b>{e(m["class"])}</b> · {spec} {role_chips(m["roles"])}</p>
+      <p class="cls">{e(m["race"])} {cls_icon}<b>{e(m["class"])}</b> · {spec} {roles_html}</p>
     </div>
     <div class="lvl">{m["level"]}</div>
     <button type="button" class="sheet-close" aria-label="Zavřít">×</button>
@@ -3305,6 +3328,8 @@ cursor:pointer;flex:none;line-height:1}.sheet-close:hover{color:var(--text);bord
 .tal-spec>span{display:flex;flex-direction:column;line-height:1.2;min-width:0}.tal-spec b{font-size:13px;color:#ffd100;font-weight:600}
 .tal-spec small{color:var(--muted);font-size:11px}.tal-spec .tal-main{color:#1eff00;text-transform:uppercase;letter-spacing:.06em;font-size:9px}
 .tal-free{display:block;margin-top:6px;color:var(--gold);font-size:13px}
+.tal-dual{display:block;margin-top:4px;color:var(--muted);font-size:13px}.tal-dual b{color:var(--text);font-weight:600}
+.cls .dual{color:var(--muted)}
 .tal-lists h5{margin:10px 0 3px;font:600 10px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .tal-lists ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:3px 16px}
 .tal .tal-t{position:relative;display:flex;align-items:center;gap:8px;border:0;padding:1px 0;justify-content:flex-start;font-size:13px}

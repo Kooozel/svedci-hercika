@@ -608,6 +608,17 @@ class Sheet(unittest.TestCase):
         self.assertIn('<small>Rank 3 · Passive</small>Increases your total Intellect by 6%.</span></li>', html)
         self.assertIn("Nerozdané body <b>1</b>", html)  # level 33 = 24 bodů
 
+    def test_dual_spec_from_inactive_talent_group(self):
+        m = build.member(slug="s", region="eu", name="Cripling", surname="", cls="Druid", level=42, professions=[],
+                         specs=[("Feral Combat", 32), ("Restoration", 1)],
+                         dual=[("Balance", 1), ("Feral Combat", 5), ("Restoration", 27)])
+        self.assertEqual(m["spec"], "Feral Combat")
+        self.assertEqual(m["dual"], {"spec": "Restoration", "roles": ["heal"],
+                                     "trees": [["Balance", 1], ["Feral Combat", 5], ["Restoration", 27]]})
+        self.assertIn('Druhý spec <b>Restoration</b> <span class="tal-split">1 / 5 / 27</span>', build.talent_group(m))
+        self.assertNotIn("dual", build.member(slug="s", region="eu", name="A", surname="", cls="Mage", level=20,
+                                              professions=[], specs=[("Fire", 11)]))
+
     def test_talents_without_points_or_level(self):
         self.assertEqual(build.unspent_points({"level": 34, "trees": [["Arcane", 25]]}), 0)
         self.assertEqual(build.unspent_points({"level": 9, "trees": []}), 0)
