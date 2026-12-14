@@ -614,9 +614,10 @@ class Sheet(unittest.TestCase):
                          dual=[("Balance", 1), ("Feral Combat", 5), ("Restoration", 27)])
         self.assertEqual(m["spec"], "Feral Combat")
         self.assertEqual(m["dual"], {"spec": "Restoration", "roles": ["heal"],
-                                     "trees": [["Balance", 1], ["Feral Combat", 5], ["Restoration", 27]]})
+                                     "trees": [["Balance", 1], ["Feral Combat", 5], ["Restoration", 27]], "talents": {}})
         html = build.talent_group(m)
-        self.assertIn('<h4 class="tal-dual">Druhý spec <span class="tal-split">1 / 5 / 27</span></h4>', html)
+        self.assertIn('<h4>Druhý spec <span class="tal-split">1 / 5 / 27</span></h4>', html)
+        self.assertEqual(html.count('<div class="st-group tal">'), 2)  # dvě sady, každá zvlášť
         self.assertIn('<small class="tal-main">Druhý spec</small><b>Restoration</b><small>27 bodů</small>', html)
         self.assertEqual(html.count('<b>Feral Combat</b>'), 2)  # karta stromu v obou sadách
         self.assertNotIn("dual", build.member(slug="s", region="eu", name="A", surname="", cls="Mage", level=20,

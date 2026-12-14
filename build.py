@@ -209,19 +209,22 @@ def fetch_api(token, region, slug):
     specs = [(s["specialization_name"], s["spent_points"])
              for s in active.get("specializations") or [] if s.get("spent_points")]
     # popis je pro aktuální rank (Wowhead ukazuje jen nejvyšší), proto vlastní tooltip; spell kvůli ikoně
-    talents = {s["specialization_name"]: [{"name": t["talent"]["name"], "rank": t.get("talent_rank", 0),
-                                           "desc": (t.get("spell_tooltip") or {}).get("description", ""),
-                                           "cast": (t.get("spell_tooltip") or {}).get("cast_time", ""),
-                                           "spell": ((t.get("spell_tooltip") or {}).get("spell") or {}).get("id")}
-                                          for t in s.get("talents") or []]
-               for s in active.get("specializations") or [] if s.get("talents")}
+    def group_talents(g):
+        return {s["specialization_name"]: [{"name": t["talent"]["name"], "rank": t.get("talent_rank", 0),
+                                            "desc": (t.get("spell_tooltip") or {}).get("description", ""),
+                                            "cast": (t.get("spell_tooltip") or {}).get("cast_time", ""),
+                                            "spell": ((t.get("spell_tooltip") or {}).get("spell") or {}).get("id")}
+                                           for t in s.get("talents") or []]
+                for s in g.get("specializations") or [] if s.get("talents")}
+    talents = group_talents(active)
     # druhá (neaktivní) sada talentů: dual spec, na kartě jen jako doplněk
-    dual = [(s["specialization_name"], s["spent_points"]) for g in groups if g is not active
-            for s in g.get("specializations") or [] if s.get("spent_points")]
+    other = next((g for g in groups if g is not active), {})
+    dual = [(s["specialization_name"], s["spent_points"])
+            for s in other.get("specializations") or [] if s.get("spent_points")]
     tree_ids = {s["specialization_name"]: (s.get("specialization") or {}).get("id")
                 for g in groups for s in g.get("specializations") or []}
     profs = get("/professions")
-    extra = {"talents": talents, "tree_ids": tree_ids, "dual": dual, "recipes": [{"prof": p["profession"]["name"], "id": r["id"], "name": r["name"]}
+    extra = {"talents": talents, "tree_ids": tree_ids, "dual": dual, "dual_talents": group_talents(other), "recipes": [{"prof": p["profession"]["name"], "id": r["id"], "name": r["name"]}
                          for g in ("primaries", "secondaries") for p in profs.get(g) or []
                          for t in p.get("tiers") or [] for r in t.get("known_recipes") or []
                          if r["name"] != p["profession"]["name"]]}  # API vrací i samotnou profesi (Fishing)
@@ -342,7 +345,8 @@ def add_icons(static, members):
         if m.get("cls_id"):
             m["class_icon"] = icon("playable-class", m["cls_id"])
         m["tree_icons"] = {t: icon("playable-specialization", i) for t, i in (m.get("tree_ids") or {}).items() if i}
-        for t in (tal for tree in (m.get("talents") or {}).values() for tal in tree):
+        sets = [m.get("talents") or {}, (m.get("dual") or {}).get("talents") or {}]
+        for t in (tal for ts in sets for tree in ts.values() for tal in tree):
             if t.get("spell"):
                 t["icon"] = icon("spell", t["spell"])
 
@@ -378,12 +382,13 @@ def main_spec(cls_slug, specs):
     return spec_name, spec_points, ROLES.get((cls_slug, spec_slug), ["dps"]) if spec_name else []
 
 
-def member(*, slug, region, name, surname, cls, specs, professions, level, xp=None, dual=(), **rest):
+def member(*, slug, region, name, surname, cls, specs, professions, level, xp=None, dual=(), dual_talents=None, **rest):
     cls_slug = cls.lower()
     spec_name, spec_points, roles = main_spec(cls_slug, specs)
     if dual:  # neaktivní sada talentů (dual spec): {"spec", "trees", "roles"}
         d_spec, _, d_roles = main_spec(cls_slug, dual)
-        rest["dual"] = {"spec": d_spec, "trees": [list(s) for s in dual], "roles": d_roles}
+        rest["dual"] = {"spec": d_spec, "trees": [list(s) for s in dual], "roles": d_roles,
+                        "talents": dual_talents or {}}
     profs = []
     for prof_name, primary, tiers, skill_key, max_key in professions:
         tier = max(tiers or [{}], key=lambda t: t.get(max_key, 0))
@@ -1678,40 +1683,37 @@ def talent_row(t):
 
 def talent_group(m):
     """Talenty pod panenkou jako na Armory: rozdělení bodů a karta za každý strom s body (ikona, název, body, hlavní
-    spec zeleně); seznam talentů s ranky a tooltipy se rozbalí na klik. Z Armory zálohy jsou jen stromy bez talentů."""
+    spec zeleně); seznam talentů s ranky a tooltipy se rozbalí na klik. Z Armory zálohy jsou jen stromy bez talentů.
+    Druhý spec (dual spec) má vlastní blok ve stejném stylu, rozbaluje se zvlášť."""
     trees = tree_points(m)
     free = unspent_points(m)
     if not any(p for _, p in trees) and not free:
         return ""
-    split = " / ".join(str(p) for _, p in trees)
-    talents, icons = m.get("talents") or {}, m.get("tree_icons") or {}
-    def tree_cards(trees, spec, label):
-        out = []
-        for tree, points in trees:
-            if not points:
-                continue
-            ic = f'<img src="{e(icons[tree])}" alt="">' if icons.get(tree) else ""
-            tag = f'<small class="tal-main">{label}</small>' if tree == spec else ""
-            out.append(f'<span class="tal-spec">{ic}<span>{tag}<b>{e(tree)}</b>'
-                       f'<small>{points} {points_word(points)}</small></span></span>')
-        return "".join(out)
+    free_line = f'<span class="tal-free">Nerozdané body <b>{free}</b></span>' if free else ""
+    out = talent_set(m, "Talenty", trees, m.get("talents") or {}, m.get("spec"), "Hlavní spec", free_line)
+    if d := m.get("dual"):
+        out += talent_set(m, "Druhý spec", tree_points({**m, "trees": d["trees"]}), d.get("talents") or {},
+                          d["spec"], "Druhý spec")
+    return out
 
-    cards = tree_cards(trees, m.get("spec"), "Hlavní spec")
-    lists = []
+
+def talent_set(m, title, trees, talents, spec, label, extra=""):
+    """Jedna sada talentů: nadpis s rozdělením bodů, karty stromů s body a rozbalovací seznam talentů."""
+    icons = m.get("tree_icons") or {}
+    cards, lists = [], []
     for tree, points in trees:
         if not points:
             continue
+        ic = f'<img src="{e(icons[tree])}" alt="">' if icons.get(tree) else ""
+        tag = f'<small class="tal-main">{label}</small>' if tree == spec else ""
+        cards.append(f'<span class="tal-spec">{ic}<span>{tag}<b>{e(tree)}</b>'
+                     f'<small>{points} {points_word(points)}</small></span></span>')
         rows = "".join(talent_row(t) for t in talents.get(tree) or [])
         if rows:
             lists.append(f'<h5>{e(tree)}</h5><ul>{rows}</ul>')
-    free_line = f'<span class="tal-free">Nerozdané body <b>{free}</b></span>' if free else ""
-    dual = ""
-    if d := m.get("dual"):  # druhá sada talentů stejně jako hlavní: rozdělení bodů a karty stromů
-        d_trees = tree_points({**m, "trees": d["trees"]})
-        dual = (f'<h4 class="tal-dual">Druhý spec <span class="tal-split">{" / ".join(str(p) for _, p in d_trees)}</span></h4>'
-                f'<span class="tal-cards">{tree_cards(d_trees, d["spec"], "Druhý spec")}</span>')
-    head = (f'<h4>Talenty <span class="tal-split">{split}</span>{"<span class=tal-more>talenty</span>" if lists else ""}</h4>'
-            f'<span class="tal-cards">{cards}</span>{dual}{free_line}')
+    split = " / ".join(str(p) for _, p in trees)
+    head = (f'<h4>{title} <span class="tal-split">{split}</span>{"<span class=tal-more>talenty</span>" if lists else ""}</h4>'
+            f'<span class="tal-cards">{"".join(cards)}</span>{extra}')
     if not lists:
         return f'<div class="st-group tal">{head}</div>'
     return (f'<details class="st-group tal"><summary>{head}</summary>'
@@ -3337,7 +3339,6 @@ cursor:pointer;flex:none;line-height:1}.sheet-close:hover{color:var(--text);bord
 .tal-spec>span{display:flex;flex-direction:column;line-height:1.2;min-width:0}.tal-spec b{font-size:13px;color:#ffd100;font-weight:600}
 .tal-spec small{color:var(--muted);font-size:11px}.tal-spec .tal-main{color:#1eff00;text-transform:uppercase;letter-spacing:.06em;font-size:9px}
 .tal-free{display:block;margin-top:6px;color:var(--gold);font-size:13px}
-.tal h4.tal-dual{margin-top:10px}
 .tal-lists h5{margin:10px 0 3px;font:600 10px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .tal-lists ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:3px 16px}
 .tal .tal-t{position:relative;display:flex;align-items:center;gap:8px;border:0;padding:1px 0;justify-content:flex-start;font-size:13px}
