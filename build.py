@@ -1685,24 +1685,33 @@ def talent_group(m):
         return ""
     split = " / ".join(str(p) for _, p in trees)
     talents, icons = m.get("talents") or {}, m.get("tree_icons") or {}
-    cards, lists = [], []
+    def tree_cards(trees, spec, label):
+        out = []
+        for tree, points in trees:
+            if not points:
+                continue
+            ic = f'<img src="{e(icons[tree])}" alt="">' if icons.get(tree) else ""
+            tag = f'<small class="tal-main">{label}</small>' if tree == spec else ""
+            out.append(f'<span class="tal-spec">{ic}<span>{tag}<b>{e(tree)}</b>'
+                       f'<small>{points} {points_word(points)}</small></span></span>')
+        return "".join(out)
+
+    cards = tree_cards(trees, m.get("spec"), "Hlavní spec")
+    lists = []
     for tree, points in trees:
         if not points:
             continue
-        ic = f'<img src="{e(icons[tree])}" alt="">' if icons.get(tree) else ""
-        main = '<small class="tal-main">Hlavní spec</small>' if tree == m.get("spec") else ""
-        cards.append(f'<span class="tal-spec">{ic}<span>{main}<b>{e(tree)}</b>'
-                     f'<small>{points} {points_word(points)}</small></span></span>')
         rows = "".join(talent_row(t) for t in talents.get(tree) or [])
         if rows:
             lists.append(f'<h5>{e(tree)}</h5><ul>{rows}</ul>')
     free_line = f'<span class="tal-free">Nerozdané body <b>{free}</b></span>' if free else ""
-    if d := m.get("dual"):
-        d_split = " / ".join(str(p) for _, p in tree_points({**m, "trees": d["trees"]}))
-        free_line += (f'<span class="tal-dual">Druhý spec <b>{e(d["spec"])}</b> '
-                      f'<span class="tal-split">{d_split}</span></span>')
+    dual = ""
+    if d := m.get("dual"):  # druhá sada talentů stejně jako hlavní: rozdělení bodů a karty stromů
+        d_trees = tree_points({**m, "trees": d["trees"]})
+        dual = (f'<h4 class="tal-dual">Druhý spec <span class="tal-split">{" / ".join(str(p) for _, p in d_trees)}</span></h4>'
+                f'<span class="tal-cards">{tree_cards(d_trees, d["spec"], "Druhý spec")}</span>')
     head = (f'<h4>Talenty <span class="tal-split">{split}</span>{"<span class=tal-more>talenty</span>" if lists else ""}</h4>'
-            f'<span class="tal-cards">{"".join(cards)}</span>{free_line}')
+            f'<span class="tal-cards">{cards}</span>{dual}{free_line}')
     if not lists:
         return f'<div class="st-group tal">{head}</div>'
     return (f'<details class="st-group tal"><summary>{head}</summary>'
@@ -1770,7 +1779,7 @@ def sheet(m, today, group=()):
     cls_icon = f'<img class="ic ic-cls" src="{e(m["class_icon"])}" alt="">' if m.get("class_icon") else ""
     if d := m.get("dual"):
         d_icon = (m.get("tree_icons") or {}).get(d["spec"])
-        spec += (f' {role_chips(m["roles"])} <span class="dual">· druhý spec '
+        spec += (f' {role_chips(m["roles"])} <span class="dual">· '
                  + (f'<img class="ic ic-cls" src="{e(d_icon)}" alt="">' if d_icon else "")
                  + f'{e(d["spec"])} {role_chips(d["roles"])}</span>')
         roles_html = ""
@@ -3328,8 +3337,7 @@ cursor:pointer;flex:none;line-height:1}.sheet-close:hover{color:var(--text);bord
 .tal-spec>span{display:flex;flex-direction:column;line-height:1.2;min-width:0}.tal-spec b{font-size:13px;color:#ffd100;font-weight:600}
 .tal-spec small{color:var(--muted);font-size:11px}.tal-spec .tal-main{color:#1eff00;text-transform:uppercase;letter-spacing:.06em;font-size:9px}
 .tal-free{display:block;margin-top:6px;color:var(--gold);font-size:13px}
-.tal-dual{display:block;margin-top:4px;color:var(--muted);font-size:13px}.tal-dual b{color:var(--text);font-weight:600}
-.cls .dual{color:var(--muted)}
+.tal h4.tal-dual{margin-top:10px}
 .tal-lists h5{margin:10px 0 3px;font:600 10px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .tal-lists ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:3px 16px}
 .tal .tal-t{position:relative;display:flex;align-items:center;gap:8px;border:0;padding:1px 0;justify-content:flex-start;font-size:13px}
