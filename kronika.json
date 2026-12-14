@@ -2,6 +2,55 @@
  "_info": "Kronika výprav, nejnovější nahoře se řadí sám. Pole zápisu: date (RRRR-MM-DD), title, dungeon (nepovinné), party (slugy postav z party.json), text (seznam odstavců), facts (krátká čísla a fakta pod zápisem), titles (nepovinné: ruční tituly za ten večer, slug → emoji, title, detail; přebijí ty ze statistik, platí jen den po výpravě). Na hlavní stránce je jen první odstavec posledního zápisu, celý text je na kronika.html.",
  "entries": [
   {
+   "date": "2026-12-13",
+   "title": "Wipe před vodníkem",
+   "dungeon": "The Drowned City",
+   "party": [
+    "kozel-mourningale",
+    "johnie-rotking",
+    "horaes-velký",
+    "cildac-velky"
+   ],
+   "text": [
+    "Neděle ve Stranglethorn Vale, Drowned City za 99 minut a 85 pullů. Je to zatím nejdelší zaznamenaná výprava. Kozel, Johnie, Horaes a Cilda, pátý přišel zvenku. Padli všichni bossové dungeonu: Zul'Alai, Primeval Elemental, Var'Taka, Captain Dreadrise, Deathless Guardians a v 66. minutě Min'loth the Serpent.",
+    "První wipe, co addon zapsal. Ve 12. minutě, mezi Zul'Alaiem a vodníkem, šli k zemi postupně Horaes, Johnie, Cilda i Kozel. Kozel ve 13. minutě vstal ještě v boji a za 27 sekund ležel znovu. Pak už padli jen dva: Horaes chvíli po Primeval Elementalu a Cilda tři sekundy po pullu ve 32. minutě. Za posledních 66 minut nezemřel nikdo. Nejdéle na zemi byl Cilda, celkem 304 sekund.",
+    "Johnie si odnesl deset kusů, nejvíc z party: Berserker Shackles od Zul'Alaie, Viscera Spaulders, Tigerbane, Schematic: Catseye Ultra Goggles a Sealed Expert's Writ. Druhý writ má Horaes a k němu Robe of the Drowned, Oathbound Bracers, Gloom Reaper a na konci Dreadfrost Saber, takže mág má zase čepel. Na konci večera měl Johnie ding na 41 a Cilda na 36.",
+    "Kozel jako priest odnesl Harpoon of Command od Var'Taky, Exquisite Flamberge, Stalvan's Reaper a Briny Sash od Dreadrise, kterou needoval. Cilda needoval na Twilight Mantle dvakrát a dvakrát ho dostal, k tomu kalhoty ze stejné sady a Strong Iron Lockbox. Ten cizí odnesl Ritual-Binder's Gloves od Min'lotha."
+   ],
+   "facts": [
+    "Min'loth the Serpent ⚰️",
+    "6 bossů za 99 min",
+    "85 pullů",
+    "1 wipe, 7 smrtí 💀",
+    "Johnie: 41 🎉",
+    "Cilda: 36 🎉",
+    "2× Sealed Expert's Writ 📜",
+    "Kozel: priest s harpunou 🔱"
+   ],
+   "titles": {
+    "kozel-mourningale": {
+     "emoji": "🔁",
+     "title": "Na dvakrát",
+     "detail": "Vstal ještě v boji a za 27 sekund ležel znovu."
+    },
+    "johnie-rotking": {
+     "emoji": "🎒",
+     "title": "Desítka",
+     "detail": "Deset kusů lootu, nejvíc z party, a ding na 41."
+    },
+    "horaes-velký": {
+     "emoji": "⚔️",
+     "title": "Šavle a kosa",
+     "detail": "Dreadfrost Saber a Gloom Reaper of the Bandit."
+    },
+    "cildac-velky": {
+     "emoji": "🧥",
+     "title": "Dvojí ramena",
+     "detail": "Twilight Mantle dvakrát, pokaždé need."
+    }
+   }
+  },
+  {
    "date": "2026-12-06",
    "title": "Smrt až po potlesku",
    "dungeon": "Gnomeregan",
