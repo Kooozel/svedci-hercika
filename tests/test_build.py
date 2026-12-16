@@ -151,6 +151,14 @@ class Titles(unittest.TestCase):
                                                 date(2026, 11, 13), {"a"}), {})
         self.assertEqual(build.chronicle_titles([entry], None, TODAY, {"a"}), {})
 
+    def test_fixed_title_from_party(self):
+        party = {"fixed_titles": {"a2": {"emoji": "🛌", "title": "Rested XP", "detail": "Prý končí."},
+                                  "x": {"title": "Není v partě"}}}
+        got = build.fixed_titles(party, {"a"}, {"a2": "a"})
+        self.assertEqual(list(got), ["a"])
+        self.assertEqual((got["a"]["key"], got["a"]["title"]), ("_napevno", "Rested XP"))
+        self.assertEqual(build.fixed_titles({}, {"a"}), {})
+
     def test_counter_milestone_keeps_delta(self):
         old, now = member("a", stats={"Quests completed": 480}), member("a", stats={"Quests completed": 511})
         html = build.evening_box([now], base([old]), {"a": {"emoji": "🎉", "title": "T", "detail": ""}},

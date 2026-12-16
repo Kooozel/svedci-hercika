@@ -25,5 +25,8 @@
     "johnie-rotking": "tank",
     "kozel-mourningale": "heal",
     "cildac-velky": "dps"
+  },
+  "fixed_titles": {
+    "zrza-jegod": {"emoji": "🛌", "title": "Rested XP", "detail": "Prý končí. Rested XP mu mezitím naskakuje, ať je návrat levnější."}
   }
 }

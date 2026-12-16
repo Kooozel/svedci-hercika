@@ -1358,6 +1358,18 @@ def chronicle_titles(chronicle, base, today, slugs, owners=None):
     return out
 
 
+def fixed_titles(party, slugs, owners=None):
+    """Tituly napevno z party.json (fixed_titles: slug → emoji, title, detail): přebijí titul ze statistik,
+    dokud se z party.json nesmažou; ruční titul z kroniky po výpravě má přednost."""
+    out = {}
+    for s, t in (party.get("fixed_titles") or {}).items():
+        s = (owners or {}).get(s, s)
+        if s in slugs:
+            out[s] = {"key": "_napevno", "emoji": t.get("emoji", "📌"), "title": t["title"],
+                      "detail": t.get("detail", "")}
+    return out
+
+
 def counter_ranking(members, stat):
     """Pořadí ve statistice [(postava, číslo)] od nejvíc: součet po hráčích (alty se přičtou),
     za hráče jeho hlavní postava."""
@@ -3807,8 +3819,9 @@ def main():
     chronicle = sorted(json.loads(kronika.read_text(encoding="utf-8")).get("entries") or [] if kronika.exists() else [],
                        key=lambda x: x["date"], reverse=True)
     titles = evening_titles(chars, base, today, catalog_titles)
-    titles.update(chronicle_titles(chronicle, base, today, {m["slug"] for m in ok},
-                                   {m["slug"]: m["player"] for m in chars}))
+    owners = {m["slug"]: m["player"] for m in chars}
+    titles.update(fixed_titles(party, {m["slug"] for m in ok}, owners))
+    titles.update(chronicle_titles(chronicle, base, today, {m["slug"] for m in ok}, owners))
     counters = party_counters(chars, base)
 
     OUT.mkdir(exist_ok=True)
