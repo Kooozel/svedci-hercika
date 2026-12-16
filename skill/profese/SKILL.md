@@ -18,15 +18,21 @@ výsledek patří do scratchpadu, nikdy do repa.
 2. **Specializace.** Čti `prof_spec` v `party.json` (např. Johnie: Armorsmith). U profese se
    specializacemi (Blacksmithing, Leatherworking, Engineering), kde zápis chybí, se jednou zeptej
    a odpověď tam zapiš.
-3. **Recepty z Wowheadu.** Otevři ve vestavěném prohlížeči `https://www.wowhead.com/forever/skill=<id>`
-   (Alchemy 171, Blacksmithing 164, Enchanting 333, Engineering 202, Leatherworking 165,
-   Tailoring 197, Cooking 185, First Aid 129). Spusť obsah `wowhead.js` přes `javascript_tool`
-   a v prvním řádku nastav `OD`, `DO` a `SPEC`. Vrácený řetězec ulož beze změny do
-   `<scratchpad>/recepty.json`. Wowhead blokuje stahování mimo prohlížeč, proto jde jen tudy.
+3. **Recepty.** Cache je v `recepty/<Profese>.json` (všechny recepty profese, se specializací).
+   Stáhni ji znovu, jen když chybí, `cesta.py` hlásí, že je starší než 30 dní, nebo vyšel patch
+   Forever. Wowhead blokuje stahování mimo prohlížeč, proto se data přenesou z vestavěného prohlížeče
+   přes `prijem.py`, a ne přes kontext:
+   1. Na pozadí spusť `python3 prijem.py <složka skillu>/recepty/<Profese>.json`.
+   2. Otevři `https://www.wowhead.com/forever/skill=<id>` (Alchemy 171, Blacksmithing 164,
+      Enchanting 333, Engineering 202, Leatherworking 165, Tailoring 197, Cooking 185, First Aid 129).
+   3. Přes `javascript_tool` spusť `window.__r = ` + obsah `wowhead.js`, pak
+      `location.href = 'http://127.0.0.1:8765/#' + encodeURIComponent(window.__r)`.
+   4. Stránka ukáže „uloženo“. Cache commitni (`git pull --ff-only` předtím), rozdíl po patchi
+      je po receptech na řádcích.
 4. **Výpočet.** Klíče API načti jen ve vnořeném shellu, soubor nečti:
    ```bash
    (set -a; . ~/.config/bnet/credentials.env; set +a; PROFESE_CACHE=<scratchpad>/cache \
-    python3 cesta.py --recepty recepty.json --postava <slug> --profese <Profese> [--od N] --out cesta-a.json)
+    python3 cesta.py --postava <slug> --profese <Profese> [--od N] --out cesta-a.json)
    ```
    Když má postava sběrnou profesi na hlavní suroviny (Mining, Herbalism, Skinning), spusť druhou
    variantu s `--vlastni <id,id>` (id najdeš v `nakup` v `cesta-a.json`) do `cesta-b.json`.
@@ -54,6 +60,6 @@ výsledek patří do scratchpadu, nikdy do repa.
 - **Kusy na bod**: oranžový recept dá bod vždy, žlutý a zelený s pravděpodobností
   (šedá − skill) / (šedá − žlutá). Kusy na kartě jsou průměr.
 - **Recept je ve hře**, když ho postava zná, učí ho trenér, nebo je jeho plán na aukci. Recepty
-  cizí specializace vyřadí už `wowhead.js`.
+  cizí specializace vyřadí `cesta.py` podle `prof_spec`.
 - **Na čem to stojí** hlásí přeplněný trh a kroky, které by při ceně na 30denním minimu zdražily
   aspoň o 10 g.

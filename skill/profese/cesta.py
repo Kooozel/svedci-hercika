@@ -1,15 +1,15 @@
 """Nejlevnější cesta profese od skillu OD do DO, i s prodejem výrobků.
 
-python3 cesta.py --recepty recepty.json --postava <slug> --profese Blacksmithing
+python3 cesta.py --postava <slug> --profese Blacksmithing [--recepty recepty/Blacksmithing.json]
                  [--od 236] [--do 300] [--vlastni 12359,3860] [--trh normal.horde.eu] [--out cesta.json]
 
-recepty.json je výstup wowhead.js. Skill a známé recepty bere z Blizzard API (proměnné
+Recepty jsou cache z wowhead.js v recepty/<Profese>.json. Skill a známé recepty bere z Blizzard API (proměnné
 BNET_CLIENT_ID a BNET_CLIENT_SECRET), --od přepíše skill z API (API se mění až po odhlášení).
 --vlastni: suroviny, které si postava natěží nebo nasbírá. Cesta je oceňuje tím, co by vynesly
 na aukci (jinak by vybrala co nejvíc craftů); v hotovosti stojí 0.
 Výsledek je JSON pro karta.py a tabulka v markdownu na stdout.
 """
-import argparse, json, os, sys
+import argparse, datetime, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -72,7 +72,7 @@ def nakupni(c, vlastni, hotovost=False):
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument("--recepty", required=True)
+    a.add_argument("--recepty")
     a.add_argument("--postava", required=True)
     a.add_argument("--profese", required=True)
     a.add_argument("--od", type=int)
@@ -84,15 +84,22 @@ def main():
     o = a.parse_args()
     vlastni = {int(x) for x in o.vlastni.split(",") if x}
 
-    data = json.load(open(o.recepty, encoding="utf-8"))
+    soubor = o.recepty or os.path.join(HERE, "recepty", f"{o.profese}.json")
+    if not os.path.exists(soubor):
+        sys.exit(f"Chybí {soubor}: stáhni recepty přes wowhead.js (SKILL.md, krok 3).")
+    data = json.load(open(soubor, encoding="utf-8"))
+    stari = (datetime.date.today() - datetime.date.fromisoformat(data["stazeno"])).days
+    if stari > 30:
+        print(f"POZOR: recepty jsou z {data['stazeno']} ({stari} dní), po patchi Forever je stáhni znovu.",
+              file=sys.stderr)
     ch = postava(o.postava, o.profese)
     od = o.od or ch["skill"]
     zna = set(ch["zna"])
-    if data.get("spec") != ch["spec"]:
-        print(f"POZOR: recepty jsou pro specializaci {data.get('spec')}, postava má {ch['spec']}", file=sys.stderr)
 
     ids = set()
     for r in data["recipes"]:
+        if r[3][3] <= od or r[2] >= o.do or (r[9] and r[9] != ch["spec"]):
+            continue
         ids.update(i for i, _ in r[4])
         if r[5]:
             ids.add(r[5][0])
@@ -102,8 +109,12 @@ def main():
     cena = lambda i: ceny.get(str(i))
 
     kandidati, vynechane = [], []
-    for rid, jmeno, uci, barvy, sur, vyrobek, zdroj, trener, plan in data["recipes"]:
+    cizi_spec = 0
+    for rid, jmeno, uci, barvy, sur, vyrobek, zdroj, trener, plan, spec in data["recipes"]:
         if barvy[3] <= od or uci >= o.do:
+            continue
+        if spec and spec != ch["spec"]:
+            cizi_spec += 1
             continue
         duvod = None
         if jmeno in zna:
@@ -259,6 +270,8 @@ def main():
               f" | {x['cisty_ks']:+.2f} | {x['ks']} | {x['celkem']:+.1f} |")
     for v in varovani:
         print("POZOR:", v)
+    if cizi_spec:
+        print(f"Recepty cizí specializace vynechány: {cizi_spec}.")
     print(f"Vynecháno {len(vynechane)} receptů (seznam v {o.out}).")
 
 
