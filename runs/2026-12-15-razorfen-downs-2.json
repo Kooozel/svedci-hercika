@@ -1,0 +1,189 @@
+{
+ "date": "2026-12-15",
+ "dungeon": "Razorfen Downs",
+ "recorder": "kozel-mourningale",
+ "manual": false,
+ "minutes": 31,
+ "party": [
+  "Asharu-Skywalker",
+  "Unknown",
+  "cripling-susi",
+  "horaes-velký",
+  "johnie-rotking",
+  "kozel-mourningale"
+ ],
+ "deaths": [],
+ "deaths_by_player": {},
+ "killers": {},
+ "wipes": [],
+ "pulls": 32,
+ "pulls_by_player": {},
+ "deadly_pulls": [],
+ "cc_breaks": [],
+ "bosses": [
+  {
+   "t": "0:32",
+   "name": "Tuten'kash"
+  },
+  {
+   "t": "4:11",
+   "name": "Mordresh Fire Eye"
+  },
+  {
+   "t": "8:52",
+   "name": "Glutton"
+  },
+  {
+   "t": "19:45",
+   "name": "Amnennar the Coldbringer"
+  },
+  {
+   "t": "29:29",
+   "name": "Plaguemaw the Rotting"
+  }
+ ],
+ "res": [],
+ "corpse_runs": {},
+ "dead_seconds": {},
+ "levels": [
+  {
+   "t": "0:01",
+   "who": "Unknown",
+   "level": 43
+  },
+  {
+   "t": "29:42",
+   "who": "johnie-rotking",
+   "level": 42
+  }
+ ],
+ "loot": [
+  {
+   "item": "Carapace of Tuten'kash",
+   "id": 10775,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "0:48"
+  },
+  {
+   "item": "Mordresh's Lifeless Skull",
+   "id": 10770,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "cripling-susi",
+   "t": "4:38"
+  },
+  {
+   "item": "Pattern: Golden Cord",
+   "id": 254046,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "Asharu Skywalker",
+   "t": "4:39"
+  },
+  {
+   "item": "Citrine",
+   "id": 3864,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "Asharu Skywalker",
+   "t": "8:17"
+  },
+  {
+   "item": "Glutton's Cleaver",
+   "id": 10772,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "9:06"
+  },
+  {
+   "item": "Rosecap",
+   "id": 249424,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "cripling-susi",
+   "t": "10:52"
+  },
+  {
+   "item": "Plans: Officer's Boots",
+   "id": 251398,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "20:00"
+  },
+  {
+   "item": "Icemetal Barbute",
+   "id": 10763,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "20:12"
+  },
+  {
+   "item": "Bonefingers",
+   "id": 10765,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "Asharu Skywalker",
+   "t": "20:26"
+  },
+  {
+   "item": "Plans: Golden Scale Shoulders",
+   "id": 3871,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "20:57"
+  },
+  {
+   "item": "Decaying Flesh Bands",
+   "id": 274380,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "cripling-susi",
+   "t": "29:38"
+  }
+ ],
+ "needs": [
+  {
+   "item": "Carapace of Tuten'kash",
+   "id": 10775,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "0:38"
+  },
+  {
+   "item": "Plans: Officer's Boots",
+   "id": 251398,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "19:53"
+  },
+  {
+   "item": "Icemetal Barbute",
+   "id": 10763,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "19:54"
+  },
+  {
+   "item": "Plans: Golden Scale Shoulders",
+   "id": 3871,
+   "quality": "rare",
+   "kind": "choice",
+   "who": "johnie-rotking",
+   "roll": "need",
+   "t": "20:50"
+  }
+ ],
+ "mobs": {}
+}

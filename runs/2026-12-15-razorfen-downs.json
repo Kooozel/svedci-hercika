@@ -1,0 +1,82 @@
+{
+ "date": "2026-12-15",
+ "dungeon": "Razorfen Downs",
+ "recorder": "kozel-mourningale",
+ "manual": false,
+ "minutes": 7,
+ "party": [
+  "Asharu-Skywalker",
+  "cripling-susi",
+  "horaes-velký",
+  "johnie-rotking",
+  "kozel-mourningale"
+ ],
+ "deaths": [],
+ "deaths_by_player": {},
+ "killers": {},
+ "wipes": [],
+ "pulls": 10,
+ "pulls_by_player": {},
+ "deadly_pulls": [],
+ "cc_breaks": [],
+ "bosses": [],
+ "res": [],
+ "corpse_runs": {},
+ "dead_seconds": {},
+ "levels": [],
+ "loot": [
+  {
+   "item": "Greenstone Talisman of the Wolf",
+   "id": 12029,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "kozel-mourningale",
+   "t": "1:04"
+  },
+  {
+   "item": "Sealed Journeyman's Writ",
+   "id": 262888,
+   "quality": "rare",
+   "kind": "loot",
+   "who": "cripling-susi",
+   "t": "1:54"
+  },
+  {
+   "item": "Enduring Bracers",
+   "id": 14759,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "johnie-rotking",
+   "t": "1:55"
+  },
+  {
+   "item": "Lunar Cloak of Arcane Wrath",
+   "id": 14251,
+   "quality": "uncommon",
+   "kind": "loot",
+   "who": "horaes-velký",
+   "t": "7:11"
+  }
+ ],
+ "needs": [
+  {
+   "item": "Greenstone Talisman of the Wolf",
+   "id": 12029,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "kozel-mourningale",
+   "roll": "need",
+   "t": "1:04"
+  },
+  {
+   "item": "Lunar Cloak of Arcane Wrath",
+   "id": 14251,
+   "quality": "uncommon",
+   "kind": "choice",
+   "who": "horaes-velký",
+   "roll": "need",
+   "t": "7:11"
+  }
+ ],
+ "mobs": {}
+}
