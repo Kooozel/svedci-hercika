@@ -2,6 +2,55 @@
  "_info": "Kronika výprav, nejnovější nahoře se řadí sám. Pole zápisu: date (RRRR-MM-DD), title, dungeon (nepovinné), party (slugy postav z party.json), text (seznam odstavců), facts (krátká čísla a fakta pod zápisem), titles (nepovinné: ruční tituly za ten večer, slug → emoji, title, detail; přebijí ty ze statistik, platí jen den po výpravě). Na hlavní stránce je jen první odstavec posledního zápisu, celý text je na kronika.html.",
  "entries": [
   {
+   "date": "2026-12-15",
+   "title": "Nejtěžší boss: quest log",
+   "dungeon": "Razorfen Downs",
+   "party": [
+    "kozel-mourningale",
+    "johnie-rotking",
+    "horaes-velký",
+    "cripling-susi"
+   ],
+   "text": [
+    "Úterý v Barrens, Razorfen Downs za 43 minut a 42 pullů. Kozel, Johnie, Horaes a Susi, pátý přišel zvenku. Padl Tuten'kash, Mordresh Fire Eye, Glutton, ve 32. minutě Amnennar the Coldbringer a na konci Plaguemaw the Rotting. Žádný wipe, žádná smrt.",
+    "Nejtěžší boss večera nebyl Amnennar, ale quest log. Extinguishing the Idol si vezme jen ten, kdo už má hotový Scourge of the Downs, a ani jedno se nedá sdílet. U Belnistraszovy klece se tak porovnávalo víc quest logů než na nástěnce v Crossroads. Když měli nakonec všichni všechno, ubránili jsme Belnistrasze u idolu před vlnami a poslední přišel ve 42. minutě Plaguemaw.",
+    "Johnie needoval čtyřikrát a čtyřikrát vyhrál: Carapace of Tuten'kash, Icemetal Barbute od Amnennara, Plans: Officer's Boots a Plans: Golden Scale Shoulders. Krunýř i přilbu má hned na sobě a po Plaguemawovi měl ding na 42. Susi zase vyhrál tři greedy ze tří: Sealed Journeyman's Writ, Mordresh's Lifeless Skull a Decaying Flesh Bands.",
+    "Kozel vzal Glutton's Cleaver na greed 78, Susi hodil 75, takže kněz má po harpuně sekáček. K tomu Greenstone Talisman of the Wolf a Horaes Lunar Cloak of Arcane Wrath, oba na need a oba je hned nosí. Za den si level připsali i Kozel na 41, Horaes na 43 a Susi rovnou dva na 44. Zrza a Cilda tentokrát chyběli."
+   ],
+   "facts": [
+    "Amnennar the Coldbringer ⚰️",
+    "Eskorta Belnistrasze ubráněná 🔥",
+    "5 bossů za 43 min",
+    "42 pullů",
+    "0 smrtí 😇",
+    "Johnie: 42 🎉",
+    "Johnie: 4 needy, 4 výhry 🎲",
+    "Kozel: priest se sekáčkem 🔪"
+   ],
+   "titles": {
+    "kozel-mourningale": {
+     "emoji": "🔪",
+     "title": "Po Žroutovi",
+     "detail": "Glutton's Cleaver na greed 78, Susi hodil 75."
+    },
+    "johnie-rotking": {
+     "emoji": "🎲",
+     "title": "Čtyři ze čtyř",
+     "detail": "Čtyřikrát need, čtyřikrát jeho, a ding na 42."
+    },
+    "horaes-velký": {
+     "emoji": "🌙",
+     "title": "Měsíční plášť",
+     "detail": "Need na Lunar Cloak of Arcane Wrath, hned ho nosí."
+    },
+    "cripling-susi": {
+     "emoji": "🎯",
+     "title": "Greed se vyplatil",
+     "detail": "Tři greedy, tři výhry: writ, lebka a náramky."
+    }
+   }
+  },
+  {
    "date": "2026-12-13",
    "title": "Wipe před vodníkem",
    "dungeon": "The Drowned City",
