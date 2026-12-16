@@ -64,10 +64,41 @@ def prodejni(c):
 
 
 def nakupni(c, vlastni, hotovost=False):
+    """Za kolik surovinu sehnat: vendor, aukce, nebo vlastní výroba (mezivýrobek, třeba bolt z látky)."""
     if c["id"] in vlastni:
         return 0.0 if hotovost else prodejni(c)[0]
-    moz = [x for x in (c.get("vendor_buy"), c.get("median") or c.get("min")) if x]
+    moz = [x for x in (c.get("vendor_buy"), c.get("median") or c.get("min"),
+                       c.get("craft_hot" if hotovost else "craft")) if x is not None]
     return min(moz) if moz else None
+
+
+def vyrobci(recepty, zna, skill, ids):
+    """Recepty, kterými si postava vyrobí suroviny (bolty, nitě, tyče). Doplní do ids jejich suroviny."""
+    out = {}
+    for r in recepty:
+        if r[5] and r[2] <= skill and (r[1] in zna or (6 in r[6] and r[7] is not None)):
+            out.setdefault(r[5][0], r)
+    for _ in range(3):
+        for i in list(ids):
+            if i in out:
+                ids.update(x for x, _ in out[i][4])
+    return out
+
+
+def ocen_mezivyrobky(vyr, ceny, vlastni):
+    """Kde je vlastní výroba suroviny levnější než nákup, zapíše cenu výroby do ceny[id]."""
+    for _ in range(3):
+        for pid, r in vyr.items():
+            c = ceny.setdefault(str(pid), {"id": pid, "name": r[1], "vendor_sell": 0})
+            ks = (r[5][1] + r[5][2]) / 2
+            parts = [(ceny.get(str(i)), n) for i, n in r[4]]
+            if any(x is None or nakupni(x, vlastni) is None for x, _ in parts):
+                continue
+            cost = sum(nakupni(x, vlastni) * n for x, n in parts) / ks
+            hot = sum(nakupni(x, vlastni, True) * n for x, n in parts) / ks
+            bez = [x for x in (c.get("vendor_buy"), c.get("median") or c.get("min")) if x]
+            if not bez or cost < min(bez):
+                c.update(craft=cost, craft_hot=hot, craft_z=r[1])
 
 
 def main():
@@ -105,7 +136,9 @@ def main():
             ids.add(r[5][0])
         if r[8]:
             ids.add(r[8][0])
+    vyr = vyrobci(data["recipes"], zna, od, ids)
     ceny = aukce.ceny(ids, o.trh)
+    ocen_mezivyrobky(vyr, ceny, vlastni)
     cena = lambda i: ceny.get(str(i))
 
     kandidati, vynechane = [], []
@@ -256,7 +289,7 @@ def main():
            "cisty": round(-celkem, 1), "hotovost": round(v_hotovosti, 1),
            "vlastni_hodnota": round(sum(q * prodejni(cena(i))[0] for i, q in nakup.items() if i in vlastni), 1), "obrat": round(obrat, 0), "kapital": round(kapital, 0), "kusu": sum(x["ks"] for x in kroky),
            "kroky": kroky, "varovani": varovani,
-           "nakup": sorted(([cena(i)["name"], q, round(q * (nakupni(cena(i), vlastni, True) or 0), 1), i in vlastni, i]
+           "nakup": sorted(([cena(i)["name"] + (" (vyrobit)" if nakupni(cena(i), vlastni, True) == cena(i).get("craft_hot") else ""), q, round(q * (nakupni(cena(i), vlastni, True) or 0), 1), i in vlastni, i]
                             for i, q in nakup.items()), key=lambda x: -x[2] - x[1] / 1e6),
            "vynechane": vynechane}
     json.dump(out, open(o.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

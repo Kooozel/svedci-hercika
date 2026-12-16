@@ -59,7 +59,8 @@ def zaznam(item_id, trh="normal.horde.eu"):
         j = s.find('"soldPerDay":', i)
         k = s.find('{"market":"forever.', i + 10)
         if j > 0 and (k < 0 or j < k):
-            out["prodej_den"] = float(re.match(r'"soldPerDay":([\d.]+)', s[j:]).group(1))
+            m = re.match(r'"soldPerDay":([\d.]+)', s[j:])  # bývá i null
+            out["prodej_den"] = float(m.group(1)) if m else None
     return out
 
 

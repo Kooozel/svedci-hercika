@@ -1,9 +1,9 @@
 ---
 name: profese
-description: Spočítá nejlevnější cestu levelování profese ve WoW Forever pro postavu party, i s prodejem výrobků na aukci, a udělá z ní kartu PNG ke sdílení. Použij, když se má levelovat profese („BS z 236 na 300“, „kolik stojí tailoring na 300“, „jak dotáhnout profesi“) nebo porovnat cestu s vlastními surovinami a nákupem.
+description: Profese ve WoW Forever pro postavu party, s cenami z aukce a kartou PNG ke sdílení. Použij, když se má levelovat profese („BS z 236 na 300“, „kolik stojí tailoring na 300“) nebo hledá, co vyrábět na zisk („co se vyplatí šít na prodej“, „čím vydělat profesí“).
 ---
 
-# Levelování profese
+# Profese: levelování a zisk
 
 Skripty leží ve složce tohoto skillu. Výsledkem je **karta** (PNG s cestou, kterou Kozel pošle partě) a krátká odpověď v chatu. Čísla
 počítají skripty v této složce, ne ruka, aby každý běh počítal stejně. Ceny rychle stárnou, proto
@@ -13,8 +13,8 @@ výsledek patří do scratchpadu, nikdy do repa.
 
 1. **Zadání.** Postava (slug z `party.json`), profese, cíl skillu (výchozí 300). Skill a známé recepty
    přijdou z Blizzard API, které se mění až po odhlášení postavy. Číslo z API uveď a nech Kozla ho
-   opravit, když postava právě hraje. Když jde o „co se vyplatí vyrábět na zisk“, a ne o levelování,
-   řekni to a ceny výrobků porovnej přes `aukce.py`. Tenhle postup je pro cestu skillu.
+   opravit, když postava právě hraje. Režim je **cesta** (levelování) nebo **zisk** (co vyrábět
+   na prodej při současném skillu); kroky 2 a 3 jsou pro oba stejné.
 2. **Specializace.** Čti `prof_spec` v `party.json` (např. Johnie: Armorsmith). U profese se
    specializacemi (Blacksmithing, Leatherworking, Engineering), kde zápis chybí, se jednou zeptej
    a odpověď tam zapiš.
@@ -39,11 +39,15 @@ výsledek patří do scratchpadu, nikdy do repa.
    Vlastní suroviny se v cestě oceňují tím, co by vynesly na aukci. Karta pak rozloží hotovost
    na hodnotu vlastních surovin a to, co profese přidá navíc. `--max-ks` (výchozí 15 g) vyřadí recepty
    s drahým materiálem na kus.
+   Pro **zisk** místo toho `python3 zisk.py --postava <slug> --profese <Profese> [--skill N] --out zisk.json`.
+   Řadí podle zisku za den; vendor recepty jsou v tabulce s hvězdičkou, protože zóna ani reputace
+   nejsou v datech. Cooldowny zná jen ze seznamu `COOLDOWN_DNI` v `zisk.py`; nový zapiš tam.
 5. **Kontrola.** Projdi `vynechane` v JSON. Recept za quest nebo od vendora, který by cestu výrazně
    zlevnil, zmiň v odpovědi jako možnost s háčkem (level questu, zóna, reputace). Skript ho
    nepočítá, protože cenu ani dostupnost nezná. Cesta je hotová, když má každý bod od `od` do `do`
    recept a Kozel ví, které plány koupit.
 6. **Karta.** `uv run --with pillow python3 karta.py cesta-a.json <scratchpad>/karta-a.png`
+   (zisk.json stejně, karta pozná režim sama)
    (a totéž pro variantu B). Kartu pošli přes `SendUserFile` a podívej se na ni (`Read`), jestli
    je celá. Variantu B posílej, jen když se od A liší o víc než ~20 g nebo jinými recepty.
 7. **Odpověď v chatu.** Nejdřív verdikt jednou větou (čistě, varianta, datum cen). Pak text ke
@@ -56,7 +60,10 @@ výsledek patří do scratchpadu, nikdy do repa.
 - **Prodej** = 95 % nejnižší z aktuální ceny, mediánu 7 dní a mediánu 30 dní, nejméně cena
   u vendora. Na aukci se počítá nejvýš 2× denní prodej, zbytek jde vendorovi; cesta s tím počítá
   už při výběru receptu.
-- **Nákup** = aktuální medián nabídky, nebo cena u vendora, je-li nižší.
+- **Nákup** = aktuální medián nabídky, cena u vendora, nebo vlastní výroba (bolt z látky, nit),
+  podle toho, co je nejlevnější.
+- **Zisk za den** = zisk za kus × odbyt; odbyt je nejvýš 20 kusů denně a nejvýš čtvrtina denních
+  prodejů trhu, u receptů s cooldownem podle cooldownu.
 - **Kusy na bod**: oranžový recept dá bod vždy, žlutý a zelený s pravděpodobností
   (šedá − skill) / (šedá − žlutá). Kusy na kartě jsou průměr.
 - **Recept je ve hře**, když ho postava zná, učí ho trenér, nebo je jeho plán na aukci. Recepty

@@ -120,12 +120,60 @@ nejvýš 2× denní prodej, zbytek vendor.{"" if vlastni else " Zlata najednou =
 </div></body></html>"""
 
 
+def hlavicka(c, nadpis, stitek):
+    e = html.escape
+    rul, frakce, region = (c["trh"].split(".") + ["", "", ""])[:3]
+    trh = f"EU {TRH.get(rul, rul)} {frakce.capitalize()}" if region == "eu" else c["trh"]
+    return (f'<div class="top"><div><h1>{e(jmeno(c["postava"]))} · {e(nadpis)}</h1>'
+            f'<p class="sub">{e(c["spec"] or "bez specializace")} · ceny {trh}, {datum(c["ceny_k"])}</p></div>'
+            f'<span class="tag">{e(stitek)}</span></div>')
+
+
+def karta_zisk(c, top=8):
+    e = html.escape
+    r = c["recepty"][:top]
+    cls = lambda x: "plus" if x > 0 else "minus"
+    hned = [x for x in c["recepty"] if x.get("hned")]
+    nazev = lambda x: e(x["recept"]) + ("" if x.get("hned") else ' <span class="z">*</span>')
+    metriky = [("Nejlepší, co jde hned", f'{g(hned[0]["zisk_den"])}/den' if hned else "–", "plus"),
+               ("Top 3 hned dohromady", f'{g(sum(x["zisk_den"] for x in hned[:3]))}/den' if hned else "–", "plus"),
+               ("Ziskových receptů", str(len(c["recepty"])), "")]
+    radky = []
+    for x in r:
+        zdroj = '<span class="ok">✓ zná</span>' if x["odkud"] == "zná" else \
+            f'<span class="z">{e(x["odkud"])}{" " + g(x["plan_g"], False) if x["plan_g"] else ""}</span>'
+        med = f'<span class="sm">medián 7 d {cislo(x["median7d"])}</span>' if x.get("median7d") else ""
+        radky.append(f'<tr><td>{nazev(x)}<span class="sm">{zdroj}</span></td>'
+                     f'<td class="r">{cislo(x["naklad_ks"])}</td><td class="r">{cislo(x["prodej_ks"])}{med}</td>'
+                     f'<td class="r {cls(x["zisk_ks"])}">{g(x["zisk_ks"])[:-2]}</td>'
+                     f'<td class="r">{"?" if x["prodej_den"] is None else round(x["prodej_den"])}</td>'
+                     f'<td class="r {cls(x["zisk_den"])}">{g(x["zisk_den"])}</td></tr>')
+    rizika = "<br>".join(f"<b style='font-weight:600;color:#2c2c2a'>{e(x['recept'])}:</b> {e('; '.join(x['rizika']))}"
+                         for x in r[:5] if x["rizika"]) or "nic zvláštního"
+    nes = "<br>".join(f"{e(x['recept'])} ({e(x['zdroj'])}, {g(x['zisk_ks'])}/ks)" for x in c["nesehnatelne"][:5])
+    dole = (f'<div class="cols"><div><h2>Na čem to stojí</h2><p>{rizika}</p></div>'
+            f'<div><h2>Ziskové, ale recept těžko sehnat</h2><p>{nes}</p></div></div>') if nes else \
+        f'<div class="cols" style="grid-template-columns:1fr"><div><h2>Na čem to stojí</h2><p>{rizika}</p></div></div>'
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="k">
+{hlavicka(c, f'{c["profese"]} {c["skill"]} na zisk', "co vyrábět na prodej")}
+<div class="m">{"".join(f'<div><p>{a}</p><b class="{k}">{b}</b></div>' for a, b, k in metriky)}</div>
+<table><tr><th>Recept</th><th class="r" style="width:13%">Materiál/ks</th><th class="r" style="width:17%">Prodej/ks</th>
+<th class="r" style="width:11%">Zisk/ks</th><th class="r" style="width:11%">Prodá se/den</th><th class="r" style="width:13%">Zisk/den</th></tr>
+{"".join(radky)}</table>
+{dole}
+<p class="f">* recept od vendora, nahoře se nepočítá, dokud neověříš, že je k mání. Ceny v goldech. Prodej/ks = 95 % nejnižší z ceny teď, mediánu 7 a 30 dní. Zisk/den počítá nejvýš
+{c["odbyt_max"]} kusů denně a nejvýš {round(c["odbyt_podil"] * 100)} % denních prodejů trhu; bez údaje o prodejích 1 kus denně.
+Suroviny, které postava umí vyrobit (bolty, nitě), jsou za cenu výroby. Zdroje: Blizzard API, Wowhead Forever, wow.gg.</p>
+</div></body></html>"""
+
+
 def main():
     src, png = sys.argv[1], sys.argv[2]
     c = json.load(open(src, encoding="utf-8"))
+    obsah = karta_zisk(c) if c.get("rezim") == "zisk" else karta(c)
     with tempfile.TemporaryDirectory() as d:
         path = os.path.join(d, "karta.html")
-        open(path, "w", encoding="utf-8").write(karta(c))
+        open(path, "w", encoding="utf-8").write(obsah)
         shot = os.path.join(d, "karta.png")
         subprocess.run(["google-chrome", "--headless=new", "--disable-gpu", "--hide-scrollbars",
                         "--force-device-scale-factor=2", f"--screenshot={shot}", "--window-size=680,1600",
