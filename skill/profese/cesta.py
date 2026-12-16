@@ -204,7 +204,10 @@ def main():
                 ch_ = sance(c["barvy"], c["uci"], s)
                 if ch_ <= 0:
                     continue
-                krok = (c["naklad"] - c["prodej"] + cas) / ch_
+                # Zisk z kusu smí čas vyvážit nejvýš z poloviny: každý kus pak stojí aspoň cas/2,
+                # takže zelený recept nevyhraje jen tím, že se vyrábí 20× na bod (to je režim zisk).
+                ztrata = c["naklad"] - c["prodej"]
+                krok = ((ztrata if cas == 0 else max(ztrata, -cas / 2)) + cas) / ch_
                 if s == od:
                     new[k], back[k] = c["plan_g"] + krok, None
                     continue
