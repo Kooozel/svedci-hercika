@@ -27,6 +27,10 @@
     "cildac-velky": "dps"
   },
   "fixed_titles": {
-    "zrza-jegod": {"emoji": "🛌", "title": "Rested XP", "detail": "Prý končí. Rested XP mu mezitím naskakuje, ať je návrat levnější."}
+    "zrza-jegod": {"level": 37, "xp": 22207, "titles": [
+      {"emoji": "🛌", "title": "Rested XP", "detail": "Prý končí. Rested XP mu mezitím naskakuje, ať je návrat levnější."},
+      {"emoji": "🏠", "title": "Hearthstone do reálu", "detail": "Bindnul se v reálném světě. Zatím."},
+      {"emoji": "🚬", "title": "Jen na cigáro", "detail": "Odešel na levelu 37, že se hned vrátí."}
+    ]}
   }
 }

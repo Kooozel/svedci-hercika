@@ -152,12 +152,19 @@ class Titles(unittest.TestCase):
         self.assertEqual(build.chronicle_titles([entry], None, TODAY, {"a"}), {})
 
     def test_fixed_title_from_party(self):
-        party = {"fixed_titles": {"a2": {"emoji": "🛌", "title": "Rested XP", "detail": "Prý končí."},
-                                  "x": {"title": "Není v partě"}}}
-        got = build.fixed_titles(party, {"a"}, {"a2": "a"})
+        party = {"fixed_titles": {"a2": {"level": 37, "xp": 500, "titles": [{"title": "Jedna"}, {"title": "Druhá"}]},
+                                  "x": {"level": 1, "xp": 0, "titles": [{"title": "Není v partě"}]}}}
+        chars = [member("a2", level=37, xp=500)]
+        got = build.fixed_titles(party, chars, TODAY, {"a2": "a"})
         self.assertEqual(list(got), ["a"])
-        self.assertEqual((got["a"]["key"], got["a"]["title"]), ("_napevno", "Rested XP"))
-        self.assertEqual(build.fixed_titles({}, {"a"}), {})
+        self.assertEqual(got["a"]["key"], "_napevno")
+        # varianty se po dnech střídají
+        days = {build.fixed_titles(party, chars, date(2026, 11, d))["a2"]["title"] for d in (12, 13)}
+        self.assertEqual(days, {"Jedna", "Druhá"})
+        # jakmile nabere XP nebo level, titul zmizí
+        self.assertEqual(build.fixed_titles(party, [member("a2", level=37, xp=501)], TODAY), {})
+        self.assertEqual(build.fixed_titles(party, [member("a2", level=38, xp=500)], TODAY), {})
+        self.assertEqual(build.fixed_titles({}, chars, TODAY), {})
 
     def test_counter_milestone_keeps_delta(self):
         old, now = member("a", stats={"Quests completed": 480}), member("a", stats={"Quests completed": 511})

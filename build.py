@@ -1358,15 +1358,19 @@ def chronicle_titles(chronicle, base, today, slugs, owners=None):
     return out
 
 
-def fixed_titles(party, slugs, owners=None):
-    """Tituly napevno z party.json (fixed_titles: slug → emoji, title, detail): přebijí titul ze statistik,
-    dokud se z party.json nesmažou; ruční titul z kroniky po výpravě má přednost."""
+def fixed_titles(party, chars, today, owners=None):
+    """Tituly napevno z party.json (fixed_titles: slug → level, xp, titles [emoji, title, detail]).
+    Varianty se střídají po dnech a přebijí titul ze statistik, dokud má postava pořád ten level a XP;
+    jakmile XP nabere, titul zmizí sám. Ruční titul z kroniky po výpravě má přednost."""
+    now = {m["slug"]: m for m in chars}
     out = {}
-    for s, t in (party.get("fixed_titles") or {}).items():
-        s = (owners or {}).get(s, s)
-        if s in slugs:
-            out[s] = {"key": "_napevno", "emoji": t.get("emoji", "📌"), "title": t["title"],
-                      "detail": t.get("detail", "")}
+    for slug, rule in (party.get("fixed_titles") or {}).items():
+        m = now.get(slug)
+        if not m or (m.get("level"), m.get("xp")) != (rule.get("level"), rule.get("xp")):
+            continue
+        t = pick_variant(rule["titles"], today, slug)
+        out[(owners or {}).get(slug, slug)] = {"key": "_napevno", "emoji": t.get("emoji", "📌"),
+                                               "title": t["title"], "detail": t.get("detail", "")}
     return out
 
 
@@ -3820,7 +3824,7 @@ def main():
                        key=lambda x: x["date"], reverse=True)
     titles = evening_titles(chars, base, today, catalog_titles)
     owners = {m["slug"]: m["player"] for m in chars}
-    titles.update(fixed_titles(party, {m["slug"] for m in ok}, owners))
+    titles.update(fixed_titles(party, ok, today, owners))
     titles.update(chronicle_titles(chronicle, base, today, {m["slug"] for m in ok}, owners))
     counters = party_counters(chars, base)
 
