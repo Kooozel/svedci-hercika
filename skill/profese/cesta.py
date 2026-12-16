@@ -20,7 +20,8 @@ AH_PODIL = 0.95      # aukce si bere 5 %
 DNY_PRODEJE = 2      # na aukci počítáme nejvýš 2× denní prodej, zbytek vendor
 PREPNUTI = 1.0       # malá penalizace za změnu receptu, ať cesta neskáče po bodech
 CAS = 0.3            # výchozí cena času za jeden craft v g; nula = nejlevnější cesta bez ohledu na kusy
-ROZDIL_G = 3         # nejlevnější cestu ukážeme vedle, když je levnější aspoň o tolik
+SROVNANI = (0, 0.05, 0.1, 0.2, 0.3, 0.5, 1, 2)  # ceny času, pro které karta srovná cesty
+MAX_CEST = 4         # nejvýš tolik cest ve srovnání
 VAROVANI_G = 10      # pád ceny na 30denní minimum hlásíme, když by krok zdražil aspoň o tolik
 ZDROJ = {1: "craft", 2: "drop", 4: "quest", 5: "vendor", 6: "trenér", 16: "rybaření"}
 
@@ -266,8 +267,8 @@ def main():
         return useky
 
     def bilance(useky):
-        """(čistě v g, kusů) pro cestu, stejně jako tabulka níž."""
-        cisty = kusu = 0
+        """(čistě v g, kusů, zlata najednou) pro cestu, stejně jako tabulka níž."""
+        cisty = kusu = kapital = 0
         for u in useky:
             c = kandidati[u["k"]]
             ks = round(u["ks"])
@@ -276,18 +277,29 @@ def main():
             trzba = na_ah * c["prodej_plny"] / c["ks_vyrobek"] + (kusy - na_ah) * c["vendor"]
             cisty += trzba - c["naklad"] * ks - c["plan_g"]
             kusu += ks
-        return cisty, kusu
+            kapital = max(kapital, c["hotovost"] * ks + c["plan_g"])
+        return cisty, kusu, kapital
 
-    nejlevnejsi = None
-    if o.cas > 0:
-        levna = vyber(0)
-        n_cisty, n_kusu = bilance(levna)
+    # Srovnání: cesty pro různé ceny času; nechají se jen ty, které žádná jiná nepřekoná
+    # zároveň v goldech i v kusech (od nejrychlejší po nejlevnější).
+    cesty = {}
+    for cas in sorted(set(SROVNANI) | {o.cas}):
+        u_ = vyber(cas)
+        cisty_, kusu_, kap_ = bilance(u_)
+        klic = tuple((x["k"], x["od"]) for x in u_)
+        if klic not in cesty:
+            cesty[klic] = {"cisty": round(cisty_, 1), "kusu": kusu_, "kapital": round(kap_),
+                           "zvolena": False, "useky": [[kandidati[x["k"]]["recept"], x["od"], x["do"]] for x in u_]}
+        if cas == o.cas:
+            cesty[klic]["zvolena"] = True
+    cesty = [c for c in cesty.values() if c["zvolena"] or not any(
+        d["cisty"] >= c["cisty"] and d["kusu"] <= c["kusu"] and (d["cisty"], d["kusu"]) != (c["cisty"], c["kusu"])
+        for d in cesty.values())]
+    cesty.sort(key=lambda c: c["kusu"])
+    while len(cesty) > MAX_CEST:  # nejrychlejší, nejlevnější a zvolenou nech, z ostatních vyhoď nejbližší sousedce
+        stred = [i for i in range(1, len(cesty) - 1) if not cesty[i]["zvolena"]]
+        cesty.pop(min(stred, key=lambda i: cesty[i + 1]["kusu"] - cesty[i - 1]["kusu"]))
     useky = vyber(o.cas)
-    if o.cas > 0:
-        cisty_, kusu_ = bilance(useky)
-        if n_cisty - cisty_ >= ROZDIL_G:
-            nejlevnejsi = {"cisty": round(n_cisty, 1), "kusu": n_kusu,
-                           "recepty": [kandidati[u["k"]]["recept"] for u in levna]}
     nakup, celkem, obrat, varovani = {}, 0.0, 0.0, []
     v_hotovosti = kapital = 0.0
     kroky = []
@@ -327,7 +339,7 @@ def main():
            "vlastni": [cena(i)["name"] for i in vlastni if cena(i)],
            "cisty": round(-celkem, 1), "hotovost": round(v_hotovosti, 1),
            "vlastni_hodnota": round(sum(q * prodejni(cena(i))[0] for i, q in nakup.items() if i in vlastni), 1), "obrat": round(obrat, 0), "kapital": round(kapital, 0), "kusu": sum(x["ks"] for x in kroky),
-           "cas": o.cas, "nejlevnejsi": nejlevnejsi,
+           "cas": o.cas, "cesty": cesty if len(cesty) > 1 else [],
            "kroky": kroky, "varovani": varovani,
            "nakup": sorted(([cena(i)["name"] + (" (vyrobit)" if nakupni(cena(i), vlastni, True) == cena(i).get("craft_hot") else ""), q, round(q * (nakupni(cena(i), vlastni, True) or 0), 1), i in vlastni, i]
                             for i, q in nakup.items()), key=lambda x: -x[2] - x[1] / 1e6),
@@ -344,9 +356,9 @@ def main():
         zdroj = x["odkud"] + (f" {x['plan_g']:.2f} g" if x["plan_g"] else "")
         print(f"| {x['od']}–{x['do']} | {x['recept']} ({zdroj}) | {x['naklad_ks']:.2f} | {x['prodej_ks']:.2f} {x['kam']}"
               f" | {x['cisty_ks']:+.2f} | {x['ks']} | {x['celkem']:+.1f} |")
-    if nejlevnejsi:
-        print(f"Nejlevnější cesta (bez ceny času): čistě {nejlevnejsi['cisty']:+.1f} g, {nejlevnejsi['kusu']} kusů: "
-              + " → ".join(nejlevnejsi["recepty"]))
+    for c in out["cesty"]:
+        print(f"{'*' if c['zvolena'] else ' '} cesta {c['kusu']:>4} kusů · čistě {c['cisty']:+7.1f} g · najednou "
+              f"{c['kapital']:>4} g · " + " → ".join(f"{r} {a}–{b}" for r, a, b in c["useky"]))
     for v in varovani:
         print("POZOR:", v)
     if cizi_spec:

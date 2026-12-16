@@ -39,8 +39,9 @@ výsledek patří do scratchpadu, nikdy do repa.
    Vlastní suroviny se v cestě oceňují tím, co by vynesly na aukci. Karta pak rozloží hotovost
    na hodnotu vlastních surovin a to, co profese přidá navíc. `--max-ks` (výchozí 15 g) vyřadí recepty
    s drahým materiálem na kus. `--cas` (výchozí 0,3 g) je cena času za jeden craft: cesta pak
-   nekrmí žluté a zelené recepty kvůli pár goldům. Když je nejlevnější cesta (`--cas 0`) levnější
-   aspoň o 3 g, karta ji ukáže pod tabulkou i s počtem kusů; Kozel si vybere.
+   nekrmí žluté a zelené recepty kvůli pár goldům. Pod tabulkou karta srovná až 4 cesty
+   pro různou cenu času (od nejrychlejší po nejlevnější, s kusy, goldy a zlatem najednou), aby si
+   Kozel vybral; jinou cestu do tabulky dá `--cas` s hodnotou, při které vyjde.
    Pro **zisk** místo toho `python3 zisk.py --postava <slug> --profese <Profese> [--skill N] --out zisk.json`.
    Řadí podle zisku za den; vendor recepty jsou v tabulce s hvězdičkou, protože zóna ani reputace
    nejsou v datech. Cooldowny zná jen ze seznamu `COOLDOWN_DNI` v `zisk.py`; nový zapiš tam.
