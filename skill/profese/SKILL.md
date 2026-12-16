@@ -36,8 +36,8 @@ výsledek patří do scratchpadu, nikdy do repa.
    ```
    Když má postava sběrnou profesi na hlavní suroviny (Mining, Herbalism, Skinning), spusť druhou
    variantu s `--vlastni <id,id>` (id najdeš v `nakup` v `cesta-a.json`) do `cesta-b.json`.
-   Vlastní suroviny se v cestě oceňují tím, co by vynesly na aukci. Karta tak ukáže, kolik přidá
-   profese oproti prodeji surovin, a zvlášť hotovost. `--max-ks` (výchozí 15 g) vyřadí recepty
+   Vlastní suroviny se v cestě oceňují tím, co by vynesly na aukci. Karta pak rozloží hotovost
+   na hodnotu vlastních surovin a to, co profese přidá navíc. `--max-ks` (výchozí 15 g) vyřadí recepty
    s drahým materiálem na kus.
 5. **Kontrola.** Projdi `vynechane` v JSON. Recept za quest nebo od vendora, který by cestu výrazně
    zlevnil, zmiň v odpovědi jako možnost s háčkem (level questu, zóna, reputace). Skript ho

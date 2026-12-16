@@ -150,7 +150,8 @@ def main():
         kandidati.append({"id": rid, "recept": jmeno, "uci": uci, "barvy": barvy, "sur": sur, "odkud": odkud,
                           "plan_g": plan_g, "naklad": naklad, "hotovost": hotovost, "prodej": p * ks_vyrobek, "kam": kam,
                           "vyrobek": vyrobek[0], "ks_vyrobek": ks_vyrobek, "prodej_den": vc.get("prodej_den"),
-                          "low30d": vc.get("low30d"), "vendor": vc.get("vendor_sell") or 0})
+                          "low30d": vc.get("low30d"), "vendor": vc.get("vendor_sell") or 0,
+                          "median7d": vc.get("median7d")})
 
     def cesta_dp():
         INF = float("inf")
@@ -243,7 +244,8 @@ def main():
                       "plan_g": round(c["plan_g"], 2), "ks": ks, "naklad_ks": round(c["naklad"], 2),
                       "prodej_ks": round(c["prodej_plny"], 2), "kam": c["kam"],
                       "cisty_ks": round(c["prodej_plny"] - c["naklad"], 2), "celkem": round(-cisty, 1),
-                      "prodej_den": c["prodej_den"], "suroviny": [[cena(i)["name"], nn] for i, nn in c["sur"]]})
+                      "prodej_den": c["prodej_den"], "median7d": c["median7d"],
+                      "hotovost_ks": round(c["hotovost"], 2), "suroviny": [[cena(i)["name"], nn] for i, nn in c["sur"]]})
 
     casy = sorted(c["cas"] for c in ceny.values() if c.get("cas"))
     out = {"postava": o.postava, "profese": o.profese, "spec": ch["spec"], "od": od, "do": o.do,

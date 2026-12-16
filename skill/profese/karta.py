@@ -21,9 +21,12 @@ h1{font-size:19px;font-weight:600;margin:0}.sub{font-size:13px;color:#5f5e5a;mar
 .m{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .m div{background:#f1efe8;border-radius:8px;padding:9px 12px}.m p{margin:0;font-size:12px;color:#5f5e5a}
 .m b{display:block;font-size:22px;font-weight:600;color:#2c2c2a}.plus{color:#3b6d11!important}.minus{color:#a32d2d!important}
-.bar{display:flex;height:24px;border-radius:8px;overflow:hidden;font-size:11px}
-.bar div{display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 4px}
+.bar{position:relative;height:24px;border-radius:8px;overflow:hidden;font-size:11px}
+.bar div{position:absolute;top:0;height:24px;line-height:24px;box-sizing:border-box;padding:0 4px;text-align:center;
+overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .osa{position:relative;height:16px;font-size:11px;color:#888780;margin:3px 0 10px}.osa span{position:absolute;transform:translateX(-50%)}
+.osa span:first-child{transform:none}.osa span:last-child{transform:translateX(-100%)}
+.sm{display:block;font-size:11px;color:#888780}
 table{width:100%;font-size:13px;border-collapse:collapse}th{font-weight:400;color:#5f5e5a;text-align:left;padding:4px 0}
 td{border-top:1px solid #e6e4dc;padding:6px 0;vertical-align:top}.r{text-align:right}.z{color:#5f5e5a;font-size:12px}
 .ok{color:#3b6d11}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px;font-size:13px}
@@ -36,6 +39,10 @@ def g(x, znam=True):
     s = f"{x:+.1f}" if znam else f"{x:.1f}"
     s = s.replace(".0", "") if abs(x) >= 10 else s
     return s.replace("-", "−").replace(".", ",") + " g"
+
+
+def cislo(x):
+    return "–" if x is None else f"{x:.2f}".replace(".", ",")
 
 
 def jmeno(slug):
@@ -60,9 +67,9 @@ def karta(c):
     vlastni = c["varianta"] != "vše z aukce"
     cls = lambda x: "plus" if x > 0 else "minus"
     if vlastni:
-        metriky = [("V hotovosti", g(c["hotovost"]), cls(c["hotovost"])),
-                   ("Profese přidá k surovinám", g(c["cisty"]), cls(c["cisty"])),
-                   ("Kusů celkem", f"~{c['kusu']}", "")]
+        metriky = [("V hotovosti po prodeji", g(c["hotovost"]), cls(c["hotovost"])),
+                   ("Z toho vlastní suroviny", g(c["vlastni_hodnota"], False), ""),
+                   (f"{e(c['profese'])} přidá navíc", g(c["cisty"]), cls(c["cisty"]))]
     else:
         metriky = [("Čistě po prodeji", g(c["cisty"]), cls(c["cisty"])),
                    ("Projde rukama", g(c["obrat"], False), ""), ("Kusů celkem", f"~{c['kusu']}", "")]
@@ -70,18 +77,21 @@ def karta(c):
     bar, osa = [], {c["od"]: 0}
     for i, k in enumerate(c["kroky"]):
         bg, fg = BARVY[i % len(BARVY)]
-        sirka = k["do"] - k["od"]
-        popis = e(k["recept"]) if sirka / rozsah > 0.12 else ""
-        bar.append(f'<div style="flex:{sirka};background:{bg};color:{fg}">{popis}</div>')
+        x, w = (k["od"] - c["od"]) / rozsah * 100, (k["do"] - k["od"]) / rozsah * 100
+        popis = e(k["recept"]) if w > 9 else ""
+        bar.append(f'<div style="left:{x:.3f}%;width:{w:.3f}%;background:{bg};color:{fg}" title="{e(k["recept"])}">{popis}</div>')
         osa[k["do"]] = (k["do"] - c["od"]) / rozsah * 100
     radky = []
     for i, k in enumerate(c["kroky"]):
         bg, _ = BARVY[i % len(BARVY)]
         zdroj = '<span class="ok">✓ zná</span>' if k["odkud"] == "zná" else \
             f'<span class="z">{e(k["odkud"])}{" " + g(k["plan_g"], False) if k["plan_g"] else ""}</span>'
+        med = f'<span class="sm">medián 7 d {cislo(k["median7d"])}</span>' if k.get("median7d") and k["kam"] == "aukce" else \
+            f'<span class="sm">{e(k["kam"])}</span>'
         radky.append(f'<tr><td><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:{bg};'
-                     f'margin-right:6px"></span>{k["od"]}–{k["do"]}</td><td>{e(k["recept"])} {zdroj}</td>'
-                     f'<td class="r">{k["ks"]}</td><td class="r {cls(k["cisty_ks"])}">{g(k["cisty_ks"])[:-2]}</td>'
+                     f'margin-right:6px"></span>{k["od"]}–{k["do"]}</td><td>{e(k["recept"])}<span class="sm">{zdroj}</span></td>'
+                     f'<td class="r">{k["ks"]}</td><td class="r">{cislo(k["naklad_ks"])}</td>'
+                     f'<td class="r">{cislo(k["prodej_ks"])}{med}</td>'
                      f'<td class="r {cls(k["celkem"])}">{g(k["celkem"])}</td></tr>')
     koupit = [n for n in c["nakup"] if not n[3]][:5]
     nakup = "<br>".join(f"{q:,} {e(n)}".replace(",", " ") for n, q, *_ in koupit)
@@ -101,12 +111,12 @@ def karta(c):
 <span class="tag">{e(stitek)}</span></div>
 <div class="m">{"".join(f'<div><p>{a}</p><b class="{k}">{b}</b></div>' for a, b, k in metriky)}</div>
 <div class="bar">{"".join(bar)}</div>
-<div class="osa">{"".join(f'<span style="left:{min(max(x, 2), 98)}%">{s}</span>' for s, x in osa.items())}</div>
-<table><tr><th style="width:15%">Skill</th><th>Recept</th><th class="r" style="width:10%">Kusů</th>
-<th class="r" style="width:14%">Čistě/ks</th><th class="r" style="width:15%">Krok</th></tr>{"".join(radky)}</table>
+<div class="osa">{"".join(f'<span style="left:{x:.3f}%">{s}</span>' for s, x in osa.items())}</div>
+<table><tr><th style="width:14%">Skill</th><th>Recept</th><th class="r" style="width:8%">Kusů</th>
+<th class="r" style="width:13%">Materiál/ks</th><th class="r" style="width:17%">Prodej/ks</th><th class="r" style="width:13%">Krok</th></tr>{"".join(radky)}</table>
 <div class="cols"><div><h2>Nakoupit</h2><p>{nakup}</p></div><div><h2>Na čem to stojí</h2><p>{rizika}</p></div></div>
-<p class="f">Prodej = 95 % nejnižší z ceny teď, mediánu 7 a 30 dní, nejméně vendor; na aukci nejvýš 2× denní prodej,
-zbytek vendor. Kusy jsou průměr (žlutý a zelený recept dá bod jen s pravděpodobností). Zdroje: Blizzard API, Wowhead Forever, wow.gg.</p>
+<p class="f">Ceny v goldech. Prodej/ks = 95 % nejnižší z ceny teď, mediánu 7 a 30 dní, nejméně vendor; na aukci
+nejvýš 2× denní prodej, zbytek vendor.{" Vlastní suroviny jsou v materiálu oceněné cenou na aukci." if vlastni else ""} Kusy jsou průměr (žlutý a zelený recept dá bod jen s pravděpodobností). Zdroje: Blizzard API, Wowhead Forever, wow.gg.</p>
 </div></body></html>"""
 
 
