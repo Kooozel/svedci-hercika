@@ -10,7 +10,7 @@ import argparse, datetime, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import aukce  # noqa: E402
+import aukce, opravy  # noqa: E402
 from cesta import postava, prodejni, nakupni, vyrobci, ocen_mezivyrobky, ZDROJ, AH_PODIL  # noqa: E402
 
 ODBYT_MAX = 20       # kusů denně, víc jeden hráč rozumně nevyrobí ani neprodá
@@ -41,6 +41,9 @@ def main():
     ch = postava(o.postava, o.profese)
     skill = o.skill or ch["skill"]
     zna = set(ch["zna"])
+    data["recipes"], zmeny = opravy.oprav(data["recipes"], o.profese, zna, skill)
+    for z in zmeny:
+        print("Oprava podle hry:", z, file=sys.stderr)
 
     recepty = [r for r in data["recipes"] if r[2] <= skill and r[5] and not (r[9] and r[9] != ch["spec"])]
     ids = set()

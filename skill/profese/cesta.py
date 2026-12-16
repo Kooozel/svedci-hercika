@@ -14,7 +14,7 @@ import argparse, datetime, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-import aukce  # noqa: E402
+import aukce, opravy  # noqa: E402
 
 AH_PODIL = 0.95      # aukce si bere 5 %
 DNY_PRODEJE = 2      # na aukci počítáme nejvýš 2× denní prodej, zbytek vendor
@@ -129,6 +129,9 @@ def main():
     ch = postava(o.postava, o.profese)
     od = o.od or ch["skill"]
     zna = set(ch["zna"])
+    data["recipes"], zmeny = opravy.oprav(data["recipes"], o.profese, zna, od)
+    for z in zmeny:
+        print("Oprava podle hry:", z, file=sys.stderr)
 
     ids = set()
     for r in data["recipes"]:

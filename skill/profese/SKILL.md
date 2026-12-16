@@ -66,6 +66,10 @@ výsledek patří do scratchpadu, nikdy do repa.
   podle toho, co je nejlevnější.
 - **Zisk za den** = zisk za kus × odbyt; odbyt je nejvýš 20 kusů denně a nejvýš čtvrtina denních
   prodejů trhu, u receptů s cooldownem podle cooldownu.
+- **Prahy z Wowheadu opravuje hra** (`opravy.py`). Známý recept má práh učení nejvýš aktuální
+  skill. Barvy, které Kozel nebo parta vidí ve hře (screen knihy receptů), zapiš do
+  `recepty/pozorovani.json` (recept, skill, barva); prahy se posunou co nejméně, aby seděly.
+  Wowhead se mýlí hlavně u receptů z questů (barvy začínají nulou).
 - **Kusy na bod**: oranžový recept dá bod vždy, žlutý a zelený s pravděpodobností
   (šedá − skill) / (šedá − žlutá). Kusy na kartě jsou průměr. Každý kus navíc stojí `--cas`.
 - **Recept je ve hře**, když ho postava zná, učí ho trenér, nebo je jeho plán na aukci. Recepty
