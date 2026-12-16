@@ -19,6 +19,8 @@ import aukce  # noqa: E402
 AH_PODIL = 0.95      # aukce si bere 5 %
 DNY_PRODEJE = 2      # na aukci počítáme nejvýš 2× denní prodej, zbytek vendor
 PREPNUTI = 1.0       # malá penalizace za změnu receptu, ať cesta neskáče po bodech
+CAS = 0.3            # výchozí cena času za jeden craft v g; nula = nejlevnější cesta bez ohledu na kusy
+ROZDIL_G = 3         # nejlevnější cestu ukážeme vedle, když je levnější aspoň o tolik
 VAROVANI_G = 10      # pád ceny na 30denní minimum hlásíme, když by krok zdražil aspoň o tolik
 ZDROJ = {1: "craft", 2: "drop", 4: "quest", 5: "vendor", 6: "trenér", 16: "rybaření"}
 
@@ -111,6 +113,7 @@ def main():
     a.add_argument("--vlastni", default="")
     a.add_argument("--trh", default="normal.horde.eu")
     a.add_argument("--max-ks", type=float, default=15.0, help="nejvyšší náklad na kus v g (kapitál)")
+    a.add_argument("--cas", type=float, default=CAS, help="cena času za jeden craft v g (0 = nejlevnější cesta)")
     a.add_argument("--out", default="cesta.json")
     o = a.parse_args()
     vlastni = {int(x) for x in o.vlastni.split(",") if x}
@@ -186,7 +189,7 @@ def main():
                           "low30d": vc.get("low30d"), "vendor": vc.get("vendor_sell") or 0,
                           "median7d": vc.get("median7d")})
 
-    def cesta_dp():
+    def cesta_dp(cas):
         INF = float("inf")
         n = len(kandidati)
         best = [INF] * n
@@ -198,7 +201,7 @@ def main():
                 ch_ = sance(c["barvy"], c["uci"], s)
                 if ch_ <= 0:
                     continue
-                krok = (c["naklad"] - c["prodej"]) / ch_
+                krok = (c["naklad"] - c["prodej"] + cas) / ch_
                 if s == od:
                     new[k], back[k] = c["plan_g"] + krok, None
                     continue
@@ -232,23 +235,53 @@ def main():
 
     # DP po bodech skillu (stav = recept aktuálního bodu). Kapacitu trhu DP nezná, proto se
     # prodejní cena receptů, které by trh nespolkl, smíchá s vendorem a počítá se znovu.
+    # Cena času (cas za craft) odradí od krmení žlutými a zelenými recepty kvůli pár goldům.
     for c in kandidati:
         c["prodej_plny"] = c["prodej"]
-    for _ in range(6):
-        useky = cesta_dp()
-        zmena = False
+
+    def vyber(cas):
+        for c in kandidati:
+            c["prodej"] = c["prodej_plny"]
+        for _ in range(6):
+            useky = cesta_dp(cas)
+            zmena = False
+            for u in useky:
+                c = kandidati[u["k"]]
+                if c["kam"] != "aukce":
+                    continue
+                kusy = u["ks"] * c["ks_vyrobek"]
+                cap = DNY_PRODEJE * (c["prodej_den"] or 0)
+                if kusy > cap:
+                    mix = (cap * c["prodej_plny"] / c["ks_vyrobek"] + (kusy - cap) * c["vendor"]) / kusy * c["ks_vyrobek"]
+                    if abs(mix - c["prodej"]) > 0.01:
+                        c["prodej"], zmena = mix, True
+            if not zmena:
+                break
+        return useky
+
+    def bilance(useky):
+        """(čistě v g, kusů) pro cestu, stejně jako tabulka níž."""
+        cisty = kusu = 0
         for u in useky:
             c = kandidati[u["k"]]
-            if c["kam"] != "aukce":
-                continue
-            kusy = u["ks"] * c["ks_vyrobek"]
-            cap = DNY_PRODEJE * (c["prodej_den"] or 0)
-            if kusy > cap:
-                mix = (cap * c["prodej_plny"] / c["ks_vyrobek"] + (kusy - cap) * c["vendor"]) / kusy * c["ks_vyrobek"]
-                if abs(mix - c["prodej"]) > 0.01:
-                    c["prodej"], zmena = mix, True
-        if not zmena:
-            break
+            ks = round(u["ks"])
+            kusy = ks * c["ks_vyrobek"]
+            na_ah = min(kusy, DNY_PRODEJE * (c["prodej_den"] or 0)) if c["kam"] == "aukce" else kusy
+            trzba = na_ah * c["prodej_plny"] / c["ks_vyrobek"] + (kusy - na_ah) * c["vendor"]
+            cisty += trzba - c["naklad"] * ks - c["plan_g"]
+            kusu += ks
+        return cisty, kusu
+
+    nejlevnejsi = None
+    if o.cas > 0:
+        levna = vyber(0)
+        n_cisty, n_kusu = bilance(levna)
+    useky = vyber(o.cas)
+    if o.cas > 0:
+        cisty_, kusu_ = bilance(useky)
+        if n_cisty - cisty_ >= ROZDIL_G:
+            nejlevnejsi = {"cisty": round(n_cisty, 1), "kusu": n_kusu,
+                           "recepty": [kandidati[u["k"]]["recept"] for u in levna]}
     nakup, celkem, obrat, varovani = {}, 0.0, 0.0, []
     v_hotovosti = kapital = 0.0
     kroky = []
@@ -288,6 +321,7 @@ def main():
            "vlastni": [cena(i)["name"] for i in vlastni if cena(i)],
            "cisty": round(-celkem, 1), "hotovost": round(v_hotovosti, 1),
            "vlastni_hodnota": round(sum(q * prodejni(cena(i))[0] for i, q in nakup.items() if i in vlastni), 1), "obrat": round(obrat, 0), "kapital": round(kapital, 0), "kusu": sum(x["ks"] for x in kroky),
+           "cas": o.cas, "nejlevnejsi": nejlevnejsi,
            "kroky": kroky, "varovani": varovani,
            "nakup": sorted(([cena(i)["name"] + (" (vyrobit)" if nakupni(cena(i), vlastni, True) == cena(i).get("craft_hot") else ""), q, round(q * (nakupni(cena(i), vlastni, True) or 0), 1), i in vlastni, i]
                             for i, q in nakup.items()), key=lambda x: -x[2] - x[1] / 1e6),
@@ -304,6 +338,9 @@ def main():
         zdroj = x["odkud"] + (f" {x['plan_g']:.2f} g" if x["plan_g"] else "")
         print(f"| {x['od']}–{x['do']} | {x['recept']} ({zdroj}) | {x['naklad_ks']:.2f} | {x['prodej_ks']:.2f} {x['kam']}"
               f" | {x['cisty_ks']:+.2f} | {x['ks']} | {x['celkem']:+.1f} |")
+    if nejlevnejsi:
+        print(f"Nejlevnější cesta (bez ceny času): čistě {nejlevnejsi['cisty']:+.1f} g, {nejlevnejsi['kusu']} kusů: "
+              + " → ".join(nejlevnejsi["recepty"]))
     for v in varovani:
         print("POZOR:", v)
     if cizi_spec:

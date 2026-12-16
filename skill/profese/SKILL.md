@@ -38,7 +38,9 @@ výsledek patří do scratchpadu, nikdy do repa.
    variantu s `--vlastni <id,id>` (id najdeš v `nakup` v `cesta-a.json`) do `cesta-b.json`.
    Vlastní suroviny se v cestě oceňují tím, co by vynesly na aukci. Karta pak rozloží hotovost
    na hodnotu vlastních surovin a to, co profese přidá navíc. `--max-ks` (výchozí 15 g) vyřadí recepty
-   s drahým materiálem na kus.
+   s drahým materiálem na kus. `--cas` (výchozí 0,3 g) je cena času za jeden craft: cesta pak
+   nekrmí žluté a zelené recepty kvůli pár goldům. Když je nejlevnější cesta (`--cas 0`) levnější
+   aspoň o 3 g, karta ji ukáže pod tabulkou i s počtem kusů; Kozel si vybere.
    Pro **zisk** místo toho `python3 zisk.py --postava <slug> --profese <Profese> [--skill N] --out zisk.json`.
    Řadí podle zisku za den; vendor recepty jsou v tabulce s hvězdičkou, protože zóna ani reputace
    nejsou v datech. Cooldowny zná jen ze seznamu `COOLDOWN_DNI` v `zisk.py`; nový zapiš tam.
@@ -65,7 +67,7 @@ výsledek patří do scratchpadu, nikdy do repa.
 - **Zisk za den** = zisk za kus × odbyt; odbyt je nejvýš 20 kusů denně a nejvýš čtvrtina denních
   prodejů trhu, u receptů s cooldownem podle cooldownu.
 - **Kusy na bod**: oranžový recept dá bod vždy, žlutý a zelený s pravděpodobností
-  (šedá − skill) / (šedá − žlutá). Kusy na kartě jsou průměr.
+  (šedá − skill) / (šedá − žlutá). Kusy na kartě jsou průměr. Každý kus navíc stojí `--cas`.
 - **Recept je ve hře**, když ho postava zná, učí ho trenér, nebo je jeho plán na aukci. Recepty
   cizí specializace vyřadí `cesta.py` podle `prof_spec`.
 - **Na čem to stojí** hlásí přeplněný trh a kroky, které by při ceně na 30denním minimu zdražily

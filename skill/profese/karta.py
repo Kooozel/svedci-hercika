@@ -32,6 +32,7 @@ td{border-top:1px solid #e6e4dc;padding:6px 0;vertical-align:top}.r{text-align:r
 .ok{color:#3b6d11}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px;font-size:13px}
 .cols h2{font-size:13px;font-weight:600;margin:0 0 4px}.cols p{margin:0;color:#5f5e5a;line-height:1.55}
 .f{margin:14px 0 0;font-size:11px;color:#888780}
+.alt{margin:8px 0 0;font-size:12px;color:#5f5e5a;background:#f1efe8;border-radius:8px;padding:7px 12px}
 """
 
 
@@ -105,6 +106,9 @@ def karta(c):
     vaha = lambda v: -int(re.search(r"o (\d+) g$", v).group(1)) if re.search(r"o (\d+) g$", v) else -10**6
     rizika = "<br>".join(e(v) for v in sorted(c["varovani"], key=vaha)[:3]) or "nic zvláštního"
     stitek = f"vlastní: {', '.join(c['vlastni'])}" if vlastni else "varianta: vše z aukce"
+    n = c.get("nejlevnejsi")
+    alt = (f'<p class="alt">Nejlevnější cesta: {g(n["cisty"])}, ale ~{n["kusu"]} kusů '
+           f'({" → ".join(e(r) for r in n["recepty"])}).</p>') if n else ""
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="k">
 <div class="top"><div><h1>{e(jmeno(c["postava"]))} · {e(c["profese"])} {c["od"]} → {c["do"]}</h1>
 <p class="sub">{e(c["spec"] or "bez specializace")} · ceny {trh}, {datum(c["ceny_k"])}</p></div>
@@ -114,9 +118,9 @@ def karta(c):
 <div class="osa">{"".join(f'<span style="left:{x:.3f}%">{s}</span>' for s, x in osa.items())}</div>
 <table><tr><th style="width:14%">Skill</th><th>Recept</th><th class="r" style="width:8%">Kusů</th>
 <th class="r" style="width:13%">Materiál/ks</th><th class="r" style="width:17%">Prodej/ks</th><th class="r" style="width:13%">Krok</th></tr>{"".join(radky)}</table>
-<div class="cols"><div><h2>Nakoupit</h2><p>{nakup}</p></div><div><h2>Na čem to stojí</h2><p>{rizika}</p></div></div>
+{alt}<div class="cols"><div><h2>Nakoupit</h2><p>{nakup}</p></div><div><h2>Na čem to stojí</h2><p>{rizika}</p></div></div>
 <p class="f">Ceny v goldech. Prodej/ks = 95 % nejnižší z ceny teď, mediánu 7 a 30 dní, nejméně vendor; na aukci
-nejvýš 2× denní prodej, zbytek vendor.{"" if vlastni else " Zlata najednou = nákup na nejdražší krok, když se každý krok před dalším prodá."}{" Vlastní suroviny jsou v materiálu oceněné cenou na aukci." if vlastni else ""} Kusy jsou průměr (žlutý a zelený recept dá bod jen s pravděpodobností). Zdroje: Blizzard API, Wowhead Forever, wow.gg.</p>
+nejvýš 2× denní prodej, zbytek vendor.{"" if vlastni else " Zlata najednou = nákup na nejdražší krok, když se každý krok před dalším prodá."}{" Vlastní suroviny jsou v materiálu oceněné cenou na aukci." if vlastni else ""} Kusy jsou průměr (žlutý a zelený recept dá bod jen s pravděpodobností).{f" Cesta počítá čas: každý kus navíc jako {cislo(c['cas'])} g." if c.get("cas") else ""} Zdroje: Blizzard API, Wowhead Forever, wow.gg.</p>
 </div></body></html>"""
 
 
