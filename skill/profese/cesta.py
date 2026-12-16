@@ -217,7 +217,7 @@ def main():
         if not zmena:
             break
     nakup, celkem, obrat, varovani = {}, 0.0, 0.0, []
-    v_hotovosti = 0.0
+    v_hotovosti = kapital = 0.0
     kroky = []
     for u in useky:
         c = kandidati[u["k"]]
@@ -230,6 +230,7 @@ def main():
         celkem += cisty
         v_hotovosti += trzba - c["hotovost"] * ks - c["plan_g"]
         obrat += c["hotovost"] * ks + c["plan_g"]
+        kapital = max(kapital, c["hotovost"] * ks + c["plan_g"])  # po krocích: koupit, vyrobit, prodat
         for i, nn in c["sur"]:
             nakup[i] = nakup.get(i, 0) + nn * ks
         if c["kam"] == "aukce" and kusy > trh_max + 1:
@@ -253,7 +254,7 @@ def main():
            "varianta": "vlastní suroviny" if vlastni else "vše z aukce",
            "vlastni": [cena(i)["name"] for i in vlastni if cena(i)],
            "cisty": round(-celkem, 1), "hotovost": round(v_hotovosti, 1),
-           "vlastni_hodnota": round(sum(q * prodejni(cena(i))[0] for i, q in nakup.items() if i in vlastni), 1), "obrat": round(obrat, 0), "kusu": sum(x["ks"] for x in kroky),
+           "vlastni_hodnota": round(sum(q * prodejni(cena(i))[0] for i, q in nakup.items() if i in vlastni), 1), "obrat": round(obrat, 0), "kapital": round(kapital, 0), "kusu": sum(x["ks"] for x in kroky),
            "kroky": kroky, "varovani": varovani,
            "nakup": sorted(([cena(i)["name"], q, round(q * (nakupni(cena(i), vlastni, True) or 0), 1), i in vlastni, i]
                             for i, q in nakup.items()), key=lambda x: -x[2] - x[1] / 1e6),
@@ -261,7 +262,7 @@ def main():
     json.dump(out, open(o.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     print(f"{o.postava} · {o.profese} {od}→{o.do} · {out['varianta']} · čistě {out['cisty']:+.1f} g · "
-          f"projde rukama {out['obrat']:.0f} g · ceny {out['ceny_k']}")
+          f"zlata najednou {out['kapital']:.0f} g · ceny {out['ceny_k']}")
     if vlastni:
         print(f"V hotovosti {out['hotovost']:+.1f} g; vlastní suroviny by na aukci vynesly {out['vlastni_hodnota']:.0f} g, "
               f"takže profese přidá {out['cisty']:+.1f} g proti prodeji surovin.")

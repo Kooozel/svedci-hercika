@@ -72,7 +72,7 @@ def karta(c):
                    (f"{e(c['profese'])} přidá navíc", g(c["cisty"]), cls(c["cisty"]))]
     else:
         metriky = [("Čistě po prodeji", g(c["cisty"]), cls(c["cisty"])),
-                   ("Projde rukama", g(c["obrat"], False), ""), ("Kusů celkem", f"~{c['kusu']}", "")]
+                   ("Zlata potřeba najednou", g(c["kapital"], False), ""), ("Kusů celkem", f"~{c['kusu']}", "")]
     rozsah = c["do"] - c["od"]
     bar, osa = [], {c["od"]: 0}
     for i, k in enumerate(c["kroky"]):
@@ -116,7 +116,7 @@ def karta(c):
 <th class="r" style="width:13%">Materiál/ks</th><th class="r" style="width:17%">Prodej/ks</th><th class="r" style="width:13%">Krok</th></tr>{"".join(radky)}</table>
 <div class="cols"><div><h2>Nakoupit</h2><p>{nakup}</p></div><div><h2>Na čem to stojí</h2><p>{rizika}</p></div></div>
 <p class="f">Ceny v goldech. Prodej/ks = 95 % nejnižší z ceny teď, mediánu 7 a 30 dní, nejméně vendor; na aukci
-nejvýš 2× denní prodej, zbytek vendor.{" Vlastní suroviny jsou v materiálu oceněné cenou na aukci." if vlastni else ""} Kusy jsou průměr (žlutý a zelený recept dá bod jen s pravděpodobností). Zdroje: Blizzard API, Wowhead Forever, wow.gg.</p>
+nejvýš 2× denní prodej, zbytek vendor.{"" if vlastni else " Zlata najednou = nákup na nejdražší krok, když se každý krok před dalším prodá."}{" Vlastní suroviny jsou v materiálu oceněné cenou na aukci." if vlastni else ""} Kusy jsou průměr (žlutý a zelený recept dá bod jen s pravděpodobností). Zdroje: Blizzard API, Wowhead Forever, wow.gg.</p>
 </div></body></html>"""
 
 
