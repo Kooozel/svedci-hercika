@@ -31,6 +31,10 @@
       {"emoji": "🛌", "title": "Rested XP", "detail": "Prý končí. Rested XP mu mezitím naskakuje, ať je návrat levnější."},
       {"emoji": "🏠", "title": "Hearthstone do reálu", "detail": "Bindnul se v reálném světě. Zatím."},
       {"emoji": "🚬", "title": "Jen na cigáro", "detail": "Odešel na levelu 37, že se hned vrátí."}
+    ], "back": [
+      {"emoji": "🧳", "title": "Zpátky z cigára", "detail": "Říkal, že se hned vrátí. Vrátil se."},
+      {"emoji": "🧟", "title": "Vstal z mrtvých", "detail": "Prý skončil. Azeroth ho nepustil."},
+      {"emoji": "🏡", "title": "Hearthstone zpátky", "detail": "Bindnul se zase do Azerothu."}
     ]}
   }
 }

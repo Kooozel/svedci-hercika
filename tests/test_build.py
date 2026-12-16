@@ -166,6 +166,16 @@ class Titles(unittest.TestCase):
         self.assertEqual(build.fixed_titles(party, [member("a2", level=38, xp=500)], TODAY), {})
         self.assertEqual(build.fixed_titles({}, chars, TODAY), {})
 
+    def test_fixed_title_back_once_after_xp(self):
+        party = {"fixed_titles": {"a": {"level": 37, "xp": 500, "titles": [{"title": "Spí"}],
+                                        "back": [{"title": "Je zpátky"}]}}}
+        frozen, played = member("a", level=37, xp=500), member("a", level=37, xp=900)
+        # den, kdy nabral XP: titul za návrat
+        got = build.fixed_titles(party, [played], TODAY, base=base([frozen]))
+        self.assertEqual(got["a"]["title"], "Je zpátky")
+        # další den už nic, normální tituly
+        self.assertEqual(build.fixed_titles(party, [member("a", level=37, xp=950)], TODAY, base=base([played])), {})
+
     def test_counter_milestone_keeps_delta(self):
         old, now = member("a", stats={"Quests completed": 480}), member("a", stats={"Quests completed": 511})
         html = build.evening_box([now], base([old]), {"a": {"emoji": "🎉", "title": "T", "detail": ""}},
