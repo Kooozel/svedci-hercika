@@ -1,0 +1,59 @@
+---
+name: profese
+description: Spočítá nejlevnější cestu levelování profese ve WoW Forever pro postavu party, i s prodejem výrobků na aukci, a udělá z ní kartu PNG ke sdílení. Použij, když se má levelovat profese („BS z 236 na 300“, „kolik stojí tailoring na 300“, „jak dotáhnout profesi“) nebo porovnat cestu s vlastními surovinami a nákupem.
+---
+
+# Levelování profese
+
+Skripty leží ve složce tohoto skillu. Výsledkem je **karta** (PNG s cestou, kterou Kozel pošle partě) a krátká odpověď v chatu. Čísla
+počítají skripty v této složce, ne ruka, aby každý běh počítal stejně. Ceny rychle stárnou, proto
+výsledek patří do scratchpadu, nikdy do repa.
+
+## Kroky
+
+1. **Zadání.** Postava (slug z `party.json`), profese, cíl skillu (výchozí 300). Skill a známé recepty
+   přijdou z Blizzard API, které se mění až po odhlášení postavy. Číslo z API uveď a nech Kozla ho
+   opravit, když postava právě hraje. Když jde o „co se vyplatí vyrábět na zisk“, a ne o levelování,
+   řekni to a ceny výrobků porovnej přes `aukce.py`. Tenhle postup je pro cestu skillu.
+2. **Specializace.** Čti `prof_spec` v `party.json` (např. Johnie: Armorsmith). U profese se
+   specializacemi (Blacksmithing, Leatherworking, Engineering), kde zápis chybí, se jednou zeptej
+   a odpověď tam zapiš.
+3. **Recepty z Wowheadu.** Otevři ve vestavěném prohlížeči `https://www.wowhead.com/forever/skill=<id>`
+   (Alchemy 171, Blacksmithing 164, Enchanting 333, Engineering 202, Leatherworking 165,
+   Tailoring 197, Cooking 185, First Aid 129). Spusť obsah `wowhead.js` přes `javascript_tool`
+   a v prvním řádku nastav `OD`, `DO` a `SPEC`. Vrácený řetězec ulož beze změny do
+   `<scratchpad>/recepty.json`. Wowhead blokuje stahování mimo prohlížeč, proto jde jen tudy.
+4. **Výpočet.** Klíče API načti jen ve vnořeném shellu, soubor nečti:
+   ```bash
+   (set -a; . ~/.config/bnet/credentials.env; set +a; PROFESE_CACHE=<scratchpad>/cache \
+    python3 cesta.py --recepty recepty.json --postava <slug> --profese <Profese> [--od N] --out cesta-a.json)
+   ```
+   Když má postava sběrnou profesi na hlavní suroviny (Mining, Herbalism, Skinning), spusť druhou
+   variantu s `--vlastni <id,id>` (id najdeš v `nakup` v `cesta-a.json`) do `cesta-b.json`.
+   Vlastní suroviny se v cestě oceňují tím, co by vynesly na aukci. Karta tak ukáže, kolik přidá
+   profese oproti prodeji surovin, a zvlášť hotovost. `--max-ks` (výchozí 15 g) vyřadí recepty
+   s drahým materiálem na kus.
+5. **Kontrola.** Projdi `vynechane` v JSON. Recept za quest nebo od vendora, který by cestu výrazně
+   zlevnil, zmiň v odpovědi jako možnost s háčkem (level questu, zóna, reputace). Skript ho
+   nepočítá, protože cenu ani dostupnost nezná. Cesta je hotová, když má každý bod od `od` do `do`
+   recept a Kozel ví, které plány koupit.
+6. **Karta.** `uv run --with pillow python3 karta.py cesta-a.json <scratchpad>/karta-a.png`
+   (a totéž pro variantu B). Kartu pošli přes `SendUserFile` a podívej se na ni (`Read`), jestli
+   je celá. Variantu B posílej, jen když se od A liší o víc než ~20 g nebo jinými recepty.
+7. **Odpověď v chatu.** Nejdřív verdikt jednou větou (čistě, varianta, datum cen). Pak text ke
+   zkopírování partě (3–4 řádky: cesta po receptech, čistě, co nakoupit) a nakonec, co skript
+   neví: vynechané quest a vendor recepty, odhadované prodeje za den a zda je plán na aukci
+   opravdu k mání.
+
+## Jak skripty počítají
+
+- **Prodej** = 95 % nejnižší z aktuální ceny, mediánu 7 dní a mediánu 30 dní, nejméně cena
+  u vendora. Na aukci se počítá nejvýš 2× denní prodej, zbytek jde vendorovi; cesta s tím počítá
+  už při výběru receptu.
+- **Nákup** = aktuální medián nabídky, nebo cena u vendora, je-li nižší.
+- **Kusy na bod**: oranžový recept dá bod vždy, žlutý a zelený s pravděpodobností
+  (šedá − skill) / (šedá − žlutá). Kusy na kartě jsou průměr.
+- **Recept je ve hře**, když ho postava zná, učí ho trenér, nebo je jeho plán na aukci. Recepty
+  cizí specializace vyřadí už `wowhead.js`.
+- **Na čem to stojí** hlásí přeplněný trh a kroky, které by při ceně na 30denním minimu zdražily
+  aspoň o 10 g.

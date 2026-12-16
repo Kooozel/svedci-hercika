@@ -26,6 +26,9 @@
     "kozel-mourningale": "heal",
     "cildac-velky": "dps"
   },
+  "prof_spec": {
+    "johnie-rotking": "Armorsmith"
+  },
   "fixed_titles": {
     "zrza-jegod": {"level": 37, "xp": 22207, "titles": [
       {"emoji": "🛌", "title": "Rested XP", "detail": "Prý končí. Rested XP mu mezitím naskakuje, ať je návrat levnější."},

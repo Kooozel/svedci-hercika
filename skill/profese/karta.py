@@ -1,0 +1,139 @@
+"""Karta cesty profese jako PNG pro sdílení.
+
+uv run --with pillow python3 karta.py cesta.json karta.png
+Vstup je výstup cesta.py. HTML vyfotí headless Chrome, Pillow ořízne prázdný okraj.
+"""
+import html, json, os, re, subprocess, sys, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+BARVY = [("#B5D4F4", "#0C447C"), ("#9FE1CB", "#085041"), ("#F5C4B3", "#712B13"), ("#CECBF6", "#3C3489"),
+         ("#FAC775", "#633806"), ("#F4C0D1", "#72243E"), ("#C0DD97", "#27500A")]
+TRH = {"normal": "Normal", "pvp": "PvP", "rp": "RP", "hardcore": "Hardcore"}
+MESICE = "ledna února března dubna května června července srpna září října listopadu prosince".split()
+
+CSS = """
+body{margin:0;background:#f1efe8;font-family:'Noto Sans','DejaVu Sans',sans-serif;color:#2c2c2a}
+.k{box-sizing:border-box;width:640px;margin:20px;background:#fff;border:1px solid #d3d1c7;border-radius:12px;padding:18px 22px}
+h1{font-size:19px;font-weight:600;margin:0}.sub{font-size:13px;color:#5f5e5a;margin:2px 0 0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.tag{font-size:12px;padding:4px 10px;border-radius:8px;background:#faeeda;color:#633806;white-space:nowrap}
+.m{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.m div{background:#f1efe8;border-radius:8px;padding:9px 12px}.m p{margin:0;font-size:12px;color:#5f5e5a}
+.m b{display:block;font-size:22px;font-weight:600;color:#2c2c2a}.plus{color:#3b6d11!important}.minus{color:#a32d2d!important}
+.bar{display:flex;height:24px;border-radius:8px;overflow:hidden;font-size:11px}
+.bar div{display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 4px}
+.osa{position:relative;height:16px;font-size:11px;color:#888780;margin:3px 0 10px}.osa span{position:absolute;transform:translateX(-50%)}
+table{width:100%;font-size:13px;border-collapse:collapse}th{font-weight:400;color:#5f5e5a;text-align:left;padding:4px 0}
+td{border-top:1px solid #e6e4dc;padding:6px 0;vertical-align:top}.r{text-align:right}.z{color:#5f5e5a;font-size:12px}
+.ok{color:#3b6d11}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px;font-size:13px}
+.cols h2{font-size:13px;font-weight:600;margin:0 0 4px}.cols p{margin:0;color:#5f5e5a;line-height:1.55}
+.f{margin:14px 0 0;font-size:11px;color:#888780}
+"""
+
+
+def g(x, znam=True):
+    s = f"{x:+.1f}" if znam else f"{x:.1f}"
+    s = s.replace(".0", "") if abs(x) >= 10 else s
+    return s.replace("-", "−").replace(".", ",") + " g"
+
+
+def jmeno(slug):
+    party = json.load(open(os.path.join(REPO, "party.json"), encoding="utf-8"))
+    for p in party.get("players") or []:
+        if slug in p.get("chars", []):
+            return p["name"]
+    return slug.split("-")[0].capitalize()
+
+
+def datum(iso):
+    if not iso:
+        return "?"
+    d, t = iso[:10].split("-"), iso[11:16]
+    return f"{int(d[2])}. {MESICE[int(d[1]) - 1]} {t} UTC"
+
+
+def karta(c):
+    e = html.escape
+    rul, frakce, region = (c["trh"].split(".") + ["", "", ""])[:3]
+    trh = f"EU {TRH.get(rul, rul)} {frakce.capitalize()}" if region == "eu" else c["trh"]
+    vlastni = c["varianta"] != "vše z aukce"
+    cls = lambda x: "plus" if x > 0 else "minus"
+    if vlastni:
+        metriky = [("V hotovosti", g(c["hotovost"]), cls(c["hotovost"])),
+                   ("Profese přidá k surovinám", g(c["cisty"]), cls(c["cisty"])),
+                   ("Kusů celkem", f"~{c['kusu']}", "")]
+    else:
+        metriky = [("Čistě po prodeji", g(c["cisty"]), cls(c["cisty"])),
+                   ("Projde rukama", g(c["obrat"], False), ""), ("Kusů celkem", f"~{c['kusu']}", "")]
+    rozsah = c["do"] - c["od"]
+    bar, osa = [], {c["od"]: 0}
+    for i, k in enumerate(c["kroky"]):
+        bg, fg = BARVY[i % len(BARVY)]
+        sirka = k["do"] - k["od"]
+        popis = e(k["recept"]) if sirka / rozsah > 0.12 else ""
+        bar.append(f'<div style="flex:{sirka};background:{bg};color:{fg}">{popis}</div>')
+        osa[k["do"]] = (k["do"] - c["od"]) / rozsah * 100
+    radky = []
+    for i, k in enumerate(c["kroky"]):
+        bg, _ = BARVY[i % len(BARVY)]
+        zdroj = '<span class="ok">✓ zná</span>' if k["odkud"] == "zná" else \
+            f'<span class="z">{e(k["odkud"])}{" " + g(k["plan_g"], False) if k["plan_g"] else ""}</span>'
+        radky.append(f'<tr><td><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:{bg};'
+                     f'margin-right:6px"></span>{k["od"]}–{k["do"]}</td><td>{e(k["recept"])} {zdroj}</td>'
+                     f'<td class="r">{k["ks"]}</td><td class="r {cls(k["cisty_ks"])}">{g(k["cisty_ks"])[:-2]}</td>'
+                     f'<td class="r {cls(k["celkem"])}">{g(k["celkem"])}</td></tr>')
+    koupit = [n for n in c["nakup"] if not n[3]][:5]
+    nakup = "<br>".join(f"{q:,} {e(n)}".replace(",", " ") for n, q, *_ in koupit)
+    plany = sum(k["plan_g"] for k in c["kroky"])
+    if plany:
+        nakup += f"<br>plány a recepty {g(plany, False)}"
+    vytezit = [n for n in c["nakup"] if n[3]]
+    if vytezit:
+        nakup += "<br><b style='font-weight:600;color:#2c2c2a'>Vytěžit</b><br>" + \
+                 "<br>".join(f"{q:,} {e(n)}".replace(",", " ") for n, q, *_ in vytezit)
+    vaha = lambda v: -int(re.search(r"o (\d+) g$", v).group(1)) if re.search(r"o (\d+) g$", v) else -10**6
+    rizika = "<br>".join(e(v) for v in sorted(c["varovani"], key=vaha)[:3]) or "nic zvláštního"
+    stitek = f"vlastní: {', '.join(c['vlastni'])}" if vlastni else "varianta: vše z aukce"
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="k">
+<div class="top"><div><h1>{e(jmeno(c["postava"]))} · {e(c["profese"])} {c["od"]} → {c["do"]}</h1>
+<p class="sub">{e(c["spec"] or "bez specializace")} · ceny {trh}, {datum(c["ceny_k"])}</p></div>
+<span class="tag">{e(stitek)}</span></div>
+<div class="m">{"".join(f'<div><p>{a}</p><b class="{k}">{b}</b></div>' for a, b, k in metriky)}</div>
+<div class="bar">{"".join(bar)}</div>
+<div class="osa">{"".join(f'<span style="left:{min(max(x, 2), 98)}%">{s}</span>' for s, x in osa.items())}</div>
+<table><tr><th style="width:15%">Skill</th><th>Recept</th><th class="r" style="width:10%">Kusů</th>
+<th class="r" style="width:14%">Čistě/ks</th><th class="r" style="width:15%">Krok</th></tr>{"".join(radky)}</table>
+<div class="cols"><div><h2>Nakoupit</h2><p>{nakup}</p></div><div><h2>Na čem to stojí</h2><p>{rizika}</p></div></div>
+<p class="f">Prodej = 95 % nejnižší z ceny teď, mediánu 7 a 30 dní, nejméně vendor; na aukci nejvýš 2× denní prodej,
+zbytek vendor. Kusy jsou průměr (žlutý a zelený recept dá bod jen s pravděpodobností). Zdroje: Blizzard API, Wowhead Forever, wow.gg.</p>
+</div></body></html>"""
+
+
+def main():
+    src, png = sys.argv[1], sys.argv[2]
+    c = json.load(open(src, encoding="utf-8"))
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "karta.html")
+        open(path, "w", encoding="utf-8").write(karta(c))
+        shot = os.path.join(d, "karta.png")
+        subprocess.run(["google-chrome", "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                        "--force-device-scale-factor=2", f"--screenshot={shot}", "--window-size=680,1600",
+                        "file://" + path], check=True, capture_output=True)
+        try:
+            from PIL import Image, ImageChops
+            im = Image.open(shot).convert("RGB")
+            bg = Image.new("RGB", im.size, im.getpixel((0, im.height - 1)))
+            box = ImageChops.difference(im, bg).getbbox()
+            if box:
+                m = 40  # 20 px okraj ve dvojnásobném rozlišení
+                im = im.crop((0, 0, im.width, min(im.height, box[3] + m)))
+            im.save(png)
+        except ImportError:
+            os.replace(shot, png)
+            print("Pillow chybí, karta není oříznutá (spusť přes uv run --with pillow).", file=sys.stderr)
+    print(png)
+
+
+if __name__ == "__main__":
+    main()

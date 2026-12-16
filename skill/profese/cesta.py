@@ -1,0 +1,266 @@
+"""Nejlevnější cesta profese od skillu OD do DO, i s prodejem výrobků.
+
+python3 cesta.py --recepty recepty.json --postava <slug> --profese Blacksmithing
+                 [--od 236] [--do 300] [--vlastni 12359,3860] [--trh normal.horde.eu] [--out cesta.json]
+
+recepty.json je výstup wowhead.js. Skill a známé recepty bere z Blizzard API (proměnné
+BNET_CLIENT_ID a BNET_CLIENT_SECRET), --od přepíše skill z API (API se mění až po odhlášení).
+--vlastni: suroviny, které si postava natěží nebo nasbírá. Cesta je oceňuje tím, co by vynesly
+na aukci (jinak by vybrala co nejvíc craftů); v hotovosti stojí 0.
+Výsledek je JSON pro karta.py a tabulka v markdownu na stdout.
+"""
+import argparse, json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+import aukce  # noqa: E402
+
+AH_PODIL = 0.95      # aukce si bere 5 %
+DNY_PRODEJE = 2      # na aukci počítáme nejvýš 2× denní prodej, zbytek vendor
+PREPNUTI = 1.0       # malá penalizace za změnu receptu, ať cesta neskáče po bodech
+VAROVANI_G = 10      # pád ceny na 30denní minimum hlásíme, když by krok zdražil aspoň o tolik
+ZDROJ = {1: "craft", 2: "drop", 4: "quest", 5: "vendor", 6: "trenér", 16: "rybaření"}
+
+
+def postava(slug, profese):
+    sys.path.insert(0, REPO)
+    import build
+    party = json.load(open(os.path.join(REPO, "party.json"), encoding="utf-8"))
+    t = build.api_token()
+    p = build.api_get(t, party["region"], f"/profile/wow/character/{slug}/professions", "profile")
+    for g in ("primaries", "secondaries"):
+        for pr in p.get(g) or []:
+            if pr["profession"]["name"] == profese:
+                tiers = pr.get("tiers") or []
+                return {"skill": max(x["skill_points"] for x in tiers),
+                        "max": max(x["max_skill_points"] for x in tiers),
+                        "zna": sorted({r["name"] for x in tiers for r in x.get("known_recipes") or []}),
+                        "spec": (party.get("prof_spec") or {}).get(slug)}
+    sys.exit(f"{slug} nemá profesi {profese}")
+
+
+def sance(barvy, uci, s):
+    """Pravděpodobnost bodu skillu při craftu na skillu s (oranž 1, žlutá a zelená klesá k šedé)."""
+    if s < uci:
+        return 0.0
+    zluta, seda = barvy[1], barvy[3]
+    if s < zluta:
+        return 1.0
+    if s >= seda:
+        return 0.0
+    return (seda - s) / (seda - zluta)
+
+
+def prodejni(c):
+    """(cena za kus, kam) — opatrná cena na aukci proti vendorovi."""
+    vendor = c.get("vendor_sell") or 0
+    ah = [c[k] for k in ("min", "median7d", "median30d") if c.get(k)]
+    if ah:
+        a = AH_PODIL * min(ah)
+        if a > vendor:
+            return a, "aukce"
+    return vendor, "vendor"
+
+
+def nakupni(c, vlastni, hotovost=False):
+    if c["id"] in vlastni:
+        return 0.0 if hotovost else prodejni(c)[0]
+    moz = [x for x in (c.get("vendor_buy"), c.get("median") or c.get("min")) if x]
+    return min(moz) if moz else None
+
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument("--recepty", required=True)
+    a.add_argument("--postava", required=True)
+    a.add_argument("--profese", required=True)
+    a.add_argument("--od", type=int)
+    a.add_argument("--do", type=int, default=300)
+    a.add_argument("--vlastni", default="")
+    a.add_argument("--trh", default="normal.horde.eu")
+    a.add_argument("--max-ks", type=float, default=15.0, help="nejvyšší náklad na kus v g (kapitál)")
+    a.add_argument("--out", default="cesta.json")
+    o = a.parse_args()
+    vlastni = {int(x) for x in o.vlastni.split(",") if x}
+
+    data = json.load(open(o.recepty, encoding="utf-8"))
+    ch = postava(o.postava, o.profese)
+    od = o.od or ch["skill"]
+    zna = set(ch["zna"])
+    if data.get("spec") != ch["spec"]:
+        print(f"POZOR: recepty jsou pro specializaci {data.get('spec')}, postava má {ch['spec']}", file=sys.stderr)
+
+    ids = set()
+    for r in data["recipes"]:
+        ids.update(i for i, _ in r[4])
+        if r[5]:
+            ids.add(r[5][0])
+        if r[8]:
+            ids.add(r[8][0])
+    ceny = aukce.ceny(ids, o.trh)
+    cena = lambda i: ceny.get(str(i))
+
+    kandidati, vynechane = [], []
+    for rid, jmeno, uci, barvy, sur, vyrobek, zdroj, trener, plan in data["recipes"]:
+        if barvy[3] <= od or uci >= o.do:
+            continue
+        duvod = None
+        if jmeno in zna:
+            odkud, plan_g = "zná", 0.0
+        elif 6 in zdroj and trener is not None:
+            odkud, plan_g = "trenér", trener / 10000
+        elif plan and cena(plan[0]) and cena(plan[0]).get("min"):
+            odkud, plan_g = "plán z aukce", cena(plan[0])["min"]
+        else:
+            kde = (plan or [None, zdroj])[1] or zdroj
+            jak = "/".join(ZDROJ.get(z, str(z)) for z in kde) or "neznámý zdroj"
+            duvod = f"{jak}{' ' + plan[2] if plan and plan[2] else ''}, plán není na aukci"
+        if not duvod and not vyrobek:
+            duvod = "Wowhead nezná výrobek"
+        naklad = hotovost = 0.0
+        if not duvod:
+            for i, n in sur:
+                c = cena(i)
+                p = nakupni(c, vlastni) if c else None
+                if p is None:
+                    duvod = f"chybí cena {c['name'] if c and c.get('name') else i}"
+                    break
+                naklad += p * n
+                hotovost += nakupni(c, vlastni, True) * n
+        if not duvod and naklad > o.max_ks:
+            duvod = f"materiál {naklad:.0f} g na kus, víc než --max-ks {o.max_ks:.0f}"
+        if duvod:
+            vynechane.append({"recept": jmeno, "od": uci, "duvod": duvod})
+            continue
+        vc = cena(vyrobek[0]) or {"vendor_sell": 0}
+        p, kam = prodejni(vc)
+        ks_vyrobek = (vyrobek[1] + vyrobek[2]) / 2
+        kandidati.append({"id": rid, "recept": jmeno, "uci": uci, "barvy": barvy, "sur": sur, "odkud": odkud,
+                          "plan_g": plan_g, "naklad": naklad, "hotovost": hotovost, "prodej": p * ks_vyrobek, "kam": kam,
+                          "vyrobek": vyrobek[0], "ks_vyrobek": ks_vyrobek, "prodej_den": vc.get("prodej_den"),
+                          "low30d": vc.get("low30d"), "vendor": vc.get("vendor_sell") or 0})
+
+    def cesta_dp():
+        INF = float("inf")
+        n = len(kandidati)
+        best = [INF] * n
+        hist = []
+        for s in range(od, o.do):
+            new, back = [INF] * n, [None] * n
+            prev_min = min(range(n), key=lambda j: best[j]) if s > od else None
+            for k, c in enumerate(kandidati):
+                ch_ = sance(c["barvy"], c["uci"], s)
+                if ch_ <= 0:
+                    continue
+                krok = (c["naklad"] - c["prodej"]) / ch_
+                if s == od:
+                    new[k], back[k] = c["plan_g"] + krok, None
+                    continue
+                stay = best[k]
+                sw = best[prev_min] + c["plan_g"] + PREPNUTI if prev_min is not None else INF
+                if stay <= sw:
+                    new[k], back[k] = stay + krok, k
+                else:
+                    new[k], back[k] = sw + krok, prev_min
+            if min(new) == INF:
+                sys.exit(f"Na skillu {s} není žádný použitelný recept.")
+            hist.append(back)
+            best = new
+        k = min(range(n), key=lambda j: best[j])
+        trasa = []
+        for s in range(o.do - 1, od - 1, -1):
+            trasa.append(k)
+            k = hist[s - od][k] if hist[s - od][k] is not None else k
+        trasa.reverse()
+
+        useky = []
+        for i, k in enumerate(trasa):
+            s = od + i
+            ks = 1 / sance(kandidati[k]["barvy"], kandidati[k]["uci"], s)
+            if useky and useky[-1]["k"] == k:
+                useky[-1]["do"] = s + 1
+                useky[-1]["ks"] += ks
+            else:
+                useky.append({"k": k, "od": s, "do": s + 1, "ks": ks})
+        return useky
+
+    # DP po bodech skillu (stav = recept aktuálního bodu). Kapacitu trhu DP nezná, proto se
+    # prodejní cena receptů, které by trh nespolkl, smíchá s vendorem a počítá se znovu.
+    for c in kandidati:
+        c["prodej_plny"] = c["prodej"]
+    for _ in range(6):
+        useky = cesta_dp()
+        zmena = False
+        for u in useky:
+            c = kandidati[u["k"]]
+            if c["kam"] != "aukce":
+                continue
+            kusy = u["ks"] * c["ks_vyrobek"]
+            cap = DNY_PRODEJE * (c["prodej_den"] or 0)
+            if kusy > cap:
+                mix = (cap * c["prodej_plny"] / c["ks_vyrobek"] + (kusy - cap) * c["vendor"]) / kusy * c["ks_vyrobek"]
+                if abs(mix - c["prodej"]) > 0.01:
+                    c["prodej"], zmena = mix, True
+        if not zmena:
+            break
+    nakup, celkem, obrat, varovani = {}, 0.0, 0.0, []
+    v_hotovosti = 0.0
+    kroky = []
+    for u in useky:
+        c = kandidati[u["k"]]
+        ks = round(u["ks"])
+        kusy = ks * c["ks_vyrobek"]
+        trh_max = DNY_PRODEJE * (c["prodej_den"] or 0) if c["kam"] == "aukce" else kusy
+        na_ah = min(kusy, trh_max)
+        trzba = na_ah * c["prodej_plny"] / c["ks_vyrobek"] + (kusy - na_ah) * c["vendor"]
+        cisty = c["naklad"] * ks - trzba + c["plan_g"]
+        celkem += cisty
+        v_hotovosti += trzba - c["hotovost"] * ks - c["plan_g"]
+        obrat += c["hotovost"] * ks + c["plan_g"]
+        for i, nn in c["sur"]:
+            nakup[i] = nakup.get(i, 0) + nn * ks
+        if c["kam"] == "aukce" and kusy > trh_max + 1:
+            varovani.append(f"{c['recept']}: {kusy:.0f} ks, aukce spolkne asi {trh_max:.0f}, zbytek vendorovi")
+        if c["kam"] == "aukce" and c["low30d"]:
+            dno = max(c["low30d"] * AH_PODIL, c["vendor"])
+            ztrata = na_ah * (c["prodej_plny"] / c["ks_vyrobek"] - dno)
+            if ztrata >= VAROVANI_G:
+                varovani.append(f"{c['recept']}: když cena spadne na 30denní minimum "
+                                f"({c['low30d']:.2f} g), krok zdraží o {ztrata:.0f} g".replace(".", ","))
+        kroky.append({"od": u["od"], "do": u["do"], "recept": c["recept"], "odkud": c["odkud"],
+                      "plan_g": round(c["plan_g"], 2), "ks": ks, "naklad_ks": round(c["naklad"], 2),
+                      "prodej_ks": round(c["prodej_plny"], 2), "kam": c["kam"],
+                      "cisty_ks": round(c["prodej_plny"] - c["naklad"], 2), "celkem": round(-cisty, 1),
+                      "prodej_den": c["prodej_den"], "suroviny": [[cena(i)["name"], nn] for i, nn in c["sur"]]})
+
+    casy = sorted(c["cas"] for c in ceny.values() if c.get("cas"))
+    out = {"postava": o.postava, "profese": o.profese, "spec": ch["spec"], "od": od, "do": o.do,
+           "skill_api": ch["skill"], "trh": o.trh, "ceny_k": casy[-1] if casy else None,
+           "varianta": "vlastní suroviny" if vlastni else "vše z aukce",
+           "vlastni": [cena(i)["name"] for i in vlastni if cena(i)],
+           "cisty": round(-celkem, 1), "hotovost": round(v_hotovosti, 1),
+           "vlastni_hodnota": round(sum(q * prodejni(cena(i))[0] for i, q in nakup.items() if i in vlastni), 1), "obrat": round(obrat, 0), "kusu": sum(x["ks"] for x in kroky),
+           "kroky": kroky, "varovani": varovani,
+           "nakup": sorted(([cena(i)["name"], q, round(q * (nakupni(cena(i), vlastni, True) or 0), 1), i in vlastni, i]
+                            for i, q in nakup.items()), key=lambda x: -x[2] - x[1] / 1e6),
+           "vynechane": vynechane}
+    json.dump(out, open(o.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+    print(f"{o.postava} · {o.profese} {od}→{o.do} · {out['varianta']} · čistě {out['cisty']:+.1f} g · "
+          f"projde rukama {out['obrat']:.0f} g · ceny {out['ceny_k']}")
+    if vlastni:
+        print(f"V hotovosti {out['hotovost']:+.1f} g; vlastní suroviny by na aukci vynesly {out['vlastni_hodnota']:.0f} g, "
+              f"takže profese přidá {out['cisty']:+.1f} g proti prodeji surovin.")
+    print("| Skill | Recept (zdroj) | Náklad/ks | Prodej/ks | Čistě/ks | Kusů | Celkem |\n|---|---|---|---|---|---|---|")
+    for x in kroky:
+        zdroj = x["odkud"] + (f" {x['plan_g']:.2f} g" if x["plan_g"] else "")
+        print(f"| {x['od']}–{x['do']} | {x['recept']} ({zdroj}) | {x['naklad_ks']:.2f} | {x['prodej_ks']:.2f} {x['kam']}"
+              f" | {x['cisty_ks']:+.2f} | {x['ks']} | {x['celkem']:+.1f} |")
+    for v in varovani:
+        print("POZOR:", v)
+    print(f"Vynecháno {len(vynechane)} receptů (seznam v {o.out}).")
+
+
+if __name__ == "__main__":
+    main()

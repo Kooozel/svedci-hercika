@@ -8,3 +8,6 @@ GitHub Actions na GitHub Pages při pushi na `main` a každé ráno.
 python3 build.py                          # stránka do site/index.html
 python3 -m unittest discover -s tests     # testy bez sítě a klíčů
 ```
+
+`skill/profese` je skill pro Claude Code: nejlevnější cesta levelování profese s cenami z aukce
+(wow.gg), recepty z Wowheadu a skillem z API, výstupem je karta PNG.
