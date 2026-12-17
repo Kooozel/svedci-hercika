@@ -17,7 +17,7 @@
   {"name": "The Drowned City", "zone": "Stranglethorn Vale", "min": 35, "max": 40, "new": true, "note": "vstup pod vodou u pobřeží", "done": "2026-12-13", "difficulty": [30, 37, 40, 43]},
   {"name": "Scarlet Monastery: Cathedral", "zone": "Tirisfal Glades", "min": 35, "max": 45, "done": "2026-12-09", "difficulty": [35, 37, 39, 45]},
   {"name": "Krol'dok Stronghold", "zone": "Riverglades", "min": 40, "max": 45, "new": true, "difficulty": [37, 40, 45, 47]},
-  {"name": "Razorfen Downs", "zone": "The Barrens", "min": 37, "max": 46, "difficulty": [35, 37, 39, 41]},
+  {"name": "Razorfen Downs", "zone": "The Barrens", "min": 37, "max": 46, "done": "2026-12-15", "difficulty": [35, 37, 39, 41]},
   {"name": "Uldaman", "zone": "Badlands", "min": 40, "max": 45, "difficulty": [37, 40, 42, 47]},
   {"name": "Zul'Farrak", "zone": "Tanaris", "min": 44, "max": 54, "difficulty": [40, 42, 44, 50]},
   {"name": "Maraudon", "zone": "Desolace", "min": 45, "max": 52, "difficulty": [41, 44, 46, 50]},
