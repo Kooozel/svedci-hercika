@@ -1384,17 +1384,18 @@ def fixed_titles(party, chars, today, owners=None, base=None):
 
 
 def counter_ranking(members, stat):
-    """Pořadí ve statistice [(postava, číslo, z toho alti)] od nejvíc: součet po hráčích (alty se přičtou),
+    """Pořadí ve statistice [(postava, číslo, [(alt, jeho číslo)])] od nejvíc: součet po hráčích (alty se přičtou),
     za hráče jeho hlavní postava."""
     sums, alts, face = {}, {}, {}
     for m in members:
         p = m.get("player", m["slug"])
         n = (m.get("stats") or {}).get(stat, 0)
         sums[p] = sums.get(p, 0) + n
-        alts[p] = alts.get(p, 0) + (n if m.get("alt") else 0)
+        if m.get("alt") and n:
+            alts.setdefault(p, []).append((m, n))
         if p not in face or (face[p].get("alt") and not m.get("alt")):
             face[p] = m
-    return sorted(((face[p], n, alts[p]) for p, n in sums.items()), key=lambda x: -x[1])
+    return sorted(((face[p], n, alts.get(p, [])) for p, n in sums.items()), key=lambda x: -x[1])
 
 
 def party_counters(members, base):
@@ -2125,6 +2126,14 @@ def title_cards(members, titles):
     return "".join(cards)
 
 
+def alt_split(total, alts):
+    """Rozpis součtu hráče: hlavní postava + alti jménem v barvě třídy („82 + Tusklord 10“)."""
+    if not alts:
+        return ""
+    main = total - sum(n for _, n in alts)
+    return num(main) + "".join(f' + <b style="color:{cls_color(a)}">{e(first(a))}</b> {num(n)}' for a, n in alts)
+
+
 def evening_box(members, base, titles, counters):
     if not titles:
         return ""
@@ -2144,8 +2153,8 @@ def evening_box(members, base, titles, counters):
             lead = f'<small class="c-lead">{"vede" if len(c["lead"]) == 1 else "vedou"} {names} · {num(c["lead_n"])}</small>'
         rows = "".join(f'<span class="cr-row{" cr-zero" if not n else ""}"><i>{i}.</i>'
                        f'<b style="color:{cls_color(m)}">{e(nick(m))}</b><span>{num(n)}</span>'
-                       # podíl altů zvlášť, ať je vidět, kolik má hlavní postava
-                       f'<small class="cr-alt">{f"{num(n - a)} + alt {num(a)}" if a else ""}</small></span>'
+                       # podíl altů zvlášť jejich jménem a barvou třídy, ať je vidět, kolik má hlavní postava
+                       f'{f"<small class=cr-alt>{alt_split(n, a)}</small>" if a else ""}</span>'
                        for i, (m, n, a) in enumerate(c["rank"], 1))
         # dlaždice je karta: klik ji otočí a na rubu je pořadí hráčů
         tiles.append(f'<li class="ctr{" ctr-hit" if c["crossed"] else ""}"><button type="button" class="ctr-card" aria-pressed="false" '
@@ -3314,10 +3323,10 @@ transition:visibility 0s .22s}
 .c-turn{position:absolute;top:8px;right:10px;font-style:normal;color:var(--muted);font-size:13px;opacity:.6}
 .ctr-card:hover .c-turn{opacity:1;color:var(--gold)}
 .cr-head{color:var(--muted);font-size:11px;margin-bottom:3px}
-.cr-row{display:grid;grid-template-columns:1.4em minmax(0,1fr) auto auto;gap:4px;font-size:12px;align-items:baseline}
+.cr-row{display:grid;grid-template-columns:1.4em minmax(0,1fr) auto;gap:0 4px;font-size:12px;align-items:baseline}
 .cr-row i{font-style:normal;color:var(--muted)}.cr-row b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cr-zero{opacity:.45}
-.cr-alt{color:var(--muted);font-size:10px;text-align:right;min-width:0}
+.cr-alt{grid-column:2/-1;color:var(--muted);font-size:10px;line-height:1.2;text-align:right;margin-top:-2px}.cr-alt b{font-weight:600}
 .ctr-hit .ctr-face{border-color:var(--gold);background:#2c2014}.c-hit{color:var(--gold)!important;font-weight:600}
 @media(prefers-reduced-motion:reduce){.ctr-inner,.ctr-face{transition:none}}
 .ctr small.c-lead{color:var(--text);font-size:12px}.c-lead b{font:inherit;font-weight:600}

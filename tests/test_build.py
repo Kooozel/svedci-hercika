@@ -73,9 +73,10 @@ class Titles(unittest.TestCase):
         a["player"], alt["player"], alt["alt"], b["player"] = "Kozel", "Kozel", True, "Zrza"
         fish = next(c for c in build.party_counters([a, alt, b], base([])) if c["label"] == "chycených ryb")
         self.assertEqual(([m["slug"] for m in fish["lead"]], fish["lead_n"]), (["a"], 60))  # hlavní postava hráče
-        self.assertEqual([(m["slug"], n, alt_n) for m, n, alt_n in fish["rank"]], [("a", 60, 30), ("b", 50, 0)])
+        self.assertEqual([(m["slug"], n, [(x["slug"], k) for x, k in alts]) for m, n, alts in fish["rank"]],
+                         [("a", 60, [("a2", 30)]), ("b", 50, [])])
         html = build.evening_box([a, alt, b], base([]), {"a": {"emoji": "🎉", "title": "T", "detail": ""}}, build.party_counters([a, alt, b], base([])))
-        self.assertIn('<small class="cr-alt">30 + alt 30</small>', html)
+        self.assertIn(f'<small class=cr-alt>30 + <b style="color:{build.cls_color(alt)}">{build.first(alt)}</b> 30</small>', html)
 
     def test_counter_tile_flips_to_ranking(self):
         a, b, c = (member("a", stats={"Total deaths": 2}), member("b", stats={"Total deaths": 9}), member("c"))
