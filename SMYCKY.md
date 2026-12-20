@@ -6,6 +6,7 @@ Uzavřenou smyčku smaž, pamatuje si ji git. V Běží nejvýš 15 smyček. Rep
 
 ## Běží
 
+- Kronika z Krol'dok Stronghold 19. 12. (záznam `runs/2026-12-19-krol-dok-stronghold.json`) · další: schválit nebo doplnit návrh zápisu · čeká na: já · od 2026-12-20
 
 ## Někdy
 
