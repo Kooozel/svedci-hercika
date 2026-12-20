@@ -233,6 +233,19 @@
    {"name": "Fialové ticho", "line": "{v}. V Dalaranu je zase klid."},
    {"name": "Imunní na arcane", "line": "{v}. Na nás ale ne."}
   ]},
+  "Amnennar the Coldbringer kills (Razorfen Downs)": {"emoji": "🥶", "min": 1, "bonus": 0.5, "forms": ["{n}× Amnennar", "{n}× Amnennar", "{n}× Amnennar"], "titles": [
+   {"name": "Odmrazovač", "line": "{v}. V Razorfen Downs se konečně oteplilo."},
+   {"name": "Konec zimy", "line": "{v}. Coldbringer už nic nepřinese."}
+  ]},
+  "Total 10-player raids entered": {"emoji": "🚪", "min": 1, "bonus": 0.5, "forms": ["{n}× v raidu pro deset", "{n}× v raidu pro deset", "{n}× v raidu pro deset"], "titles": [
+   {"name": "Velká sešlost", "line": "{v}. Stůl pro deset, prosím."},
+   {"name": "Raider", "line": "{v}. Aspoň u vchodu ho viděli."},
+   {"name": "Místenka", "line": "{v}. Dovnitř se dostal, o zbytku statistika mlčí."}
+  ]},
+  "Total deaths in 10-player raids": {"emoji": "⚰️", "min": 1, "bonus": 0.75, "forms": ["{n} smrt v raidu", "{n} smrti v raidu", "{n} smrtí v raidu"], "titles": [
+   {"name": "Raidová podlaha", "line": "{v}. Je stejně tvrdá jako ta v dungeonu."},
+   {"name": "Ležící člen", "line": "{v}. Na soupisce byl, jen vodorovně."}
+  ]},
   "Charlga Razorflank kills (Razorfen Kraul)": {"emoji": "🐗", "min": 1, "bonus": 0.5, "forms": ["{n}× Charlga", "{n}× Charlga", "{n}× Charlga"], "titles": [
    {"name": "Konec věštkyně", "line": "{v}. Razorfen má o čarodějnici míň."},
    {"name": "Ostnatá cesta", "line": "{v}. Trní Razorfenu prošlo až na konec."}

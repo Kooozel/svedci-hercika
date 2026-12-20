@@ -2,6 +2,49 @@
  "_info": "Kronika výprav, nejnovější nahoře se řadí sám. Pole zápisu: date (RRRR-MM-DD), title, dungeon (nepovinné), party (slugy postav z party.json), text (seznam odstavců), facts (krátká čísla a fakta pod zápisem), titles (nepovinné: ruční tituly za ten večer, slug → emoji, title, detail; přebijí ty ze statistik, platí jen den po výpravě). Na hlavní stránce je jen první odstavec posledního zápisu, celý text je na kronika.html.",
  "entries": [
   {
+   "date": "2026-12-19",
+   "title": "Mugg padl, cesta ven ne",
+   "dungeon": "Krol'dok Stronghold",
+   "party": [
+    "kozel-mourningale",
+    "johnie-rotking",
+    "horaes-velký"
+   ],
+   "text": [
+    "Sobota v Riverglades, Krol'dok Stronghold za 49 minut a 48 pullů. Kozel, Johnie a Horaes, další dva přišli zvenku. Padl Slavecrusher Grox, Twilight Commander Zarmok, War Handler Ashka i s oběma vlky, Nar'gurk, Bossman Toof a ve 42. minutě Overlord Mugg. Šest bossů, žádný wipe a na bossech nezemřel nikdo.",
+    "Zabíjel trash. Twilight Grunt umí Bladestorm a vytočil si tři smrti: v 9. minutě jednoho z cizích, v 19. Horaese a čtrnáct sekund po něm toho samého cizího znovu. Johnie všechny tři zvedl Redemptionem.",
+    "Po Muggovi dal Johnie hearthstone a byl doma. Kozel s Horaesem zůstali a šest minut nato potkali Brutes a vlky, tentokrát bez tanka. Rogue zmizel ve Vanishi, Kozel dal poslední štít sobě, Horaes blinknul a do sedmi sekund leželi oba. Kozel o sekundu dřív.",
+    "Kozel si odnesl pět kusů, nejvíc z party: Shadecaster's Leggings a Band of Bossman na need, Shadow-Seer Orb, Star Ruby a Aquamarine na greed, ten za rovnou stovku. Johnie přehodil Kozla o Resistance Breaker Spaulder 98 na 95 a na Krol'dok Warplate Gauntlets mu stačil need za 16. Horaes má Chain of the Corruptor, stejný řetěz, jaký Johnie nosil už ráno. Do rána měl Kozel 44 a Horaes 45. Zrza, Cilda a Susi tentokrát chyběli."
+   ],
+   "facts": [
+    "Overlord Mugg ⚰️",
+    "6 bossů za 49 min",
+    "48 pullů",
+    "5 smrtí, na bossech žádná 💀",
+    "Bladestorm: 3 smrti 🌀",
+    "Kozel: 128 štítů 🫧",
+    "Kozel: greed za 100 🎲",
+    "Johnie: včas doma 🏠"
+   ],
+   "titles": {
+    "kozel-mourningale": {
+     "emoji": "🫧",
+     "title": "Bublinář",
+     "detail": "128× Power Word: Shield za večer, poslední na sebe."
+    },
+    "johnie-rotking": {
+     "emoji": "🏠",
+     "title": "Včas doma",
+     "detail": "Mugg padl a za minutu byl hearthstone hotový."
+    },
+    "horaes-velký": {
+     "emoji": "🏹",
+     "title": "Poslední rána",
+     "detail": "46 killing blows, nejvíc z party."
+    }
+   }
+  },
+  {
    "date": "2026-12-15",
    "title": "Nejtěžší boss: quest log",
    "dungeon": "Razorfen Downs",
