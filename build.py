@@ -96,7 +96,7 @@ def api_token():
     return http_json(req)["access_token"]
 
 
-# Forever API u předmětu nevypíše spell power caster zbraní, ve hře ale platí (docs/staty-forever.md, kap. 1.1)
+# Forever API u předmětu nevypíše spell power caster zbraní, ve hře ale platí
 WEAPON_SPELL = {272996: {"SPELL_HEALING_DONE": 33, "SPELL_DAMAGE_DONE": 11},  # Trogg Scepter
                 251534: {"SPELL_POWER": 26}}  # Gnarled Necromancer's Staff
 
@@ -134,7 +134,7 @@ def gear_entry(i):
     return g
 
 
-# Wowhead tooltip pro Forever: staty lootu, který Blizzard API nezná (docs/staty-forever.md, kap. 1 a 4)
+# Wowhead tooltip pro Forever: staty lootu, který Blizzard API nezná
 WOWHEAD_TOOLTIP = "https://nether.wowhead.com/forever/tooltip/item/{id}"
 TOOLTIP_V = 2  # zvýšit při změně parseru, cache se pak stáhne znovu
 TOOLTIP_RULES = [  # (regex na řádek, klíče skupin); klíče jsou jako enum statů v Blizzard API, kde ho API má

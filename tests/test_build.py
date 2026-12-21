@@ -1042,7 +1042,7 @@ def stat(t, v, bonus=False):
 
 
 class ItemStats(unittest.TestCase):
-    """Staty z /equipment (zkrácené skutečné odpovědi Forever API, viz docs/staty-forever.md)."""
+    """Staty z /equipment (zkrácené skutečné odpovědi Forever API)."""
 
     def test_armor_and_suffix_stats(self):
         boots = {"item": {"id": 9776}, "name": "Bandit Boots of the Boar", "bonus_list": [12725],
