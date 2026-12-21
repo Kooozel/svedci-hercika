@@ -1,0 +1,2392 @@
+{
+"774": [
+"Malachite",
+0.0015,
+null
+],
+"818": [
+"Tigerseye",
+0.01,
+null
+],
+"1206": [
+"Moss Agate",
+0.04,
+null
+],
+"1210": [
+"Shadowgem",
+0.025,
+null
+],
+"1529": [
+"Jade",
+0.07,
+null
+],
+"1705": [
+"Lesser Moonstone",
+0.06,
+null
+],
+"2318": [
+"Light Leather",
+0.0015,
+null
+],
+"2319": [
+"Medium Leather",
+0.005,
+null
+],
+"2320": [
+"Coarse Thread",
+0.0002,
+null
+],
+"2321": [
+"Fine Thread",
+0.0025,
+null
+],
+"2459": [
+"Swiftness Potion",
+0.0025,
+null
+],
+"2589": [
+"Linen Cloth",
+0.0013,
+null
+],
+"2605": [
+"Green Dye",
+0.0025,
+null
+],
+"2835": [
+"Rough Stone",
+0.0002,
+null
+],
+"2836": [
+"Coarse Stone",
+0.0015,
+null
+],
+"2838": [
+"Heavy Stone",
+0.006,
+null
+],
+"2840": [
+"Copper Bar",
+0.001,
+null
+],
+"2841": [
+"Bronze Bar",
+0.005,
+null
+],
+"2842": [
+"Silver Bar",
+0.01,
+null
+],
+"2844": [
+"Copper Mace",
+0.0106,
+null
+],
+"2845": [
+"Copper Axe",
+0.0109,
+null
+],
+"2847": [
+"Copper Shortsword",
+0.011,
+null
+],
+"2848": [
+"Bronze Mace",
+0.0898,
+null
+],
+"2849": [
+"Bronze Axe",
+0.0917,
+null
+],
+"2850": [
+"Bronze Shortsword",
+0.1136,
+null
+],
+"2851": [
+"Copper Chain Belt",
+0.0056,
+null
+],
+"2852": [
+"Copper Chain Pants",
+0.0067,
+null
+],
+"2853": [
+"Copper Bracers",
+0.0017,
+null
+],
+"2854": [
+"Runed Copper Bracers",
+0.0225,
+null
+],
+"2857": [
+"Runed Copper Belt",
+0.0198,
+null
+],
+"2862": [
+"Rough Sharpening Stone",
+0.0003,
+null
+],
+"2863": [
+"Coarse Sharpening Stone",
+0.001,
+null
+],
+"2864": [
+"Runed Copper Breastplate",
+0.063,
+null
+],
+"2865": [
+"Rough Bronze Leggings",
+0.0577,
+null
+],
+"2866": [
+"Rough Bronze Cuirass",
+0.0601,
+null
+],
+"2868": [
+"Patterned Bronze Bracers",
+0.0507,
+null
+],
+"2869": [
+"Silvered Bronze Breastplate",
+0.1831,
+null
+],
+"2870": [
+"Shining Silver Breastplate",
+0.2935,
+null
+],
+"2871": [
+"Heavy Sharpening Stone",
+0.004,
+null
+],
+"2880": [
+"Weak Flux",
+0.0025,
+null
+],
+"2881": [
+"Plans: Runed Copper Breastplate",
+0.015,
+null
+],
+"2882": [
+"Plans: Silvered Bronze Shoulders",
+0.03,
+null
+],
+"2883": [
+"Plans: Deadly Bronze Poniard",
+0.0375,
+null
+],
+"3239": [
+"Rough Weightstone",
+0.0003,
+null
+],
+"3240": [
+"Coarse Weightstone",
+0.001,
+null
+],
+"3241": [
+"Heavy Weightstone",
+0.004,
+null
+],
+"3391": [
+"Elixir of Ogre Strength",
+0.002,
+null
+],
+"3466": [
+"Strong Flux",
+0.05,
+null
+],
+"3469": [
+"Copper Chain Boots",
+0.0049,
+null
+],
+"3470": [
+"Rough Grinding Stone",
+0.0005,
+null
+],
+"3471": [
+"Copper Chain Vest",
+0.0142,
+null
+],
+"3472": [
+"Runed Copper Gauntlets",
+0.0071,
+null
+],
+"3473": [
+"Runed Copper Pants",
+0.0299,
+null
+],
+"3474": [
+"Gemmed Copper Gauntlets",
+0.0216,
+null
+],
+"3478": [
+"Coarse Grinding Stone",
+0.001,
+null
+],
+"3480": [
+"Rough Bronze Shoulders",
+0.0532,
+null
+],
+"3481": [
+"Silvered Bronze Shoulders",
+0.0916,
+null
+],
+"3482": [
+"Silvered Bronze Boots",
+0.0918,
+null
+],
+"3483": [
+"Silvered Bronze Gauntlets",
+0.0965,
+null
+],
+"3484": [
+"Green Iron Boots",
+0.1767,
+null
+],
+"3485": [
+"Green Iron Gauntlets",
+0.1295,
+null
+],
+"3486": [
+"Heavy Grinding Stone",
+0.01,
+null
+],
+"3487": [
+"Heavy Copper Broadsword",
+0.1135,
+null
+],
+"3488": [
+"Copper Battle Axe",
+0.048,
+null
+],
+"3489": [
+"Thick War Axe",
+0.0715,
+null
+],
+"3490": [
+"Deadly Bronze Poniard",
+0.2044,
+null
+],
+"3491": [
+"Heavy Bronze Mace",
+0.2741,
+null
+],
+"3492": [
+"Mighty Iron Hammer",
+0.4552,
+null
+],
+"3575": [
+"Iron Bar",
+0.02,
+null
+],
+"3577": [
+"Gold Bar",
+0.06,
+null
+],
+"3608": [
+"Plans: Mighty Iron Hammer",
+0.05,
+null
+],
+"3609": [
+"Plans: Copper Chain Vest",
+0.0025,
+null
+],
+"3610": [
+"Plans: Gemmed Copper Gauntlets",
+0.005,
+null
+],
+"3611": [
+"Plans: Green Iron Boots",
+0.05,
+null
+],
+"3612": [
+"Plans: Green Iron Gauntlets",
+0.05,
+null
+],
+"3824": [
+"Shadow Oil",
+0.015,
+null
+],
+"3829": [
+"Frost Oil",
+0.015,
+null
+],
+"3835": [
+"Green Iron Bracers",
+0.1106,
+null
+],
+"3836": [
+"Green Iron Helm",
+0.3053,
+null
+],
+"3837": [
+"Golden Scale Coif",
+0.3084,
+null
+],
+"3840": [
+"Green Iron Shoulders",
+0.2571,
+null
+],
+"3841": [
+"Golden Scale Shoulders",
+0.3106,
+null
+],
+"3842": [
+"Green Iron Leggings",
+0.2906,
+null
+],
+"3843": [
+"Golden Scale Leggings",
+0.3882,
+null
+],
+"3844": [
+"Green Iron Hauberk",
+0.5658,
+null
+],
+"3845": [
+"Golden Scale Cuirass",
+0.6558,
+null
+],
+"3846": [
+"Polished Steel Boots",
+0.3937,
+null
+],
+"3847": [
+"Golden Scale Boots",
+0.4977,
+null
+],
+"3848": [
+"Big Bronze Knife",
+0.0915,
+null
+],
+"3849": [
+"Hardened Iron Shortsword",
+0.5468,
+null
+],
+"3850": [
+"Jade Serpentblade",
+0.7304,
+null
+],
+"3851": [
+"Solid Iron Maul",
+0.6258,
+null
+],
+"3852": [
+"Golden Iron Destroyer",
+0.836,
+null
+],
+"3853": [
+"Moonsteel Broadsword",
+0.8615,
+null
+],
+"3854": [
+"Frost Tiger Blade",
+0.886,
+null
+],
+"3855": [
+"Massive Iron Axe",
+1.1248,
+null
+],
+"3856": [
+"Shadow Crescent Axe",
+1.0386,
+null
+],
+"3859": [
+"Steel Bar",
+0.006,
+null
+],
+"3860": [
+"Mithril Bar",
+0.04,
+null
+],
+"3864": [
+"Citrine",
+0.08,
+null
+],
+"3866": [
+"Plans: Jade Serpentblade",
+0.1,
+null
+],
+"3867": [
+"Plans: Golden Iron Destroyer",
+0.095,
+null
+],
+"3868": [
+"Plans: Frost Tiger Blade",
+0.125,
+null
+],
+"3869": [
+"Plans: Shadow Crescent Axe",
+0.125,
+null
+],
+"3870": [
+"Plans: Green Iron Shoulders",
+0.075,
+null
+],
+"3871": [
+"Plans: Golden Scale Shoulders",
+0.085,
+null
+],
+"3872": [
+"Plans: Golden Scale Leggings",
+0.08,
+null
+],
+"3873": [
+"Plans: Golden Scale Cuirass",
+0.11,
+null
+],
+"3874": [
+"Plans: Polished Steel Boots",
+0.11,
+null
+],
+"3875": [
+"Plans: Golden Scale Boots",
+0.125,
+null
+],
+"4234": [
+"Heavy Leather",
+0.015,
+null
+],
+"4255": [
+"Green Leather Armor",
+0.2366,
+null
+],
+"4304": [
+"Thick Leather",
+0.03,
+null
+],
+"4338": [
+"Mageweave Cloth",
+0.025,
+null
+],
+"4339": [
+"Bolt of Mageweave",
+0.125,
+null
+],
+"5498": [
+"Small Lustrous Pearl",
+0.02,
+null
+],
+"5500": [
+"Iridescent Pearl",
+0.075,
+null
+],
+"5540": [
+"Pearl-handled Dagger",
+0.2107,
+null
+],
+"5541": [
+"Iridescent Hammer",
+0.3693,
+null
+],
+"5543": [
+"Plans: Iridescent Hammer",
+0.045,
+null
+],
+"5578": [
+"Plans: Silvered Bronze Breastplate",
+0.03,
+null
+],
+"5635": [
+"Sharp Claw",
+0.0045,
+null
+],
+"5637": [
+"Large Fang",
+0.0075,
+null
+],
+"5966": [
+"Guardian Gloves",
+0.1374,
+null
+],
+"6037": [
+"Truesilver Bar",
+0.125,
+null
+],
+"6040": [
+"Golden Scale Bracers",
+0.1315,
+null
+],
+"6041": [
+"Steel Weapon Chain",
+0.15,
+null
+],
+"6042": [
+"Iron Shield Spike",
+0.025,
+null
+],
+"6043": [
+"Iron Counterweight",
+0.05,
+null
+],
+"6044": [
+"Plans: Iron Shield Spike",
+0.045,
+null
+],
+"6045": [
+"Plans: Iron Counterweight",
+0.065,
+null
+],
+"6046": [
+"Plans: Steel Weapon Chain",
+0.095,
+null
+],
+"6214": [
+"Heavy Copper Maul",
+0.0466,
+null
+],
+"6217": [
+"Copper Rod",
+0.0024,
+null
+],
+"6338": [
+"Silver Rod",
+0.0125,
+null
+],
+"6350": [
+"Rough Bronze Boots",
+0.0295,
+null
+],
+"6731": [
+"Ironforge Breastplate",
+0.069,
+null
+],
+"6735": [
+"Plans: Ironforge Breastplate",
+0.015,
+null
+],
+"7067": [
+"Elemental Earth",
+0.04,
+null
+],
+"7068": [
+"Elemental Fire",
+0.04,
+null
+],
+"7069": [
+"Elemental Air",
+0.04,
+null
+],
+"7070": [
+"Elemental Water",
+0.04,
+null
+],
+"7071": [
+"Iron Buckle",
+0.01,
+null
+],
+"7075": [
+"Core of Earth",
+0.04,
+null
+],
+"7076": [
+"Essence of Earth",
+0.04,
+null
+],
+"7077": [
+"Heart of Fire",
+0.04,
+null
+],
+"7078": [
+"Essence of Fire",
+0.04,
+null
+],
+"7079": [
+"Globe of Water",
+0.04,
+null
+],
+"7080": [
+"Essence of Water",
+0.04,
+null
+],
+"7082": [
+"Essence of Air",
+0.04,
+null
+],
+"7166": [
+"Copper Dagger",
+0.0194,
+null
+],
+"7909": [
+"Aquamarine",
+0.1,
+null
+],
+"7910": [
+"Star Ruby",
+0.5,
+null
+],
+"7912": [
+"Solid Stone",
+0.01,
+null
+],
+"7913": [
+"Barbaric Iron Shoulders",
+0.25,
+null
+],
+"7914": [
+"Barbaric Iron Breastplate",
+0.333,
+null
+],
+"7915": [
+"Barbaric Iron Helm",
+0.3337,
+null
+],
+"7916": [
+"Barbaric Iron Boots",
+0.37,
+null
+],
+"7917": [
+"Barbaric Iron Gloves",
+0.2711,
+null
+],
+"7918": [
+"Heavy Mithril Shoulder",
+0.3701,
+null
+],
+"7919": [
+"Heavy Mithril Gauntlet",
+0.2476,
+null
+],
+"7920": [
+"Mithril Plate Pants",
+0.8053,
+null
+],
+"7921": [
+"Heavy Mithril Pants",
+0.5387,
+null
+],
+"7922": [
+"Steel Plate Helm",
+0.1944,
+null
+],
+"7924": [
+"Mithril Plate Bracers",
+0.4103,
+null
+],
+"7926": [
+"Ornate Mithril Pants",
+0.5952,
+null
+],
+"7927": [
+"Ornate Mithril Gloves",
+0.2987,
+null
+],
+"7928": [
+"Ornate Mithril Shoulders",
+0.4857,
+null
+],
+"7929": [
+"Orcish War Leggings",
+0.7739,
+null
+],
+"7930": [
+"Heavy Mithril Breastplate",
+0.7045,
+null
+],
+"7931": [
+"Mithril Coif",
+0.7955,
+null
+],
+"7932": [
+"Mithril Plate Shoulders",
+0.8661,
+null
+],
+"7933": [
+"Heavy Mithril Boots",
+0.5769,
+null
+],
+"7934": [
+"Heavy Mithril Helm",
+0.579,
+null
+],
+"7935": [
+"Ornate Mithril Breastplate",
+0.8368,
+null
+],
+"7936": [
+"Ornate Mithril Boots",
+0.6739,
+null
+],
+"7937": [
+"Ornate Mithril Helm",
+0.6763,
+null
+],
+"7938": [
+"Truesilver Gauntlets",
+0.4028,
+null
+],
+"7939": [
+"Truesilver Breastplate",
+1.0899,
+null
+],
+"7941": [
+"Heavy Mithril Axe",
+1.252,
+null
+],
+"7942": [
+"Blue Glittering Axe",
+1.4659,
+null
+],
+"7943": [
+"Wicked Mithril Blade",
+1.5891,
+null
+],
+"7944": [
+"Dazzling Mithril Rapier",
+1.4671,
+null
+],
+"7945": [
+"Big Black Mace",
+1.7291,
+null
+],
+"7946": [
+"Runed Mithril Hammer",
+1.446,
+null
+],
+"7947": [
+"Ebon Shiv",
+2.4892,
+null
+],
+"7955": [
+"Copper Claymore",
+0.0241,
+null
+],
+"7956": [
+"Bronze Warhammer",
+0.1544,
+null
+],
+"7957": [
+"Bronze Greatsword",
+0.2205,
+null
+],
+"7958": [
+"Bronze Battle Axe",
+0.2435,
+null
+],
+"7963": [
+"Steel Breastplate",
+0.5615,
+null
+],
+"7964": [
+"Solid Sharpening Stone",
+0.004,
+null
+],
+"7965": [
+"Solid Weightstone",
+0.004,
+null
+],
+"7966": [
+"Solid Grinding Stone",
+0.02,
+null
+],
+"7967": [
+"Mithril Shield Spike",
+0.025,
+null
+],
+"7969": [
+"Mithril Spurs",
+0.025,
+null
+],
+"7971": [
+"Black Pearl",
+0.1,
+null
+],
+"7975": [
+"Plans: Heavy Mithril Pants",
+0.15,
+null
+],
+"7976": [
+"Plans: Mithril Shield Spike",
+0.2,
+null
+],
+"7978": [
+"Plans: Barbaric Iron Shoulders",
+0.075,
+null
+],
+"7979": [
+"Plans: Barbaric Iron Breastplate",
+0.075,
+null
+],
+"7980": [
+"Plans: Barbaric Iron Helm",
+0.085,
+null
+],
+"7981": [
+"Plans: Barbaric Iron Boots",
+0.11,
+null
+],
+"7982": [
+"Plans: Barbaric Iron Gloves",
+0.11,
+null
+],
+"7989": [
+"Plans: Mithril Spurs",
+0.25,
+null
+],
+"7990": [
+"Plans: Heavy Mithril Helm",
+0.25,
+null
+],
+"7991": [
+"Plans: Mithril Plate Shoulders",
+0.25,
+null
+],
+"7992": [
+"Plans: Blue Glittering Axe",
+0.2,
+null
+],
+"7993": [
+"Plans: Dazzling Mithril Rapier",
+0.25,
+null
+],
+"8028": [
+"Plans: Runed Mithril Hammer",
+0.25,
+null
+],
+"8170": [
+"Rugged Leather",
+0.05,
+null
+],
+"8831": [
+"Purple Lotus",
+0.03,
+null
+],
+"9060": [
+"Inlaid Mithril Cylinder",
+0.1,
+null
+],
+"9366": [
+"Golden Scale Gauntlets",
+0.3689,
+null
+],
+"9367": [
+"Plans: Golden Scale Gauntlets",
+0.125,
+null
+],
+"10421": [
+"Rough Copper Vest",
+0.0032,
+null
+],
+"10423": [
+"Silvered Bronze Leggings",
+0.2366,
+null
+],
+"10424": [
+"Plans: Silvered Bronze Leggings",
+0.075,
+null
+],
+"10713": [
+"Plans: Inlaid Mithril Cylinder",
+0.05,
+null
+],
+"10938": [
+"Lesser Magic Essence",
+0.0001,
+null
+],
+"10940": [
+"Strange Dust",
+0.0001,
+null
+],
+"11128": [
+"Golden Rod",
+0.05,
+null
+],
+"11139": [
+"Large Glowing Shard",
+0.0001,
+null
+],
+"11144": [
+"Truesilver Rod",
+0.1,
+null
+],
+"11184": [
+"Blue Power Crystal",
+0.0,
+null
+],
+"11185": [
+"Green Power Crystal",
+0.0,
+null
+],
+"11186": [
+"Red Power Crystal",
+0.0,
+null
+],
+"11188": [
+"Yellow Power Crystal",
+0.0,
+null
+],
+"11371": [
+"Dark Iron Bar",
+0.06,
+null
+],
+"11604": [
+"Dark Iron Plate",
+1.9428,
+null
+],
+"11605": [
+"Dark Iron Shoulders",
+1.0776,
+null
+],
+"11606": [
+"Dark Iron Mail",
+1.9255,
+null
+],
+"11612": [
+"Plans: Dark Iron Plate",
+0.3,
+null
+],
+"12162": [
+"Plans: Hardened Iron Shortsword",
+0.075,
+null
+],
+"12259": [
+"Glinting Steel Dagger",
+0.8072,
+null
+],
+"12260": [
+"Searing Golden Blade",
+0.8165,
+null
+],
+"12261": [
+"Plans: Searing Golden Blade",
+0.095,
+null
+],
+"12359": [
+"Thorium Bar",
+0.06,
+null
+],
+"12360": [
+"Arcanite Bar",
+0.5,
+null
+],
+"12361": [
+"Blue Sapphire",
+0.7,
+null
+],
+"12364": [
+"Huge Emerald",
+1.0,
+null
+],
+"12365": [
+"Dense Stone",
+0.025,
+null
+],
+"12404": [
+"Dense Sharpening Stone",
+0.0075,
+null
+],
+"12405": [
+"Thorium Armor",
+0.9239,
+null
+],
+"12406": [
+"Thorium Belt",
+0.4636,
+null
+],
+"12408": [
+"Thorium Bracers",
+0.4998,
+null
+],
+"12409": [
+"Thorium Boots",
+1.0336,
+null
+],
+"12410": [
+"Thorium Helm",
+1.0372,
+null
+],
+"12414": [
+"Thorium Leggings",
+1.7376,
+null
+],
+"12415": [
+"Radiant Breastplate",
+1.7003,
+null
+],
+"12416": [
+"Radiant Belt",
+0.7595,
+null
+],
+"12417": [
+"Radiant Circlet",
+1.7034,
+null
+],
+"12418": [
+"Radiant Gloves",
+1.0242,
+null
+],
+"12419": [
+"Radiant Boots",
+1.6421,
+null
+],
+"12420": [
+"Radiant Leggings",
+2.533,
+null
+],
+"12422": [
+"Imperial Plate Chest",
+1.6204,
+null
+],
+"12424": [
+"Imperial Plate Belt",
+0.5533,
+null
+],
+"12425": [
+"Imperial Plate Bracers",
+0.6044,
+null
+],
+"12426": [
+"Imperial Plate Boots",
+1.2062,
+null
+],
+"12427": [
+"Imperial Plate Helm",
+1.2106,
+null
+],
+"12428": [
+"Imperial Plate Shoulders",
+0.8646,
+null
+],
+"12429": [
+"Imperial Plate Leggings",
+1.7923,
+null
+],
+"12610": [
+"Runic Plate Shoulders",
+1.2247,
+null
+],
+"12611": [
+"Runic Plate Boots",
+1.2293,
+null
+],
+"12612": [
+"Runic Plate Helm",
+1.2956,
+null
+],
+"12613": [
+"Runic Breastplate",
+1.8205,
+null
+],
+"12614": [
+"Runic Plate Leggings",
+1.8272,
+null
+],
+"12625": [
+"Dawnbringer Shoulders",
+1.308,
+null
+],
+"12628": [
+"Demon Forged Breastplate",
+1.664,
+null
+],
+"12631": [
+"Fiery Plate Gauntlets",
+0.8919,
+null
+],
+"12633": [
+"Whitesoul Helm",
+1.4859,
+null
+],
+"12643": [
+"Dense Weightstone",
+0.0075,
+null
+],
+"12644": [
+"Dense Grinding Stone",
+0.02,
+null
+],
+"12645": [
+"Thorium Shield Spike",
+0.05,
+null
+],
+"12655": [
+"Enchanted Thorium Bar",
+0.05,
+null
+],
+"12662": [
+"Demonic Rune",
+0.06,
+null
+],
+"12682": [
+"Plans: Thorium Armor",
+0.3,
+null
+],
+"12683": [
+"Plans: Thorium Belt",
+0.3,
+null
+],
+"12684": [
+"Plans: Thorium Bracers",
+0.3,
+null
+],
+"12685": [
+"Plans: Radiant Belt",
+0.3,
+null
+],
+"12689": [
+"Plans: Radiant Breastplate",
+0.35,
+null
+],
+"12692": [
+"Plans: Thorium Shield Spike",
+0.4,
+null
+],
+"12693": [
+"Plans: Thorium Boots",
+0.5,
+null
+],
+"12694": [
+"Plans: Thorium Helm",
+0.5,
+null
+],
+"12695": [
+"Plans: Radiant Gloves",
+0.5,
+null
+],
+"12697": [
+"Plans: Radiant Boots",
+0.55,
+null
+],
+"12702": [
+"Plans: Radiant Circlet",
+0.625,
+null
+],
+"12704": [
+"Plans: Thorium Leggings",
+0.75,
+null
+],
+"12711": [
+"Plans: Whitesoul Helm",
+1.0,
+null
+],
+"12713": [
+"Plans: Radiant Leggings",
+1.0,
+null
+],
+"12773": [
+"Ornate Thorium Handaxe",
+3.3079,
+null
+],
+"12775": [
+"Huge Thorium Battleaxe",
+3.9949,
+null
+],
+"12792": [
+"Volcanic Hammer",
+3.9255,
+null
+],
+"12799": [
+"Large Opal",
+0.7,
+null
+],
+"12800": [
+"Azerothian Diamond",
+1.0,
+null
+],
+"12803": [
+"Living Essence",
+0.05,
+null
+],
+"12811": [
+"Righteous Orb",
+2.0,
+null
+],
+"12828": [
+"Plans: Volcanic Hammer",
+0.55,
+null
+],
+"12938": [
+"Blood of Heroes",
+0.0,
+null
+],
+"13926": [
+"Golden Pearl",
+1.0,
+null
+],
+"14048": [
+"Bolt of Runecloth",
+0.2,
+null
+],
+"15869": [
+"Silver Skeleton Key",
+0.005,
+null
+],
+"15870": [
+"Golden Skeleton Key",
+0.03,
+null
+],
+"15871": [
+"Truesilver Skeleton Key",
+0.0625,
+null
+],
+"15872": [
+"Arcanite Skeleton Key",
+0.0625,
+null
+],
+"16206": [
+"Arcanite Rod",
+0.1,
+null
+],
+"16989": [
+"Fiery Chain Girdle",
+1.861,
+null
+],
+"17010": [
+"Fiery Core",
+0.2,
+null
+],
+"17011": [
+"Lava Core",
+0.2,
+null
+],
+"17014": [
+"Dark Iron Bracers",
+1.2637,
+null
+],
+"17704": [
+"Edge of Winter",
+0.9178,
+null
+],
+"17706": [
+"Plans: Edge of Winter",
+0.095,
+null
+],
+"18567": [
+"Elemental Flux",
+3.75,
+null
+],
+"19051": [
+"Girdle of the Dawn",
+0.9365,
+null
+],
+"249410": [
+"Sulfuric Acid",
+0.0125,
+null
+],
+"249427": [
+"Pristine Leather",
+0.0125,
+null
+],
+"249432": [
+"Sandpaper",
+0.025,
+null
+],
+"249726": [
+"Azerothium Bar",
+0.3,
+null
+],
+"250482": [
+"Glowing Copper Boots",
+0.0207,
+null
+],
+"250483": [
+"Sterling Silver Boots",
+0.1267,
+null
+],
+"250484": [
+"Sterling Silver Leggings",
+0.1908,
+null
+],
+"250485": [
+"Sterling Silver Gauntlet",
+0.0957,
+null
+],
+"250486": [
+"Sterling Silver Shoulders",
+0.049,
+null
+],
+"250487": [
+"Sterling Silver Breastplate",
+0.0485,
+null
+],
+"250488": [
+"Veteran's Chain Shirt",
+0.0488,
+null
+],
+"250489": [
+"Guard's Chain Shirt",
+0.0493,
+null
+],
+"250490": [
+"Protector's Chain Shirt",
+0.0503,
+null
+],
+"250491": [
+"Acolyte's Chain Shirt",
+0.0503,
+null
+],
+"250492": [
+"Crusader's Chain Shirt",
+0.0498,
+null
+],
+"250493": [
+"Veteran's Chain Leggings",
+0.0965,
+null
+],
+"250494": [
+"Guard's Chain Leggings",
+0.0984,
+null
+],
+"250495": [
+"Protector's Chain Leggings",
+0.0965,
+null
+],
+"250496": [
+"Acolyte's Chain Leggings",
+0.0965,
+null
+],
+"250497": [
+"Crusader's Chain Leggings",
+0.1004,
+null
+],
+"250498": [
+"Veteran's Chain Helm",
+0.1274,
+null
+],
+"250499": [
+"Guard's Chain Helm",
+0.1262,
+null
+],
+"250500": [
+"Protector's Chain Helm",
+0.1274,
+null
+],
+"250501": [
+"Acolyte's Chain Helm",
+0.1262,
+null
+],
+"250502": [
+"Crusader's Chain Helm",
+0.1274,
+null
+],
+"250503": [
+"Veteran's Boots",
+0.1054,
+null
+],
+"250504": [
+"Guard's Boots",
+0.1057,
+null
+],
+"250505": [
+"Protector's Boots",
+0.1061,
+null
+],
+"250506": [
+"Acolyte's Boots",
+0.1065,
+null
+],
+"250507": [
+"Crusader's Boots",
+0.1069,
+null
+],
+"250508": [
+"Veteran's Gloves",
+0.0487,
+null
+],
+"250509": [
+"Guard's Gloves",
+0.0489,
+null
+],
+"250510": [
+"Protector's Gloves",
+0.0504,
+null
+],
+"250511": [
+"Acolyte's Gloves",
+0.0506,
+null
+],
+"250512": [
+"Crusader's Gloves",
+0.0508,
+null
+],
+"250513": [
+"Veteran's Chain Belt",
+0.0335,
+null
+],
+"250514": [
+"Guard's Chain Belt",
+0.0336,
+null
+],
+"250515": [
+"Protector's Chain Belt",
+0.0337,
+null
+],
+"250516": [
+"Acolyte's Chain Belt",
+0.0339,
+null
+],
+"250517": [
+"Crusader's Chain Belt",
+0.034,
+null
+],
+"250518": [
+"Veteran's Silvered Chain Shirt",
+0.2464,
+null
+],
+"250519": [
+"Guard's Silvered Chain Shirt",
+0.2473,
+null
+],
+"250520": [
+"Protector's Silvered Chain Shirt",
+0.2482,
+null
+],
+"250521": [
+"Acolyte's Silvered Chain Shirt",
+0.2491,
+null
+],
+"250522": [
+"Crusader's Silvered Chain Shirt",
+0.25,
+null
+],
+"250523": [
+"Veteran's Silvered Chain Leggings",
+0.334,
+null
+],
+"250524": [
+"Guard's Silvered Chain Leggings",
+0.3352,
+null
+],
+"250525": [
+"Protector's Silvered Chain Leggings",
+0.3363,
+null
+],
+"250526": [
+"Acolyte's Silvered Chain Leggings",
+0.3137,
+null
+],
+"250527": [
+"Crusader's Silvered Chain Leggings",
+0.3149,
+null
+],
+"250528": [
+"Veteran's Silvered Chain Helm",
+0.1439,
+null
+],
+"250529": [
+"Guard's Silvered Chain Helm",
+0.1444,
+null
+],
+"250530": [
+"Protector's Silvered Chain Helm",
+0.145,
+null
+],
+"250531": [
+"Acolyte's Silvered Chain Helm",
+0.1455,
+null
+],
+"250532": [
+"Crusader's Silvered Chain Helm",
+0.146,
+null
+],
+"250533": [
+"Hard Gold Cuirass",
+0.3929,
+null
+],
+"250534": [
+"Hard Gold Boots",
+0.3268,
+null
+],
+"250535": [
+"Hard Gold Bracers",
+0.2634,
+null
+],
+"250536": [
+"Hard Gold Leggings",
+0.5711,
+null
+],
+"250537": [
+"Hard Gold Coif",
+0.5036,
+null
+],
+"250538": [
+"Hard Gold Gauntlet",
+0.3354,
+null
+],
+"250539": [
+"Hard Gold Pauldrons",
+0.5073,
+null
+],
+"250540": [
+"Shining Mithril Breastplate",
+1.1586,
+null
+],
+"250541": [
+"Shining Mithril Pauldrons",
+0.8704,
+null
+],
+"250542": [
+"Shining Mithril Boots",
+0.811,
+null
+],
+"250543": [
+"Shining Mithril Helm",
+1.0255,
+null
+],
+"250544": [
+"Shining Mithril Pants",
+1.4716,
+null
+],
+"250545": [
+"Shining Mithril Gauntlet",
+0.7428,
+null
+],
+"250546": [
+"Officer's Boots",
+0.4966,
+null
+],
+"250547": [
+"Sentinel's Boots",
+0.5016,
+null
+],
+"250548": [
+"Warder's Boots",
+0.5016,
+null
+],
+"250549": [
+"Prefect's Boots",
+0.5016,
+null
+],
+"250550": [
+"Justicar's Boots",
+0.5016,
+null
+],
+"250551": [
+"Officer's Gloves",
+0.6687,
+null
+],
+"250552": [
+"Sentinel's Gloves",
+0.662,
+null
+],
+"250553": [
+"Warder's Gloves",
+0.662,
+null
+],
+"250554": [
+"Prefect's Gloves",
+0.662,
+null
+],
+"250555": [
+"Justicar's Gloves",
+0.6754,
+null
+],
+"250556": [
+"Officer's Belt",
+0.1378,
+null
+],
+"250557": [
+"Sentinel's Belt",
+0.1337,
+null
+],
+"250558": [
+"Warder's Belt",
+0.1378,
+null
+],
+"250559": [
+"Prefect's Belt",
+0.1392,
+null
+],
+"250560": [
+"Justicar's Belt",
+0.1365,
+null
+],
+"250561": [
+"Officer's Sabatons",
+1.5856,
+null
+],
+"250562": [
+"Sentinel's Sabatons",
+1.5918,
+null
+],
+"250563": [
+"Warder's Sabatons",
+1.5979,
+null
+],
+"250564": [
+"Prefect's Sabatons",
+1.6041,
+null
+],
+"250565": [
+"Justicar's Sabatons",
+1.6101,
+null
+],
+"250566": [
+"Officer's Gauntlet",
+0.385,
+null
+],
+"250567": [
+"Sentinel's Gauntlet",
+0.3864,
+null
+],
+"250568": [
+"Warder's Gauntlet",
+0.3878,
+null
+],
+"250569": [
+"Prefect's Gauntlet",
+0.3893,
+null
+],
+"250570": [
+"Justicar's Gauntlet",
+0.3908,
+null
+],
+"250571": [
+"Officer's Waistguard",
+1.3177,
+null
+],
+"250572": [
+"Sentinel's Waistguard",
+1.3225,
+null
+],
+"250573": [
+"Warder's Waistguard",
+1.3274,
+null
+],
+"250574": [
+"Prefect's Waistguard",
+1.3677,
+null
+],
+"250575": [
+"Justicar's Waistguard",
+1.3726,
+null
+],
+"250576": [
+"Officer's Pauldrons",
+1.2276,
+null
+],
+"250577": [
+"Sentinel's Pauldrons",
+1.232,
+null
+],
+"250578": [
+"Warder's Pauldrons",
+1.2364,
+null
+],
+"250579": [
+"Prefect's Pauldrons",
+1.2408,
+null
+],
+"250580": [
+"Justicar's Pauldrons",
+1.245,
+null
+],
+"250581": [
+"Officer's Wristguards",
+0.939,
+null
+],
+"250582": [
+"Sentinel's Wristguards",
+0.9426,
+null
+],
+"250583": [
+"Warder's Wristguards",
+0.9462,
+null
+],
+"250584": [
+"Prefect's Wristguards",
+0.9498,
+null
+],
+"250585": [
+"Justicar's Wristguards",
+0.9535,
+null
+],
+"250586": [
+"Blessed Plate Pauldrons",
+1.3467,
+null
+],
+"250587": [
+"Blessed Plate Boots",
+1.3517,
+null
+],
+"250588": [
+"Blessed Plate Gauntlet",
+1.0241,
+null
+],
+"250589": [
+"Imperial Plate Gauntlets",
+1.2244,
+null
+],
+"250590": [
+"Blessed Plate Bracers",
+1.2621,
+null
+],
+"250591": [
+"Blessed Plate Leggings",
+2.8034,
+null
+],
+"250592": [
+"Blessed Plate Belt",
+1.4148,
+null
+],
+"250593": [
+"Blessed Plate Helm",
+2.2196,
+null
+],
+"250594": [
+"Blessed Plate Chest",
+3.1247,
+null
+],
+"250602": [
+"Brass Knuckles",
+0.1562,
+null
+],
+"250603": [
+"Bronze Dory",
+0.0488,
+null
+],
+"250604": [
+"Iron Fists",
+0.4754,
+null
+],
+"250605": [
+"Steel Spear",
+0.2501,
+null
+],
+"250606": [
+"Iron Morningstar",
+0.9416,
+null
+],
+"250607": [
+"Mithril Shortsword",
+1.1906,
+null
+],
+"250608": [
+"Mithril Warhammer",
+0.4356,
+null
+],
+"250609": [
+"Mithril Claws",
+0.4079,
+null
+],
+"250610": [
+"Mithril Claymore",
+2.047,
+null
+],
+"250611": [
+"Mithril Stiletto",
+0.4133,
+null
+],
+"250612": [
+"Charged Mithril Battleaxe",
+1.0273,
+null
+],
+"250613": [
+"Thorium Greatmace",
+4.8384,
+null
+],
+"250614": [
+"Thorium Cestus",
+3.8843,
+null
+],
+"250615": [
+"Thorium Poleaxe",
+5.4752,
+null
+],
+"250616": [
+"Bold Dirk",
+4.0772,
+null
+],
+"250620": [
+"Gemmed Copper Boots",
+0.0203,
+null
+],
+"250621": [
+"Strange Copper Boots",
+0.0191,
+null
+],
+"251291": [
+"Heavy Thorium Bar",
+0.15,
+null
+],
+"273086": [
+"Blueprint: Anvil",
+0.0375,
+null
+],
+"275622": [
+"Goregasher Grips",
+1.5752,
+null
+],
+"275623": [
+"Goregasher Support",
+1.5809,
+null
+],
+"275624": [
+"Goregasher Stompers",
+2.3622,
+null
+],
+"275625": [
+"Clutchlord's Grips",
+1.5927,
+null
+],
+"275626": [
+"Clutchlord's Support",
+1.5986,
+null
+],
+"275627": [
+"Clutchlord's Stompers",
+2.3882,
+null
+],
+"276992": [
+"Cloudy Skyforged Chainmail",
+0.0,
+null
+],
+"276993": [
+"Cloudy Skyforged Wristguards",
+0.0,
+null
+],
+"276994": [
+"Cloudy Skyforged Gauntlets",
+0.0,
+null
+],
+"276995": [
+"Cloudy Skyforged Chain",
+0.0,
+null
+],
+"276996": [
+"Cloudy Skyforged Legguards",
+0.0,
+null
+],
+"276997": [
+"Cloudy Skyforged Greaves",
+0.0,
+null
+],
+"277016": [
+"Azure Skyforged Chainmail",
+0.0,
+null
+],
+"277017": [
+"Azure Skyforged Wristguards",
+0.0,
+null
+],
+"277018": [
+"Azure Skyforged Gauntlets",
+0.0,
+null
+],
+"277019": [
+"Azure Skyforged Chain",
+0.0,
+null
+],
+"277020": [
+"Azure Skyforged Legguards",
+0.0,
+null
+],
+"277021": [
+"Azure Skyforged Greaves",
+0.0,
+null
+],
+"277040": [
+"Cloudy Skyforged Helm",
+0.0,
+null
+],
+"277041": [
+"Cloudy Skyforged Pauldrons",
+0.0,
+null
+],
+"277048": [
+"Azure Skyforged Helm",
+0.0,
+null
+],
+"277049": [
+"Azure Skyforged Pauldrons",
+0.0,
+null
+],
+"277672": [
+"Rough Copper Chain Boots",
+0.0049,
+null
+],
+"279944": [
+"Sharpening Wheel",
+0.0,
+null
+],
+"279988": [
+"Anvil",
+0.0,
+null
+],
+"285279": [
+"Cracked Blacksmith Hammer",
+0.1411,
+null
+],
+"285280": [
+"Mithril Blacksmith Hammer",
+0.7658,
+null
+],
+"285281": [
+"Arcanite Blacksmith Hammer",
+2.6186,
+null
+]
+}

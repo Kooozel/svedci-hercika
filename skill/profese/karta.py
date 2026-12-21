@@ -132,7 +132,7 @@ def karta(c):
 <th class="r" style="width:13%">Materiál/ks</th><th class="r" style="width:17%">Prodej/ks</th><th class="r" style="width:13%">Krok</th></tr>{"".join(radky)}</table>
 {alt}<div class="cols"><div><h2>Nakoupit</h2><p>{nakup}</p></div><div><h2>Na čem to stojí</h2><p>{rizika}</p></div></div>
 <p class="f">Ceny v goldech. Prodej/ks = 95 % nejnižší z ceny teď, mediánu 7 a 30 dní, nejméně vendor; na aukci
-nejvýš 2× denní prodej, zbytek vendor.{"" if vlastni else " Zlata najednou = nákup na nejdražší krok, když se každý krok před dalším prodá."}{" Vlastní suroviny jsou v materiálu oceněné cenou na aukci." if vlastni else ""} Kusy jsou průměr (žlutý a zelený recept dá bod jen s pravděpodobností).{f" Cesta nahoře počítá čas: každý kus navíc jako {cislo(c['cas'])} g; srovnání ukazuje cesty, které žádná jiná nepřekoná zároveň v goldech i v kusech." if c.get("cas") else ""} Zdroje: Blizzard API, Wowhead Forever, wow.gg.</p>
+nejvýš 2× denní prodej, zbytek vendor.{"" if vlastni else " Zlata najednou = nákup na nejdražší krok, když se každý krok před dalším prodá."}{" Vlastní suroviny jsou v materiálu oceněné cenou na aukci." if vlastni else ""} Kusy jsou průměr (žlutý a zelený recept dá bod jen s pravděpodobností).{f" Cesta nahoře počítá čas: každý kus navíc jako {cislo(c['cas'])} g; srovnání ukazuje cesty, které žádná jiná nepřekoná zároveň v goldech i v kusech." if c.get("cas") else ""} Zdroje: Blizzard API, Wowhead Forever. Data by Umbral Market (umbralmarket.com/forever).</p>
 </div></body></html>"""
 
 
@@ -179,7 +179,7 @@ def karta_zisk(c, top=8):
 {dole}
 <p class="f">* recept od vendora, nahoře se nepočítá, dokud neověříš, že je k mání. Ceny v goldech. Prodej/ks = 95 % nejnižší z ceny teď, mediánu 7 a 30 dní. Zisk/den počítá nejvýš
 {c["odbyt_max"]} kusů denně a nejvýš {round(c["odbyt_podil"] * 100)} % denních prodejů trhu; bez údaje o prodejích 1 kus denně.
-Suroviny, které postava umí vyrobit (bolty, nitě), jsou za cenu výroby. Zdroje: Blizzard API, Wowhead Forever, wow.gg.</p>
+Suroviny, které postava umí vyrobit (bolty, nitě), jsou za cenu výroby. Zdroje: Blizzard API, Wowhead Forever. Data by Umbral Market (umbralmarket.com/forever).</p>
 </div></body></html>"""
 
 

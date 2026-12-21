@@ -2,7 +2,7 @@
 
 python3 zisk.py --postava <slug> --profese Tailoring [--skill 232] [--vlastni id,id] [--trh normal.horde.eu]
                 [--out zisk.json]
-Recepty z recepty/<Profese>.json, skill a známé recepty z Blizzard API, ceny z wow.gg (aukce.py).
+Recepty z recepty/<Profese>.json, skill a známé recepty z Blizzard API, ceny z Umbral Market (aukce.py).
 Zisk za den = zisk za kus × odbyt; odbyt je nejvýš ODBYT_MAX kusů denně a nejvýš ODBYT_PODIL trhu,
 protože prodávají i ostatní. Výsledek je JSON pro karta.py a tabulka v markdownu na stdout.
 """
@@ -91,7 +91,7 @@ def main():
             nesehnatelne.append({"recept": jmeno, "zisk_ks": round(zisk_ks, 2),
                                  "zdroj": "/".join(ZDROJ.get(z, str(z)) for z in kde) or "?"})
             continue
-        # bez údaje o prodejích (wow.gg ho u vzácných kusů nemá) počítáme s 1 kusem denně
+        # bez údaje o prodejích (TSM ho u vzácných kusů nemá) počítáme s 1 kusem denně
         odbyt = (min(ODBYT_MAX, ODBYT_PODIL * prodej_den) if prodej_den else 1) / ks_vyrobek
         if jmeno in COOLDOWN_DNI:
             odbyt = min(odbyt, 1 / COOLDOWN_DNI[jmeno])

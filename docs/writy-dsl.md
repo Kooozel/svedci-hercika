@@ -5,7 +5,7 @@ Stav k 10. 12. 2026, po hotfixu z 8. 12. Zdroje: Wowhead guide
 a [Craftsman's Writs](https://www.wowhead.com/forever/guide/professions/craftsmans-writs-overview-recipes-rewards)
 (oba aktualizované 9. 12.); prahy reputace a odměna za první bednu jsou z komentářů pod guidem
 z doby před hotfixem. Ceny z aukce se rychle mění, proto tu nejsou; aktuální jsou na
-<https://wow.gg/auction-house/forever> (Horde, EU).
+<https://umbralmarket.com/forever> (PvE Horde, EU), v Claude Code přes MCP Umbral Market.
 
 ## Jak to funguje
 

@@ -58,6 +58,20 @@ výsledek patří do scratchpadu, nikdy do repa.
    neví: vynechané quest a vendor recepty, odhadované prodeje za den a zda je plán na aukci
    opravdu k mání.
 
+## Ceny z aukce (Umbral Market)
+
+- Skripty berou ceny přes `aukce.py` z REST API Umbral Market: celý scan aukce a 90denní denní
+  historii dvěma dotazy na dům, s mezipamětí na hodinu. Trh je `--trh normal.horde.eu`
+  (ruleset normal|pvp|rp|rppvp, frakce alliance|horde|neutral). Ceny u vendora Umbral nemá:
+  `aukce.py` je jednou stáhne z wow.gg do `recepty/vendor.json`; přibydou-li, commitni ho.
+- MCP „Umbral Market“ (`search_items`, `get_item_prices`, `get_price_history`,
+  `get_market_overview`) slouží k rychlým otázkám v chatu, ne do výpočtu: cena jednoho předmětu,
+  zda plán nebo vzácný materiál je teď na aukci, vývoj ceny před nákupem a kontrola, jestli
+  `get_market_overview` (rubrika crafts that pay) nenabízí ziskový recept, který `zisk.py` vynechal.
+  Party ptej `realm: pve` a `faction: horde`, jinou aukci jen na Kozlovo slovo.
+- Licence: kde ceny jdou ven (karta, text partě), stojí „Data by Umbral Market“
+  (umbralmarket.com/forever). Karta to má v patičce; do textu partě přidej řádek s odkazem.
+
 ## Jak skripty počítají
 
 - **Prodej** = 95 % nejnižší z aktuální ceny, mediánu 7 dní a mediánu 30 dní, nejméně cena
@@ -67,6 +81,8 @@ výsledek patří do scratchpadu, nikdy do repa.
   podle toho, co je nejlevnější.
 - **Zisk za den** = zisk za kus × odbyt; odbyt je nejvýš 20 kusů denně a nejvýš čtvrtina denních
   prodejů trhu, u receptů s cooldownem podle cooldownu.
+- **Prodeje za den** jsou z TSM přes Umbral: průměr na jednu aukci regionu, ne součet. Blackwater
+  (neutral) si bere 15 % místo 5 %; `AH_PODIL` počítá s frakční aukcí.
 - **Prahy z Wowheadu opravuje hra** (`opravy.py`). Známý recept má práh učení nejvýš aktuální
   skill. Barvy, které Kozel nebo parta vidí ve hře (screen knihy receptů), zapiš do
   `recepty/pozorovani.json` (recept, skill, barva); prahy se posunou co nejméně, aby seděly.

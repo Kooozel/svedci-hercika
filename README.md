@@ -10,4 +10,4 @@ python3 -m unittest discover -s tests     # testy bez sítě a klíčů
 ```
 
 `skill/profese` je skill pro Claude Code: nejlevnější cesta levelování profese s cenami z aukce
-(wow.gg), recepty z Wowheadu a skillem z API, výstupem je karta PNG.
+(Umbral Market), recepty z Wowheadu a skillem z API, výstupem je karta PNG.

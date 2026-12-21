@@ -13,4 +13,6 @@ Stránka party ve WoW Forever (`build.py` → `site/`), addon `addon/SvedciKroni
 - Titul tvrdí jen to, co dokazuje jeho statistika (žádná příčina smrti, role, třída ani místo navíc); dungeon
   a zóna jen v kronice a v titulech bossů toho dungeonu.
 - Hospodský humor jen v titulech, kronice a hláškách bossů; jinde na stránce čísla.
+- Ceny z aukce (profese, upgrady, writy) ber z MCP Umbral Market, aukce party je `realm: pve`, `faction: horde`, EU.
+  Kde ceny jdou ven (karta, text partě, stránka), stojí u nich odkaz „Data by Umbral Market“ (umbralmarket.com/forever).
 - API klíče jen načíst ve vnořeném shellu (`set -a; . <soubor>`), soubor nikdy nečti ani nevypisuj.
