@@ -421,6 +421,1290 @@
      "start": "dungeon",
      "note": "Mason Connery po posledním bossovi, jen když The Questioner zůstane naživu"}
    ]
+  },
+  "Sunken Temple": {
+   "source": "https://www.wowhead.com/forever/guide/the-temple-of-atalhakkar-dungeon-overview-location-rewards",
+   "tavern": "https://www.warcrafttavern.com/forever/guides/sunken-temple-quests/",
+   "checked": "2026-12-22",
+   "quests": [
+    {
+     "id": 1446,
+     "name": "Jammal'an the Prophet",
+     "req": 38,
+     "sharable": true,
+     "start": "Atal'ai Exile (jihozápadně od Altar of Zul, The Hinterlands 33 75)",
+     "zone": "The Hinterlands",
+     "boss": "Jammal'an the Prophet",
+     "note": "hlava bosse Jammal'an the Prophet"
+    },
+    {
+     "id": 1445,
+     "name": "The Temple of Atal'Hakkar",
+     "req": 38,
+     "sharable": true,
+     "start": "Fel'zerul (Stonard, Swamp of Sorrows 47 54)",
+     "zone": "Swamp of Sorrows",
+     "pre": {
+      "name": "Pool of Tears (Fel'zerul, artefakty kolem chrámu), The Atal'ai Exile, Return to Fel'Zerul",
+      "ids": [
+       1424,
+       1429,
+       1444
+      ]
+     },
+     "note": "20 Fetish of Hakkar z elitních trollů uvnitř"
+    },
+    {
+     "id": 3446,
+     "name": "Into the Depths",
+     "req": 46,
+     "sharable": false,
+     "start": "Marvon Rivetseeker (Broken Pillar, Tanaris 52 45)",
+     "zone": "Tanaris",
+     "pre": {
+      "name": "The Sunken Temple (Witch Doctor Uzer'i, Camp Mojache, Feralas), The Stone Circle (truhla v Ratchetu)",
+      "ids": [
+       3380,
+       3444
+      ]
+     },
+     "note": "najít Altar of Hakkar dole v Pit of Refuse a kliknout na něj"
+    },
+    {
+     "id": 3447,
+     "name": "Secret of the Circle",
+     "req": 46,
+     "sharable": false,
+     "start": "Marvon Rivetseeker (Broken Pillar, Tanaris 52 45)",
+     "zone": "Tanaris",
+     "boss": "Atal'alarion",
+     "pre": {
+      "name": "The Sunken Temple (Witch Doctor Uzer'i, Camp Mojache, Feralas), The Stone Circle (truhla v Ratchetu)",
+      "ids": [
+       3380,
+       3444
+      ]
+     },
+     "note": "sochy na balkonech klikat v pořadí jih, sever, jihozápad, jihovýchod, severozápad, severovýchod; po Atal'alarionovi kliknout na Idol of Hakkar uprostřed"
+    },
+    {
+     "id": 4146,
+     "name": "Zapper Fuel",
+     "req": 47,
+     "sharable": false,
+     "start": "Liv Rizzlefix (Ratchet, The Barrens 62 38)",
+     "zone": "The Barrens",
+     "pre": {
+      "name": "Larion and Muigin (Larion, Un'Goro Crater), Marvon's Workshop",
+      "ids": [
+       4145,
+       4147
+      ]
+     },
+     "note": "5 Atal'ai Haze z Deep Lurkerů, Murk Wormů a Saturated Ooze, hned po schodech dolů vpravo od vchodu"
+    },
+    {
+     "id": 3528,
+     "name": "The God Hakkar",
+     "req": 40,
+     "sharable": true,
+     "start": "Yeh'kinya (Steamwheedle Port, Tanaris 67 22)",
+     "zone": "Tanaris",
+     "boss": "Avatar of Hakkar",
+     "pre": {
+      "name": "Screecher Spirits (Yeh'kinya, Tanaris), The Prophecy of Mosh'aru (Zul'Farrak), The Ancient Egg (Jintha'Alor, The Hinterlands)",
+      "ids": [
+       3520,
+       3527,
+       4787
+      ]
+     },
+     "note": "Egg of Hakkar použít v Sanctum of the Fallen God, z Avatar of Hakkar vzít Essence of Hakkar"
+    },
+    {
+     "id": 3373,
+     "name": "The Essence of Eranikus",
+     "req": 48,
+     "sharable": false,
+     "start": "dungeon",
+     "boss": "Shade of Eranikus",
+     "note": "Essence of Eranikus z posledního bosse, odevzdat v ohništi v rohu jeho místnosti"
+    },
+    {
+     "id": 8232,
+     "name": "The Green Drake",
+     "req": 50,
+     "sharable": false,
+     "start": "Ogtinc (útesy severovýchodně od Ruins of Eldarath, Azshara)",
+     "zone": "Azshara",
+     "boss": "Morphaz",
+     "pre": {
+      "name": "The Hunter's Charm (hunter trenér), Courser Antlers, Wavethrashing (Azshara)",
+      "ids": [
+       8151,
+       8153,
+       8231
+      ]
+     },
+     "note": "Tooth of Morphaz z bosse Morphaz"
+    },
+    {
+     "id": 8253,
+     "name": "Destroy Morphaz",
+     "req": 50,
+     "sharable": false,
+     "start": "Archmage Xylem (věž nad Azsharou, teleport od Sanath Lim-yo)",
+     "zone": "Azshara",
+     "boss": "Morphaz",
+     "pre": {
+      "name": "Magecraft (mage trenér), Magic Dust, The Siren's Coral (Azshara)",
+      "ids": [
+       8250,
+       8251,
+       8252
+      ]
+     },
+     "note": "Arcane Shard z bosse Morphaz"
+    },
+    {
+     "id": 8257,
+     "name": "Blood of Morphaz",
+     "req": 50,
+     "sharable": false,
+     "start": "Ogtinc (útesy severovýchodně od Ruins of Eldarath, Azshara)",
+     "zone": "Azshara",
+     "boss": "Morphaz",
+     "pre": {
+      "name": "Cenarion Aid (priest trenér), Of Coursers We Know, The Ichor of Undeath (Azshara, ichor jde koupit na aukci)",
+      "ids": [
+       8254,
+       8255,
+       8256
+      ]
+     },
+     "note": "Blood of Morphaz z bosse Morphaz, odevzdat Greta Mosshoof v Emerald Sanctuary (Felwood)"
+    },
+    {
+     "id": 8422,
+     "name": "Trolls of a Feather",
+     "req": 50,
+     "sharable": false,
+     "start": "Impsy (Bloodvenom Falls, Felwood)",
+     "zone": "Felwood",
+     "pre": {
+      "name": "An Imp's Request (warlock trenér, chce Felcloth), Hot and Itchy, The Wrong Stuff (Felwood)",
+      "ids": [
+       8419,
+       8420,
+       8421
+      ]
+     },
+     "note": "po dvou Amber, Blue a Green Voodoo Feather ze šesti trollích minibossů na balkonech (Gasher, Zul'Lor, Hukku, Mijan, Loro, Zolo)"
+    },
+    {
+     "id": 9053,
+     "name": "A Better Ingredient",
+     "req": 50,
+     "sharable": false,
+     "start": "Torwa Pathfinder (vstup do Un'Goro Crater z Tanaris)",
+     "zone": "Un'Goro Crater",
+     "boss": "Atal'alarion",
+     "pre": {
+      "name": "Torwa Pathfinder (druid trenér), Bloodpetal Poison, Toxic Test (bodnout Devilsaura)",
+      "ids": [
+       9063,
+       9052,
+       9051
+      ]
+     },
+     "note": "Putrid Vine z Atal'alariona, vyvolá se sochami na balkonech"
+    },
+    {
+     "id": 8425,
+     "name": "Voodoo Feathers",
+     "req": 50,
+     "sharable": false,
+     "start": "Fallen Hero of the Horde (Swamp of Sorrows, u vstupu do Blasted Lands)",
+     "zone": "Swamp of Sorrows",
+     "pre": {
+      "name": "A Troubled Spirit (warrior trenér), Warrior Kinship, War on the Shadowsworn (Blasted Lands)",
+      "ids": [
+       8417,
+       8423,
+       8424
+      ]
+     },
+     "note": "po dvou Amber, Blue a Green Voodoo Feather ze šesti trollích minibossů na balkonech (Gasher, Zul'Lor, Hukku, Mijan, Loro, Zolo)"
+    },
+    {
+     "id": 8236,
+     "name": "The Azure Key",
+     "req": 50,
+     "sharable": false,
+     "start": "Archmage Xylem (věž nad Azsharou, teleport od Sanath Lim-yo)",
+     "zone": "Azshara",
+     "boss": "Morphaz",
+     "pre": {
+      "name": "A Simple Request (rogue trenér), Sealed Azure Bag, Encoded Fragments (Azshara)",
+      "ids": [
+       8233,
+       8234,
+       8235
+      ]
+     },
+     "note": "Azure Key z bosse Morphaz, odevzdat Lord Jorach Ravenholdt (Ravenholdt Manor)"
+    }
+   ]
+  },
+  "Blackrock Depths": {
+   "source": "https://www.wowhead.com/forever/guide/blackrock-depths-dungeon-overview-location-rewards",
+   "tavern": "https://www.warcrafttavern.com/forever/guides/blackrock-depths-quests/",
+   "checked": "2026-12-22",
+   "quests": [
+    {
+     "id": 4081,
+     "name": "KILL ON SIGHT: Dark Iron Dwarves",
+     "req": 48,
+     "sharable": true,
+     "start": "plakát WANTED (Kargath, Badlands 4 47)",
+     "zone": "Badlands",
+     "note": "15 Anvilrage Guardsman, 10 Anvilrage Warden a 5 Anvilrage Footman, hned na začátku"
+    },
+    {
+     "id": 4082,
+     "name": "KILL ON SIGHT: High Ranking Dark Iron Officials",
+     "req": 50,
+     "sharable": false,
+     "start": "plakát KILL ON SIGHT (Kargath, Badlands 4 47)",
+     "zone": "Badlands",
+     "pre": {
+      "name": "KILL ON SIGHT: Dark Iron Dwarves",
+      "ids": [
+       4081
+      ]
+     },
+     "note": "po 10 Anvilrage Medic, Soldier a Officer"
+    },
+    {
+     "id": 4132,
+     "name": "Operation: Death to Angerforge",
+     "req": 52,
+     "sharable": false,
+     "start": "Warlord Goretooth (Kargath, Badlands 6 47)",
+     "zone": "Badlands",
+     "boss": "General Angerforge",
+     "pre": {
+      "name": "oba KILL ON SIGHT, Grark Lorkrub (Lexlort, Kargath) a dlouhý doprovod Precarious Predicament",
+      "ids": [
+       4081,
+       4082,
+       4122,
+       4121
+      ]
+     },
+     "note": "zabít General Angerforge"
+    },
+    {
+     "id": 3906,
+     "name": "Disharmony of Flame",
+     "req": 48,
+     "sharable": true,
+     "start": "Thunderheart (Kargath, Badlands 4 48)",
+     "zone": "Badlands",
+     "at": "venku před vchodem",
+     "note": "zabít Overmaster Pyron; otevře Disharmony of Fire, The Last Element a Commander Gor'shak"
+    },
+    {
+     "id": 3907,
+     "name": "Disharmony of Fire",
+     "req": 48,
+     "sharable": false,
+     "start": "Thunderheart (Kargath, Badlands 4 48)",
+     "zone": "Badlands",
+     "boss": "Lord Incendius",
+     "pre": {
+      "name": "Disharmony of Flame",
+      "ids": [
+       3906
+      ]
+     },
+     "note": "Tablet of Kurniya z bosse Lord Incendius"
+    },
+    {
+     "id": 7201,
+     "name": "The Last Element",
+     "req": 48,
+     "sharable": true,
+     "start": "Shadowmage Vivian Lagrave (Kargath, Badlands 3 48)",
+     "zone": "Badlands",
+     "pre": {
+      "name": "Disharmony of Flame",
+      "ids": [
+       3906
+      ]
+     },
+     "note": "10 Essence of the Elements z elementálů a golemů uvnitř"
+    },
+    {
+     "id": 3981,
+     "name": "Commander Gor'shak",
+     "req": 48,
+     "sharable": false,
+     "start": "Galamav the Marksman (Kargath, Badlands 6 47)",
+     "zone": "Badlands",
+     "pre": {
+      "name": "Disharmony of Flame",
+      "ids": [
+       3906
+      ]
+     },
+     "note": "Gor'shak sedí v cele kousek od vchodu, klíč Prison Cell Key padá z High Interrogator Gerstahn. Naváže What Is Going On?: ubránit ho proti vlně elit"
+    },
+    {
+     "id": 4003,
+     "name": "The Royal Rescue",
+     "req": 48,
+     "sharable": false,
+     "start": "Thrall (Valley of Wisdom, Orgrimmar 32 38)",
+     "zone": "Orgrimmar",
+     "boss": "Emperor Dagran Thaurissan",
+     "pre": {
+      "name": "Commander Gor'shak, dvakrát What Is Going On? (uvnitř), The Eastern Kingdoms (Thrall)",
+      "ids": [
+       3981,
+       3982,
+       4001,
+       4002
+      ]
+     },
+     "note": "zabít Emperor Dagran Thaurissan a nechat naživu Princess Moira Bronzebeard"
+    },
+    {
+     "id": 4134,
+     "name": "Lost Thunderbrew Recipe",
+     "req": 50,
+     "sharable": true,
+     "start": "Shadowmage Vivian Lagrave (Kargath, Badlands 3 48)",
+     "zone": "Badlands",
+     "boss": "Hurley Blackbreath",
+     "note": "Lost Thunderbrew Recipe z Hurley Blackbreath: objeví se, když se v Grim Guzzler rozbijí 3 sudy"
+    },
+    {
+     "id": 4063,
+     "name": "The Rise of the Machines",
+     "req": 52,
+     "sharable": false,
+     "start": "Lotwil Veriatus (Badlands 25 44)",
+     "zone": "Badlands",
+     "boss": "Golem Lord Argelmach",
+     "pre": {
+      "name": "The Rise of the Machines (Hierophant Theodora Mulvadania, Kargath), dva díly",
+      "ids": [
+       4061,
+       4062
+      ]
+     },
+     "note": "hlava bosse Golem Lord Argelmach a 10 Intact Elemental Core z golemů"
+    },
+    {
+     "id": 97197,
+     "name": "Fragment of the Firelands",
+     "req": 46,
+     "sharable": true,
+     "start": "Alaana Stormwalker (Skywatcher Plateau, Mulgore 33 22)",
+     "zone": "Mulgore",
+     "boss": "Magmus",
+     "note": "Fragment of the Firelands z bosse Magmus"
+    },
+    {
+     "id": 4136,
+     "name": "Ribbly Screwspigot",
+     "req": 50,
+     "sharable": true,
+     "start": "Yuka Screwspigot (Flame Crest, Burning Steppes 66 21)",
+     "zone": "Burning Steppes",
+     "boss": "Ribbly Screwspigot",
+     "note": "Ribbly's Head z Ribbly Screwspigot v Grim Guzzler"
+    },
+    {
+     "id": 4123,
+     "name": "The Heart of the Mountain",
+     "req": 50,
+     "sharable": true,
+     "start": "Maxwort Uberglint (Flame Crest, Burning Steppes 65 23)",
+     "zone": "Burning Steppes",
+     "boss": "Watchman Doomgrip",
+     "note": "12 Relic Coffer Key z nepřátel otevře Black Vault, po Watchman Doomgrip se objeví The Heart of the Mountain"
+    },
+    {
+     "id": 3802,
+     "name": "Dark Iron Legacy",
+     "req": 48,
+     "sharable": false,
+     "start": "Franclorn Forgewright (stavba na řetězech uprostřed Blackrock Mountain, vidí ho jen mrtvý)",
+     "zone": "Blackrock Mountain",
+     "boss": "Fineous Darkvire",
+     "pre": {
+      "name": "Dark Iron Legacy, první díl u stejného ducha",
+      "ids": [
+       3801
+      ]
+     },
+     "note": "Ironfel z Fineous Darkvire položit na Monument of Franclorn Forgewright; odměna je Shadowforge Key"
+    },
+    {
+     "id": 4024,
+     "name": "A Taste of Flame",
+     "req": 52,
+     "sharable": false,
+     "start": "Cyrus Therepentous (jeskyně na severovýchodě, Burning Steppes 95 31)",
+     "zone": "Burning Steppes",
+     "boss": "Bael'Gar",
+     "pre": {
+      "name": "dlouhý řetěz od Divine Retribution (Searing Gorge) po Trinkets..., pak první A Taste of Flame",
+      "ids": [
+       3441,
+       3442,
+       3443,
+       3452,
+       3453,
+       3454,
+       3462,
+       3463,
+       3481,
+       4023
+      ]
+     },
+     "note": "na mrtvého Bael'Gara použít Altered Black Dragonflight Molt"
+    },
+    {
+     "id": 4201,
+     "name": "The Love Potion",
+     "req": 50,
+     "sharable": false,
+     "start": "dungeon",
+     "note": "Mistress Nagmara v Grim Guzzler: 4 Gromsblood, 10 Giant Silver Vein (Azshara) a lahvička naplněná v Un'Goro"
+    },
+    {
+     "id": 7848,
+     "name": "Attunement to the Core",
+     "req": 55,
+     "sharable": false,
+     "start": "Lothos Riftwaker (Blackrock Mountain)",
+     "zone": "Blackrock Mountain",
+     "note": "Core Fragment u portálu do Molten Core na konci dungeonu; vstup do raidu"
+    }
+   ]
+  },
+  "Blackrock Spire: Lower": {
+   "source": "https://www.wowhead.com/forever/guide/lower-blackrock-spire-dungeon-overview-location-rewards",
+   "tavern": "https://www.warcrafttavern.com/forever/guides/lower-blackrock-spire-quests/",
+   "checked": "2026-12-22",
+   "quests": [
+    {
+     "id": 4903,
+     "name": "Warlord's Command",
+     "req": 55,
+     "sharable": false,
+     "start": "Warlord Goretooth (Kargath, Badlands 5 47)",
+     "zone": "Badlands",
+     "boss": "Overlord Wyrmthalak",
+     "note": "War Master Voone, Highlord Omokk, Overlord Wyrmthalak a svitek Important Blackrock Documents, leží u jednoho z nich. Začátek attunementu na Onyxii"
+    },
+    {
+     "id": 4724,
+     "name": "The Pack Mistress",
+     "req": 55,
+     "sharable": true,
+     "start": "Galamav the Marksman (Kargath, Badlands 6 47)",
+     "zone": "Badlands",
+     "boss": "Halycon",
+     "note": "zabít bosse Halycon"
+    },
+    {
+     "id": 4981,
+     "name": "Operative Bijou",
+     "req": 55,
+     "sharable": true,
+     "start": "Lexlort (Kargath, Badlands 5 47)",
+     "zone": "Badlands",
+     "after": [
+      4982,
+      4983
+     ],
+     "note": "najít Bijou na římse nad Hordemar City"
+    },
+    {
+     "id": 4982,
+     "name": "Bijou's Belongings",
+     "req": 55,
+     "sharable": false,
+     "start": "dungeon",
+     "pre": {
+      "name": "Operative Bijou",
+      "ids": [
+       4981
+      ]
+     },
+     "note": "krabice s věcmi je v některém rohu Hordemar City dole, vrátit ji Bijou a zprávu odnést Lexlortovi"
+    },
+    {
+     "id": 4862,
+     "name": "En-Ay-Es-Tee-Why",
+     "req": 55,
+     "sharable": true,
+     "start": "Kibler (Flame Crest, Burning Steppes 65 21)",
+     "zone": "Burning Steppes",
+     "note": "15 Spire Spider Egg z vajec v pavoučích tunelech, občas vylezou pavouci"
+    },
+    {
+     "id": 4729,
+     "name": "Kibler's Exotic Pets",
+     "req": 55,
+     "sharable": false,
+     "start": "Kibler (Flame Crest, Burning Steppes 65 21)",
+     "zone": "Burning Steppes",
+     "boss": "Halycon",
+     "note": "živé Bloodaxe Worg Pup chytit do klece, jsou u bosse Halycon a v Hordemar City"
+    },
+    {
+     "id": 4866,
+     "name": "Mother's Milk",
+     "req": 55,
+     "sharable": true,
+     "start": "Ragged John (Flame Crest, Burning Steppes 65 23)",
+     "zone": "Burning Steppes",
+     "boss": "Mother Smolderweb",
+     "note": "nechat se otrávit od Mother Smolderweb a jed nedispelovat, dokud se quest neodevzdá"
+    },
+    {
+     "id": 4742,
+     "name": "Seal of Ascension",
+     "req": 57,
+     "sharable": false,
+     "start": "dungeon",
+     "boss": "Overlord Wyrmthalak",
+     "note": "klíč do Upper: Unadorned Seal of Ascension z nepřátel, pak drahokamy z Highlord Omokk, War Master Voone a Overlord Wyrmthalak pro Vaelana uvnitř"
+    },
+    {
+     "id": 4867,
+     "name": "Urok Doomhowl",
+     "req": 55,
+     "sharable": false,
+     "start": "dungeon",
+     "boss": "Urok Doomhowl",
+     "note": "Warosh hned na začátku. Omokk's Head a Roughshod Pike donést k Urok's Tribute Pile, přijdou vlny a Urok"
+    },
+    {
+     "id": 4788,
+     "name": "The Final Tablets",
+     "req": 40,
+     "sharable": false,
+     "start": "Prospector Ironboot (Steamwheedle Port, Tanaris 66 24)",
+     "zone": "Tanaris",
+     "boss": "War Master Voone",
+     "pre": {
+      "name": "Screecher Spirits (Yeh'kinya, Tanaris), The Prophecy of Mosh'aru (Zul'Farrak), The Ancient Egg (Jintha'Alor, The Hinterlands), The God Hakkar (Sunken Temple), The Lost Tablets of Mosh'aru (Eastern Plaguelands)",
+      "ids": [
+       3520,
+       3527,
+       4787,
+       3528,
+       5065
+      ]
+     },
+     "note": "Fifth Mosh'aru Tablet za Shadow Hunter Vosh'gajin, Sixth za War Master Voone"
+    }
+   ]
+  },
+  "Blackmaw Hold": {
+   "source": "https://www.wowhead.com/forever/guide/blackmaw-hold-dungeon-overview-location-rewards",
+   "tavern": "https://www.warcrafttavern.com/forever/guides/blackmaw-hold-quests/",
+   "checked": "2026-12-22",
+   "quests": [
+    {
+     "id": 97198,
+     "name": "Blackmaw Magic",
+     "req": 52,
+     "sharable": true,
+     "start": "Muln Earthfury (Skywatcher Plateau, Mulgore 33 22)",
+     "zone": "Mulgore",
+     "boss": "Elder Shaman Bloodmane",
+     "note": "Blackmaw Ritual Totem z bosse Elder Shaman Bloodmane"
+    },
+    {
+     "id": 99187,
+     "name": "The Reliquary of Tyr",
+     "sharable": false,
+     "start": "duch paladina v Tirisfal Glades",
+     "zone": "Tirisfal Glades",
+     "boss": "Elder Shaman Bloodmane",
+     "pre": {
+      "name": "The Knight of Mourning (Tirisfal Glades)",
+      "ids": [
+       93030
+      ]
+     },
+     "note": "classový quest undead paladina místo Sunken Temple, relikviář z bosse Elder Shaman Bloodmane"
+    },
+    {
+     "id": 92343,
+     "name": "Get to the Roots of It",
+     "req": 45,
+     "sharable": true,
+     "start": "Nara Wildmane (Elder Rise, Thunder Bluff 76 31)",
+     "zone": "Thunder Bluff",
+     "pre": {
+      "name": "Beneath Nordrassil (Jediga, Azshara 22 51)",
+      "ids": [
+       92346
+      ]
+     },
+     "note": "10 Nordrassil Root Cap roste v jeskyni s vesnicí furbolgů"
+    },
+    {
+     "id": 92069,
+     "name": "Claws That Rend, Tusks that Gore",
+     "req": 45,
+     "sharable": true,
+     "start": "Ogtinc (Ruins of Eldarath, Azshara 42 43)",
+     "zone": "Azshara",
+     "boss": "Bonesnout the Unbroken",
+     "note": "Claws of the Great Bear z Withermawa a Tusks of the Unbroken z Bonesnouta"
+    },
+    {
+     "id": 92066,
+     "name": "The Twin Bears",
+     "req": 47,
+     "sharable": true,
+     "start": "Lorekeeper Nok (Ursolan, Azshara 41 20)",
+     "zone": "Azshara",
+     "note": "chce Neutral u Timbermaw Hold. Totem of Ursol je v místnosti Elder Shaman Bloodmane, Totem of Ursoc před arénou Clawberta"
+    },
+    {
+     "id": 92065,
+     "name": "Blackmaw Reclamation",
+     "req": 47,
+     "sharable": true,
+     "start": "Gatekeeper Rageroar (Ursolan, Azshara 42 20)",
+     "zone": "Azshara",
+     "boss": "Varrox Bleakhoof",
+     "pre": {
+      "name": "The Legashi Threat (Ekkal, Azshara 42 39), řetěz přes Azsharu a Felwood až po Blackmaw Counter-Offensive",
+      "ids": [
+       86746,
+       86752,
+       86791,
+       86792,
+       86777,
+       86797,
+       87346,
+       86814
+      ]
+     },
+     "note": "chce Neutral u Timbermaw Hold. Hlava posledního bosse Varrox Bleakhoof"
+    },
+    {
+     "id": 96246,
+     "name": "Blackmaw Pouches",
+     "req": 55,
+     "sharable": false,
+     "start": "Ekkal (Ruins of Eldarath, Azshara 42 39)",
+     "zone": "Azshara",
+     "note": "5 Blackmaw Pouch z nepřátel uvnitř, reputace Timbermaw Hold, jde opakovat"
+    },
+    {
+     "id": 92070,
+     "name": "A Lost Memento",
+     "req": 47,
+     "sharable": false,
+     "start": "dungeon",
+     "note": "Feathered Charm Necklace ze satyrů a impů (jen s Neutral u Timbermaw Hold), odnést Unele (Azshara 43 18)"
+    }
+   ]
+  },
+  "Blackrock Spire: Upper": {
+   "source": "https://www.wowhead.com/forever/guide/upper-blackrock-spire-dungeon-overview-location-rewards",
+   "tavern": "https://www.warcrafttavern.com/forever/guides/upper-blackrock-spire-quests/",
+   "checked": "2026-12-22",
+   "quests": [
+    {
+     "id": 4974,
+     "name": "For The Horde!",
+     "req": 55,
+     "sharable": false,
+     "start": "Thrall (Valley of Wisdom, Orgrimmar 31 37)",
+     "zone": "Orgrimmar",
+     "boss": "Warchief Rend Blackhand",
+     "pre": {
+      "name": "Warlord's Command (Blackrock Spire: Lower), Eitrigg's Wisdom (Orgrimmar)",
+      "ids": [
+       4903,
+       4941
+      ]
+     },
+     "note": "Head of Rend Blackhand z bosse Warchief Rend Blackhand"
+    },
+    {
+     "id": 4768,
+     "name": "The Darkstone Tablet",
+     "req": 57,
+     "sharable": true,
+     "start": "Shadowmage Vivian Lagrave (Kargath, Badlands 3 48)",
+     "zone": "Badlands",
+     "note": "Darkstone Tablet v The Rookery, u spadlého sloupu mezi vejci"
+    },
+    {
+     "id": 6602,
+     "name": "Blood of the Black Dragon Champion",
+     "req": 55,
+     "sharable": false,
+     "start": "Rexxar (chodí po Desolace)",
+     "zone": "Desolace",
+     "boss": "General Drakkisath",
+     "pre": {
+      "name": "For The Horde! a řetěz s Rexxarem: Oculus Illusions, Emberstrife, čtyři The Test of Skulls, Ascension...",
+      "ids": [
+       4903,
+       4941,
+       4974,
+       6566,
+       6567,
+       6568,
+       6569,
+       6570,
+       6582,
+       6583,
+       6584,
+       6585,
+       6601
+      ]
+     },
+     "note": "krev z posledního bosse General Drakkisath; konec attunementu na Onyxii"
+    },
+    {
+     "id": 4734,
+     "name": "Egg Freezing",
+     "req": 57,
+     "sharable": false,
+     "start": "Tinkee Steamboil (Flame Crest, Burning Steppes 65 23)",
+     "zone": "Burning Steppes",
+     "note": "Eggscilloscope Prototype použít na vejce v The Rookery"
+    },
+    {
+     "id": 4735,
+     "name": "Egg Collection",
+     "req": 57,
+     "sharable": false,
+     "start": "Tinkee Steamboil (Flame Crest, Burning Steppes 65 23)",
+     "zone": "Burning Steppes",
+     "pre": {
+      "name": "Broodling Essence, Felnok Steelspring, Chillwind Horns, Return to Tinkee, Egg Freezing",
+      "ids": [
+       4726,
+       4808,
+       4809,
+       4810,
+       4734
+      ]
+     },
+     "note": "8 Collected Dragon Egg v The Rookery: zmrazit a sebrat Collectronic Module"
+    },
+    {
+     "id": 6821,
+     "name": "Eye of the Emberseer",
+     "req": 55,
+     "sharable": false,
+     "start": "Duke Hydraxis (ostrov, Azshara 79 73)",
+     "zone": "Azshara",
+     "boss": "Pyroguard Emberseer",
+     "pre": {
+      "name": "Poisoned Water (Eastern Plaguelands) a Stormers and Rumblers (Silithus)",
+      "ids": [
+       6804,
+       6805
+      ]
+     },
+     "note": "Eye of the Emberseer z bosse Pyroguard Emberseer"
+    },
+    {
+     "id": 5160,
+     "name": "The Matron Protectorate",
+     "req": 57,
+     "sharable": false,
+     "start": "dungeon",
+     "note": "Awbee na římse v místnosti za Rendem, její šupinu odnést Haleh (Winterspring)"
+    },
+    {
+     "id": 5047,
+     "name": "Pip Quickwit, At Your Service!",
+     "req": 57,
+     "sharable": false,
+     "start": "dungeon",
+     "boss": "The Beast",
+     "note": "Pip vyleze, jen když The Beast stáhne skinner s 300"
+    }
+   ]
+  },
+  "The Shaper's Terrace": {
+   "source": "https://www.wowhead.com/forever/guide/the-shapers-terrace-dungeon-overview-location-rewards",
+   "tavern": "https://www.warcrafttavern.com/forever/guides/shapers-terrace-quests/",
+   "checked": "2026-12-22",
+   "quests": [
+    {
+     "id": 95928,
+     "name": "Crystalline Elements",
+     "req": 55,
+     "sharable": true,
+     "start": "Mayena Earthseeker (Skywatcher Plateau, Mulgore 35 22)",
+     "zone": "Mulgore",
+     "note": "Moist, Charged, Noxious a Fiery Crystal, každý u jednoho ze čtyř Archival Panelů"
+    },
+    {
+     "id": 97049,
+     "name": "Essence of Seeping Slimes",
+     "req": 55,
+     "sharable": true,
+     "start": "Chemist Fuely (The Apothecarium, Undercity 48 72)",
+     "zone": "Undercity",
+     "note": "8 Seeping Slime Essence ze slizů u tarových jezírek na jihu"
+    },
+    {
+     "id": 95926,
+     "name": "The Dark Crystal",
+     "req": 55,
+     "sharable": true,
+     "start": "Master Apothecary Faranell (The Apothecarium, Undercity 49 70)",
+     "zone": "Undercity",
+     "note": "Drained Crystal Fragment u Achromatic Crystal v tarovém jezírku na jihu"
+    }
+   ]
+  },
+  "Scholomance": {
+   "source": "https://www.wowhead.com/forever/guide/scholomance-dungeon-overview-location-rewards",
+   "tavern": "https://www.warcrafttavern.com/forever/guides/scholomance-quests/",
+   "checked": "2026-12-22",
+   "quests": [
+    {
+     "id": 5341,
+     "name": "Barov Family Fortune",
+     "req": 52,
+     "sharable": true,
+     "start": "Alexi Barov (The Bulwark, Tirisfal Glades 83 71)",
+     "zone": "Tirisfal Glades",
+     "note": "čtyři listiny (Southshore, Tarren Mill, Brill, Caer Darrow) na stolech po celém dungeonu"
+    },
+    {
+     "id": 5529,
+     "name": "Plagued Hatchlings",
+     "req": 55,
+     "sharable": true,
+     "start": "Betina Bigglezink (Light's Hope Chapel, Eastern Plaguelands 81 59)",
+     "zone": "Eastern Plaguelands",
+     "boss": "Rattlegore",
+     "note": "20 Plagued Hatchling v The Great Ossuary u Rattlegora"
+    },
+    {
+     "id": 5382,
+     "name": "Doctor Theolen Krastinov, the Butcher",
+     "req": 55,
+     "sharable": true,
+     "start": "Eva Sarkhoff (Caer Darrow, Western Plaguelands 70 73)",
+     "zone": "Western Plaguelands",
+     "boss": "Doctor Theolen Krastinov",
+     "entrance": true,
+     "note": "zabít Doctor Theolen Krastinov a v jeho místnosti spálit ostatky Evy a Luciena"
+    },
+    {
+     "id": 5515,
+     "name": "Krastinov's Bag of Horrors",
+     "req": 55,
+     "sharable": false,
+     "start": "Eva Sarkhoff (Caer Darrow, Western Plaguelands 70 73)",
+     "zone": "Western Plaguelands",
+     "boss": "Jandice Barov",
+     "entrance": true,
+     "pre": {
+      "name": "Doctor Theolen Krastinov, the Butcher",
+      "ids": [
+       5382
+      ]
+     },
+     "note": "Krastinov's Bag of Horrors z Jandice Barov"
+    },
+    {
+     "id": 5384,
+     "name": "Kirtonos the Herald",
+     "req": 55,
+     "sharable": false,
+     "start": "Eva Sarkhoff (Caer Darrow, Western Plaguelands 70 73)",
+     "zone": "Western Plaguelands",
+     "boss": "Kirtonos the Herald",
+     "entrance": true,
+     "pre": {
+      "name": "Doctor Theolen Krastinov, the Butcher, Krastinov's Bag of Horrors",
+      "ids": [
+       5382,
+       5515
+      ]
+     },
+     "note": "Blood of Innocents do ohniště na balkoně vyvolá bosse Kirtonos the Herald"
+    },
+    {
+     "id": 4771,
+     "name": "Dawn's Gambit",
+     "req": 57,
+     "sharable": false,
+     "start": "Betina Bigglezink (Light's Hope Chapel, Eastern Plaguelands 81 59)",
+     "zone": "Eastern Plaguelands",
+     "boss": "Vectus",
+     "pre": {
+      "name": "řetěz od Tinkee Steamboil (Flame Crest): Broodling Essence až Egg Collection (Blackrock Spire: Upper), pak Leonid Barthalomew a Betina Bigglezink",
+      "ids": [
+       4726,
+       4808,
+       4809,
+       4810,
+       4734,
+       4735,
+       5522,
+       5531
+      ]
+     },
+     "note": "Dawn's Gambit položit ve Viewing Room a zabít Vectuse"
+    },
+    {
+     "id": 5466,
+     "name": "The Lich, Ras Frostwhisper",
+     "req": 57,
+     "sharable": false,
+     "start": "Magistrate Marduke (Caer Darrow, Western Plaguelands 70 74, vidět je jen se Spectral Essence)",
+     "zone": "Western Plaguelands",
+     "boss": "Ras Frostwhisper",
+     "entrance": true,
+     "pre": {
+      "name": "tři questy Evy Sarkhoff, The Human a The Dying, Ras Frostwhisper, Menethil's Gift (Stratholme), Soulbound Keepsake",
+      "ids": [
+       5382,
+       5515,
+       5384,
+       5461,
+       5462,
+       5463,
+       5464,
+       5465
+      ]
+     },
+     "note": "Soulbound Keepsake použít na Ras Frostwhisper a vzít Human Head"
+    }
+   ]
+  },
+  "Stratholme": {
+   "source": "https://www.wowhead.com/forever/guide/stratholme-live-side-dungeon-overview-location-rewards",
+   "tavern": "https://www.warcrafttavern.com/forever/guides/stratholme-living-quests/",
+   "checked": "2026-12-22",
+   "quests": [
+    {
+     "id": 5214,
+     "name": "The Great Ezra Grimm",
+     "req": 55,
+     "sharable": true,
+     "start": "Smokey LaRue (Light's Hope Chapel, Eastern Plaguelands 80 58)",
+     "zone": "Eastern Plaguelands",
+     "note": "živá strana: Grimm's Premium Tobacco u obchodu Ezry Grimma, od hlavního vchodu doleva"
+    },
+    {
+     "id": 5251,
+     "name": "The Archivist",
+     "req": 55,
+     "sharable": true,
+     "start": "Duke Nicholas Zverenhoff (Light's Hope Chapel, Eastern Plaguelands 81 59)",
+     "zone": "Eastern Plaguelands",
+     "boss": "Archivist Galford",
+     "note": "živá strana: zabít Archivist Galford a spálit Scarlet Archive"
+    },
+    {
+     "id": 5262,
+     "name": "The Truth Comes Crashing Down",
+     "req": 55,
+     "sharable": false,
+     "start": "dungeon",
+     "boss": "Balnazzar",
+     "pre": {
+      "name": "The Archivist",
+      "ids": [
+       5251
+      ]
+     },
+     "note": "živá strana: Head of Balnazzar, padá jen po odevzdaném The Archivist"
+    },
+    {
+     "id": 5263,
+     "name": "Above and Beyond",
+     "req": 55,
+     "sharable": false,
+     "start": "Duke Nicholas Zverenhoff (Light's Hope Chapel, Eastern Plaguelands 81 59)",
+     "zone": "Eastern Plaguelands",
+     "boss": "Baron Rivendare",
+     "pre": {
+      "name": "The Archivist, The Truth Comes Crashing Down",
+      "ids": [
+       5251,
+       5262
+      ]
+     },
+     "note": "mrtvá strana: Head of Baron Rivendare z posledního bosse"
+    },
+    {
+     "id": 5243,
+     "name": "Houses of the Holy",
+     "req": 55,
+     "sharable": true,
+     "start": "Leonid Barthalomew the Revered (Light's Hope Chapel, Eastern Plaguelands 81 57)",
+     "zone": "Eastern Plaguelands",
+     "note": "5 Stratholme Holy Water z beden, v některých jsou jen krysy"
+    },
+    {
+     "id": 5212,
+     "name": "The Flesh Does Not Lie",
+     "req": 55,
+     "sharable": true,
+     "start": "Betina Bigglezink (Light's Hope Chapel, Eastern Plaguelands 81 59)",
+     "zone": "Eastern Plaguelands",
+     "note": "mrtvá strana: 20 Plagued Flesh Sample z nemrtvých"
+    },
+    {
+     "id": 5213,
+     "name": "The Active Agent",
+     "req": 55,
+     "sharable": true,
+     "start": "Betina Bigglezink (Light's Hope Chapel, Eastern Plaguelands 81 59)",
+     "zone": "Eastern Plaguelands",
+     "pre": {
+      "name": "The Flesh Does Not Lie",
+      "ids": [
+       5212
+      ]
+     },
+     "note": "mrtvá strana: Scourge Data v jednom ze tří zikkuratů"
+    },
+    {
+     "id": 5282,
+     "name": "The Restless Souls",
+     "req": 55,
+     "sharable": false,
+     "start": "Egan (Terrordale, Eastern Plaguelands 14 33)",
+     "zone": "Eastern Plaguelands",
+     "pre": {
+      "name": "The Restless Souls (Caretaker Alen u Light's Hope Chapel)",
+      "ids": [
+       5281
+      ]
+     },
+     "note": "Egan's Blaster na 15 duchů, nezabíjet je, blaster znovu na dušičku"
+    },
+    {
+     "id": 5122,
+     "name": "The Medallion of Faith",
+     "req": 55,
+     "sharable": true,
+     "start": "dungeon",
+     "note": "Aurius v kapli u vchodu na mrtvou stranu; medailon je v truhle za bossem Malor the Zealous na živé straně"
+    },
+    {
+     "id": 5125,
+     "name": "Aurius' Reckoning",
+     "req": 55,
+     "sharable": false,
+     "start": "dungeon",
+     "boss": "Baron Rivendare",
+     "pre": {
+      "name": "The Medallion of Faith",
+      "ids": [
+       5122
+      ]
+     },
+     "note": "mrtvá strana: zabít Baron Rivendare, Aurius pak čeká u něj"
+    },
+    {
+     "id": 6163,
+     "name": "Ramstein",
+     "req": 56,
+     "sharable": false,
+     "start": "Nathanos Blightcaller (Marris Stead, Eastern Plaguelands 26 74)",
+     "zone": "Eastern Plaguelands",
+     "boss": "Ramstein the Gorger",
+     "pre": {
+      "name": "To Kill With Purpose, The Ranger Lord's Behest, The Corpulent One, Duskwing, Oh How I Hate Thee...",
+      "ids": [
+       6022,
+       6133,
+       6136,
+       6135
+      ]
+     },
+     "note": "mrtvá strana: Head of Ramstein the Gorger z předposledního bosse"
+    },
+    {
+     "id": 5848,
+     "name": "Of Love and Family",
+     "req": 52,
+     "sharable": false,
+     "start": "Artist Renfray (Caer Darrow, Western Plaguelands 65 75)",
+     "zone": "Western Plaguelands",
+     "boss": "Archivist Galford",
+     "pre": {
+      "name": "Tirion Fordring (Eastern Plaguelands): Demon Dogs, Blood Tinged Skies, Carrion Grubbage, Redemption, Of Forgotten Memories, Of Lost Honor, Of Love and Family",
+      "ids": [
+       5542,
+       5543,
+       5544,
+       5742,
+       5781,
+       5845,
+       5846
+      ]
+     },
+     "note": "živá strana: obraz v místnosti Archivist Galford, sebrat před spálením archivu"
+    },
+    {
+     "id": 5463,
+     "name": "Menethil's Gift",
+     "req": 57,
+     "sharable": false,
+     "start": "Leonid Barthalomew the Revered (Light's Hope Chapel, Eastern Plaguelands 81 57)",
+     "zone": "Eastern Plaguelands",
+     "boss": "Baron Rivendare",
+     "pre": {
+      "name": "Doctor Theolen Krastinov, the Butcher, Krastinov's Bag of Horrors, Kirtonos the Herald (Scholomance), The Human a The Dying, Ras Frostwhisper",
+      "ids": [
+       5382,
+       5515,
+       5384,
+       5461,
+       5462
+      ]
+     },
+     "note": "mrtvá strana: Keepsake of Remembrance použít na znak na zemi u Baron Rivendare"
+    }
+   ]
+  },
+  "Dire Maul: East": {
+   "source": "https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location",
+   "tavern": "https://www.warcrafttavern.com/forever/guides/dire-maul-east-quests/",
+   "checked": "2026-12-22",
+   "quests": [
+    {
+     "id": 7489,
+     "name": "Lethtendris's Web",
+     "req": 54,
+     "sharable": true,
+     "start": "Talo Thornhoof (Camp Mojache, Feralas 76 43)",
+     "zone": "Feralas",
+     "boss": "Lethtendris",
+     "note": "Lethtendris's Web z bosse Lethtendris"
+    },
+    {
+     "id": 7441,
+     "name": "Pusillin and the Elder Azj'Tordin",
+     "req": 54,
+     "sharable": true,
+     "start": "Azj'Tordin (Lariss Pavilion, Feralas 76 37)",
+     "zone": "Feralas",
+     "boss": "Pusillin",
+     "note": "Book of Incantations od impa Pusillina, je potřeba ho dohnat; má i Crescent Key do dalších křídel"
+    },
+    {
+     "id": 5526,
+     "name": "Shards of the Felvine",
+     "req": 56,
+     "sharable": false,
+     "start": "Rabine Saturna (Nighthaven, Moonglade 51 45)",
+     "zone": "Moonglade",
+     "boss": "Alzzin the Wildshaper",
+     "pre": {
+      "name": "A Reliquary of Purity (Rabine Saturna, relikvie v Southwind Village, Silithus)",
+      "ids": [
+       5527
+      ]
+     },
+     "note": "Felvine Shard za bossem Alzzin the Wildshaper, zavřít do Reliquary of Purity"
+    },
+    {
+     "id": 7463,
+     "name": "Arcane Refreshment",
+     "req": 60,
+     "sharable": false,
+     "start": "Lorekeeper Lydros (Athenaeum, Dire Maul: West)",
+     "zone": "Feralas",
+     "boss": "Hydrospawn",
+     "note": "Hydrospawn Essence z bosse Hydrospawn, naučí lepší Conjure Water"
+    }
+   ]
+  },
+  "Dire Maul: West": {
+   "source": "https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location",
+   "tavern": "https://www.warcrafttavern.com/forever/guides/dire-maul-west-quests/",
+   "checked": "2026-12-22",
+   "quests": [
+    {
+     "id": 7481,
+     "name": "Elven Legends",
+     "req": 54,
+     "sharable": true,
+     "start": "Sage Korolusk (Camp Mojache, Feralas 74 43)",
+     "zone": "Feralas",
+     "note": "kostra Kariela Winthalase vedle Lorekeepera Lydrose v Athenaeu"
+    },
+    {
+     "id": 7461,
+     "name": "The Madness Within",
+     "req": 56,
+     "sharable": true,
+     "start": "dungeon",
+     "boss": "Prince Tortheldrin",
+     "note": "Shen'dralar Ancient nahoře na mostě: vypnout 5 pylonů, zabít Immol'thara a Prince Tortheldrin"
+    }
+   ]
+  },
+  "Dire Maul: North": {
+   "source": "https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location",
+   "tavern": "https://www.warcrafttavern.com/forever/guides/dire-maul-north-quests/",
+   "checked": "2026-12-22",
+   "quests": [
+    {
+     "id": 5518,
+     "name": "The Gordok Ogre Suit",
+     "req": 56,
+     "sharable": true,
+     "start": "dungeon",
+     "note": "Knot Thimblejack: 4 Bolt of Runecloth, 8 Rugged Leather, 2 Rune Thread a Ogre Tannin"
+    },
+    {
+     "id": 5525,
+     "name": "Free Knot!",
+     "req": 56,
+     "sharable": true,
+     "start": "dungeon",
+     "note": "Gordok Shackle Key od ogrů pro Knota Thimblejacka"
+    },
+    {
+     "id": 5528,
+     "name": "The Gordok Taste Test",
+     "req": 56,
+     "sharable": true,
+     "start": "dungeon",
+     "note": "Stomper Kreeg, jen po Tribute Runu"
+    },
+    {
+     "id": 7703,
+     "name": "Unfinished Gordok Business",
+     "req": 56,
+     "sharable": true,
+     "start": "dungeon",
+     "note": "Captain Kromcrush po Tribute Runu: Gauntlet of Gordok Might je v Dire Maul: West u Prince Tortheldrina"
+    }
+   ]
   }
  }
 }

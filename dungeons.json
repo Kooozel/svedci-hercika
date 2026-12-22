@@ -24,11 +24,13 @@
   {"name": "Alcaz Prison", "zone": "Dustwallow Marsh", "min": 48, "max": 53, "new": true, "note": "na ostrově Alcaz", "difficulty": [48, 50, 53, 56]},
   {"name": "Sunken Temple", "zone": "Swamp of Sorrows", "min": 50, "max": 60, "difficulty": [46, 49, 51, 54]},
   {"name": "Blackrock Depths", "zone": "Blackrock Mountain", "min": 52, "max": 60, "difficulty": [50, 52, 55, 60]},
-  {"name": "Blackrock Spire: Lower", "zone": "Blackrock Mountain", "min": 55, "max": 60},
-  {"name": "Blackmaw Hold", "zone": "Azshara", "min": 55, "max": 60, "new": true, "note": "za Furbolg Gates na severu"},
-  {"name": "Blackrock Spire: Upper", "zone": "Blackrock Mountain", "min": 58, "max": 60},
-  {"name": "Scholomance", "zone": "Western Plaguelands", "min": 58, "max": 60},
-  {"name": "Stratholme", "zone": "Eastern Plaguelands", "min": 58, "max": 60},
-  {"name": "Dire Maul", "zone": "Feralas", "min": 58, "max": 60},
-  {"name": "The Shaper's Terrace", "zone": "Un'Goro Crater", "min": 58, "max": 60, "new": true, "note": "u Marshal's Refuge"}
+  {"name": "Blackrock Spire: Lower", "zone": "Blackrock Mountain", "min": 55, "max": 60, "difficulty": [54, 56, 60]},
+  {"name": "Blackmaw Hold", "zone": "Azshara", "min": 55, "max": 60, "new": true, "note": "za Furbolg Gates na severu", "difficulty": [55, 58, 60]},
+  {"name": "Blackrock Spire: Upper", "zone": "Blackrock Mountain", "min": 58, "max": 60, "note": "někdo musí mít Seal of Ascension z Lower", "difficulty": [54, 56, 60]},
+  {"name": "Scholomance", "zone": "Western Plaguelands", "min": 58, "max": 60, "note": "někdo musí mít Skeleton Key", "difficulty": [54, 56, 60]},
+  {"name": "Stratholme", "zone": "Eastern Plaguelands", "min": 58, "max": 60, "difficulty": [54, 56, 60]},
+  {"name": "Dire Maul: East", "zone": "Feralas", "min": 55, "max": 60, "note": "od Pusillina je Crescent Key do dalších křídel", "difficulty": [52, 54, 56, 60]},
+  {"name": "Dire Maul: West", "zone": "Feralas", "min": 58, "max": 60, "note": "s Crescent Key", "difficulty": [54, 56, 60]},
+  {"name": "Dire Maul: North", "zone": "Feralas", "min": 58, "max": 60, "note": "s Crescent Key", "difficulty": [54, 56, 60]},
+  {"name": "The Shaper's Terrace", "zone": "Un'Goro Crater", "min": 58, "max": 60, "new": true, "note": "u Marshal's Refuge", "difficulty": [55, 58, 60]}
 ]

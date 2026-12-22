@@ -1833,7 +1833,7 @@ def sheet(m, today, group=()):
 
 # ---------- hlavička ----------
 
-AHEAD_UNTIL = 50  # Příští výprava ukazuje dungeony, které začínají pod tímhle levelem
+AHEAD_UNTIL = 60  # Příští výprava ukazuje dungeony, které začínají pod tímhle levelem
 AHEAD_BEFORE, AHEAD_AFTER = 2, 3  # na mobilu jen tolik dungeonů před a po příští výpravě
 
 
@@ -1900,7 +1900,9 @@ def ahead_text(t):
 
 
 def short_dungeon(name):
-    return name.replace("Scarlet Monastery:", "SM:").replace("Excavation Site: ", "")
+    for long, short in (("Scarlet Monastery:", "SM:"), ("Blackrock Spire:", "BRS:"), ("Dire Maul:", "DM:"), ("Excavation Site: ", "")):
+        name = name.replace(long, short)
+    return name
 
 
 def dungeon_name(name):
