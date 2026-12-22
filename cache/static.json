@@ -8792,6 +8792,11 @@
 "STAMINA": 1
 }
 },
+"10455": {
+"bop": true,
+"v": 2,
+"values": {}
+},
 "10570": {
 "v": 2,
 "values": {
@@ -8821,6 +8826,36 @@
 "values": {
 "BLOCK_VALUE": 8,
 "STAMINA": 12
+}
+},
+"10749": {
+"bop": true,
+"v": 2,
+"values": {
+"AGILITY": 9,
+"ARMOR": 461,
+"SPIRIT": 10,
+"STAMINA": 25
+}
+},
+"10750": {
+"bop": true,
+"v": 2,
+"values": {
+"DPS": 35.9,
+"STAMINA": 11
+}
+},
+"10751": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 63,
+"INTELLECT": 17,
+"SPELL_DAMAGE_DONE": 4,
+"SPELL_HEALING_DONE": 13,
+"SPIRIT": 18,
+"STAMINA": 9
 }
 },
 "10758": {
@@ -8990,6 +9025,160 @@
 "NATURE_RESISTANCE": 10
 }
 },
+"10783": {
+"bop": true,
+"random": true,
+"v": 2,
+"values": {
+"ARMOR": 193
+}
+},
+"10784": {
+"bop": true,
+"random": true,
+"v": 2,
+"values": {
+"ARMOR": 311,
+"ATTACK_POWER": 22
+}
+},
+"10785": {
+"bop": true,
+"random": true,
+"v": 2,
+"values": {
+"ARMOR": 120
+}
+},
+"10786": {
+"bop": true,
+"random": true,
+"v": 2,
+"values": {
+"ARMOR": 195
+}
+},
+"10787": {
+"bop": true,
+"random": true,
+"v": 2,
+"values": {
+"ARMOR": 47
+}
+},
+"10788": {
+"bop": true,
+"random": true,
+"v": 2,
+"values": {
+"ARMOR": 280
+}
+},
+"10795": {
+"bop": true,
+"random": true,
+"v": 2,
+"values": {
+"DEFENSE_SKILL_RATING": 4
+}
+},
+"10796": {
+"bop": true,
+"random": true,
+"v": 2,
+"values": {}
+},
+"10797": {
+"bop": true,
+"v": 2,
+"values": {
+"DPS": 35.2
+}
+},
+"10798": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 302,
+"HEALTH_REGEN": 8,
+"STAMINA": 8,
+"STRENGTH": 18
+}
+},
+"10799": {
+"bop": true,
+"v": 2,
+"values": {
+"DEFENSE_SKILL_RATING": 7,
+"DPS": 44.2,
+"STAMINA": 18,
+"STRENGTH": 15
+}
+},
+"10800": {
+"bop": true,
+"random": true,
+"v": 2,
+"values": {
+"ARMOR": 66,
+"SHADOW_RESISTANCE": 7
+}
+},
+"10803": {
+"bop": true,
+"v": 2,
+"values": {
+"DPS": 35.7
+}
+},
+"10804": {
+"bop": true,
+"v": 2,
+"values": {
+"DEFENSE_SKILL_RATING": 2,
+"DPS": 35.8
+}
+},
+"10805": {
+"bop": true,
+"v": 2,
+"values": {
+"ATTACK_POWER": 16,
+"DPS": 35.9
+}
+},
+"10806": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 78,
+"SPELL_POWER": 13,
+"SPIRIT": 22
+}
+},
+"10807": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 69,
+"INTELLECT": 18,
+"SPELL_DAMAGE_DONE": 3,
+"SPELL_HEALING_DONE": 9,
+"SPIRIT": 18,
+"STAMINA": 9
+}
+},
+"10808": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 49,
+"SPELL_DAMAGE_DONE": 4,
+"SPELL_HEALING_DONE": 13,
+"SPIRIT": 20,
+"STAMINA": 6
+}
+},
 "10823": {
 "bop": true,
 "v": 2,
@@ -9005,6 +9194,132 @@
 "AGILITY": 1,
 "SPIRIT": 10,
 "STAMINA": 7
+}
+},
+"10828": {
+"bop": true,
+"random": true,
+"v": 2,
+"values": {
+"DPS": 36.7,
+"SHADOW_RESISTANCE": 5
+}
+},
+"10829": {
+"bop": true,
+"v": 2,
+"values": {
+"SPELL_DAMAGE_DONE": 4,
+"SPELL_HEALING_DONE": 13,
+"SPIRIT": 15
+}
+},
+"10833": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 271,
+"INTELLECT": 27,
+"SPELL_DAMAGE_DONE": 4,
+"SPELL_HEALING_DONE": 11,
+"SPIRIT": 10
+}
+},
+"10835": {
+"bop": true,
+"v": 2,
+"values": {
+"AGILITY": 6,
+"ARMOR": 1930,
+"BLOCK": 35,
+"DEFENSE_SKILL_RATING": 5,
+"INTELLECT": 7,
+"STAMINA": 7,
+"STRENGTH": 6
+}
+},
+"10836": {
+"bop": true,
+"v": 2,
+"values": {
+"DPS": 55.0,
+"NATURE_RESISTANCE": 10
+}
+},
+"10837": {
+"bop": true,
+"v": 2,
+"values": {
+"DPS": 37.1,
+"STRENGTH": 6
+}
+},
+"10838": {
+"bop": true,
+"v": 2,
+"values": {
+"DPS": 35.8,
+"SPIRIT": 3,
+"STAMINA": 11
+}
+},
+"10842": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 136,
+"SPELL_POWER": 8,
+"SPIRIT": 20,
+"STAMINA": 10
+}
+},
+"10843": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 39,
+"SPELL_DAMAGE_DONE": 3,
+"SPELL_HEALING_DONE": 9,
+"SPIRIT": 15,
+"STAMINA": 4
+}
+},
+"10844": {
+"bop": true,
+"v": 2,
+"values": {
+"DPS": 34.7,
+"SPELL_POWER": 62,
+"SPIRIT": 16,
+"STAMINA": 16
+}
+},
+"10845": {
+"bop": true,
+"v": 2,
+"values": {
+"AGILITY": 6,
+"ARMOR": 567,
+"DEFENSE_SKILL_RATING": 8,
+"STAMINA": 14
+}
+},
+"10846": {
+"bop": true,
+"v": 2,
+"values": {
+"AGILITY": 6,
+"ARMOR": 221,
+"INTELLECT": 13,
+"STAMINA": 14,
+"STRENGTH": 5
+}
+},
+"10847": {
+"bop": true,
+"v": 2,
+"values": {
+"DPS": 41.4
 }
 },
 "11086": {
@@ -9033,6 +9348,27 @@
 "bop": true,
 "v": 2,
 "values": {}
+},
+"11123": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 69,
+"SPELL_DAMAGE_DONE": 6,
+"SPELL_HEALING_DONE": 18,
+"SPIRIT": 26,
+"STAMINA": 7
+}
+},
+"11124": {
+"bop": true,
+"v": 2,
+"values": {
+"AGILITY": 11,
+"ARMOR": 266,
+"INTELLECT": 18,
+"SPIRIT": 17
+}
 },
 "11287": {
 "v": 2,
@@ -9073,6 +9409,64 @@
 "DPS": 17.7,
 "SPELL_POWER": 32,
 "SPIRIT": 11
+}
+},
+"12243": {
+"bop": true,
+"v": 2,
+"values": {
+"DPS": 46.5,
+"FIRE_RESISTANCE": 10
+}
+},
+"12462": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 86,
+"INTELLECT": 10,
+"NATURE_RESISTANCE": 10,
+"SPELL_DAMAGE_DONE": 11,
+"SPELL_HEALING_DONE": 33,
+"SPIRIT": 30
+}
+},
+"12463": {
+"bop": true,
+"v": 2,
+"values": {
+"DPS": 45.9,
+"STRENGTH": 15
+}
+},
+"12464": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 96,
+"FIRE_RESISTANCE": 15,
+"INTELLECT": 5,
+"SPELL_POWER": 12,
+"SPIRIT": 9
+}
+},
+"12465": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 38,
+"SPELL_POWER": 9,
+"STAMINA": 14
+}
+},
+"12466": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 43,
+"INTELLECT": 19,
+"SPELL_DAMAGE_DONE": 6,
+"SPELL_HEALING_DONE": 18
 }
 },
 "12470": {
@@ -9169,6 +9563,13 @@
 "SPIRIT": 8,
 "STAMINA": 8,
 "STRENGTH": 5
+}
+},
+"1490": {
+"bop": true,
+"v": 2,
+"values": {
+"STAMINA": 9
 }
 },
 "1491": {
@@ -9735,10 +10136,188 @@
 "STAMINA": 1
 }
 },
+"19982": {
+"bop": true,
+"v": 2,
+"values": {
+"AGILITY": 14,
+"ARMOR": 37
+}
+},
+"19984": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 122,
+"ATTACK_POWER": 36,
+"STAMINA": 14
+}
+},
+"19990": {
+"bop": true,
+"v": 2,
+"values": {
+"SPELL_DAMAGE_DONE": 4,
+"SPELL_HEALING_DONE": 11
+}
+},
+"19991": {
+"bop": true,
+"v": 2,
+"values": {
+"ATTACK_POWER": 16
+}
+},
+"19992": {
+"bop": true,
+"v": 2,
+"values": {}
+},
+"20006": {
+"bop": true,
+"v": 2,
+"values": {
+"HOLY_SPELL_DAMAGE": 21,
+"SHADOW_RESISTANCE": 6
+}
+},
+"20035": {
+"bop": true,
+"v": 2,
+"values": {
+"DPS": 23.1,
+"INTELLECT": 4,
+"SPELL_POWER": 60
+}
+},
+"20036": {
+"bop": true,
+"v": 2,
+"values": {
+"FIRE_SPELL_DAMAGE": 14
+}
+},
+"20037": {
+"bop": true,
+"v": 2,
+"values": {
+"INTELLECT": 6,
+"SPELL_POWER": 16
+}
+},
+"20082": {
+"bop": true,
+"v": 2,
+"values": {
+"DPS": 51.3,
+"SHADOW_SPELL_DAMAGE": 11,
+"STAMINA": 3
+}
+},
+"20083": {
+"bop": true,
+"v": 2,
+"values": {
+"DPS": 45.0,
+"MANA_REGEN": 6,
+"STAMINA": 17
+}
+},
+"20130": {
+"bop": true,
+"v": 2,
+"values": {}
+},
+"20255": {
+"bop": true,
+"v": 2,
+"values": {
+"AGILITY": 17,
+"ARMOR": 104,
+"STAMINA": 4
+}
+},
+"20517": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 410,
+"STAMINA": 10,
+"STRENGTH": 10
+}
+},
+"20521": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 445,
+"SPIRIT": 9,
+"STRENGTH": 18
+}
+},
+"20530": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 75,
+"FIRE_SPELL_DAMAGE": 23,
+"INTELLECT": 10,
+"SHADOW_SPELL_DAMAGE": 23,
+"STAMINA": 15
+}
+},
+"20534": {
+"bop": true,
+"v": 2,
+"values": {
+"SPELL_POWER": 12
+}
+},
+"20536": {
+"bop": true,
+"v": 2,
+"values": {
+"DPS": 33.5,
+"INTELLECT": 16,
+"SHADOW_SPELL_DAMAGE": 73,
+"STAMINA": 19
+}
+},
 "2205": {
 "v": 2,
 "values": {
 "DPS": 21.0
+}
+},
+"22272": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 151,
+"INTELLECT": 9,
+"MANA_REGEN": 6,
+"SPELL_DAMAGE_DONE": 15,
+"SPELL_HEALING_DONE": 44,
+"SPIRIT": 8
+}
+},
+"22274": {
+"bop": true,
+"v": 2,
+"values": {
+"AGILITY": 16,
+"ARMOR": 151,
+"STAMINA": 13,
+"STRENGTH": 17
+}
+},
+"22458": {
+"bop": true,
+"v": 2,
+"values": {
+"DPS": 33.5,
+"MANA_REGEN": 8,
+"SPELL_POWER": 60
 }
 },
 "2271": {
@@ -11415,12 +11994,189 @@
 "STAMINA": 10
 }
 },
+"276732": {
+"bop": true,
+"v": 2,
+"values": {
+"DPS": 45.0,
+"STRENGTH": 20
+}
+},
+"276733": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 342,
+"INTELLECT": 12,
+"MANA_REGEN": 5,
+"STAMINA": 12
+}
+},
+"276734": {
+"bop": true,
+"v": 2,
+"values": {
+"AGILITY": 11,
+"HEALTH_REGEN": 9,
+"STAMINA": 9
+}
+},
+"276735": {
+"bop": true,
+"v": 2,
+"values": {
+"DPS": 51.0,
+"INTELLECT": 4,
+"STAMINA": 3
+}
+},
+"276736": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 136,
+"SPELL_DAMAGE_DONE": 10,
+"STAMINA": 8
+}
+},
+"276737": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 97,
+"STAMINA": 13
+}
+},
+"276738": {
+"bop": true,
+"v": 2,
+"values": {
+"AGILITY": 7,
+"DPS": 35.6
+}
+},
+"276739": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 322,
+"ATTACK_POWER": 32,
+"STAMINA": 20
+}
+},
+"276740": {
+"bop": true,
+"v": 2,
+"values": {
+"SHADOW_RESISTANCE": 9,
+"STRENGTH": 7
+}
+},
+"276741": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 115,
+"ATTACK_POWER": 28,
+"STAMINA": 13
+}
+},
+"276742": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 313,
+"STAMINA": 15,
+"STRENGTH": 12
+}
+},
+"276743": {
+"bop": true,
+"v": 2,
+"values": {
+"DEFENSE_SKILL_RATING": 6
+}
+},
+"276744": {
+"bop": true,
+"v": 2,
+"values": {
+"NATURE_RESISTANCE": 13,
+"SPELL_POWER": 11
+}
+},
+"276745": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 78,
+"INTELLECT": 16,
+"SPIRIT": 16
+}
+},
+"276746": {
+"bop": true,
+"v": 2,
+"values": {
+"AGILITY": 20,
+"ARMOR": 138,
+"FIRE_RESISTANCE": 16
+}
+},
+"279448": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 117,
+"STAMINA": 17
+}
+},
+"279473": {
+"bop": true,
+"v": 2,
+"values": {
+"ARMOR": 40,
+"INTELLECT": 12,
+"SPELL_POWER": 6,
+"SPIRIT": 10
+}
+},
+"279474": {
+"bop": true,
+"v": 2,
+"values": {
+"AGILITY": 6,
+"DPS": 36.5,
+"STAMINA": 10
+}
+},
 "279480": {
 "bop": true,
 "v": 2,
 "values": {
 "DPS": 41.2,
 "STRENGTH": 14
+}
+},
+"279831": {
+"bop": true,
+"v": 2,
+"values": {
+"AGILITY": 5,
+"ARMOR": 1898,
+"BLOCK": 34,
+"BLOCK_VALUE": 12,
+"STAMINA": 9,
+"STRENGTH": 8
+}
+},
+"279833": {
+"bop": true,
+"v": 2,
+"values": {
+"INTELLECT": 10,
+"SPELL_POWER": 8,
+"SPIRIT": 7
 }
 },
 "279842": {

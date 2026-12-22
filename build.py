@@ -927,6 +927,8 @@ def loot_fit(item, m):
     (heal nebo spell damage jiné školy, caster z toho využije jen část)."""
     if item.get("inv") not in ITEM_SLOTS or not can_use(item, m):
         return None
+    if item.get("classes") and m["class_slug"] not in item["classes"]:
+        return None  # odměna classového questu
     second = False
     if not stat_fits(item.get("stat"), m):
         if (item.get("stat") in SCHOOL_FOR or item.get("stat") == "Healing") and stat_fits("Caster", m):

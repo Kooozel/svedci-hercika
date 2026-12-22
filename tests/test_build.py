@@ -1463,6 +1463,12 @@ class BossLoot(unittest.TestCase):
         self.assertTrue(fit(frost, 0)["second"])  # priest frost damage nepotřebuje
         self.assertIsNone(fit(heal, 3))  # hunter cloth s healem vůbec
 
+    def test_class_quest_reward(self):
+        ring = {"name": "R", "inv": "FINGER", "level": 24, "stat": "Caster", "classes": ["mage"]}
+        party = self.party()
+        self.assertIsNone(build.loot_fit(build.loot_item(ring, FakeStatic({})), party[0]))  # priest quest nedostane
+        self.assertIsNotNone(build.loot_fit(build.loot_item(ring, FakeStatic({})), party[1]))
+
     def test_tank_keeps_shield(self):
         party = self.party()  # Johnie je tank
         bucket = {"name": "B", "inv": "HOLDABLE", "level": 22, "stat": "Healing"}

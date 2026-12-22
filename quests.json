@@ -408,17 +408,17 @@
    "checked": "2026-12-07",
    "quests": [
     {"id": 95309, "name": "No Orc Left Behind", "req": 48, "sharable": true,
-     "start": "Sergeant Ulka (Alcaz Island, Dustwallow Marsh 33.4 38)", "zone": "Dustwallow Marsh",
+     "start": "Sergeant Ulka (Alcaz Island, Dustwallow Marsh 33.4 38)", "zone": "Dustwallow Marsh", "boss": "Katerina the Cleaner",
      "pre": {"name": "The Missing Kor'kron (Eitrigg, Orgrimmar), The Elite of the Elite, Right Place, Wrong Time", "ids": [95283, 95284, 95285]},
      "after": [95454]},
     {"id": 96332, "name": "A Little Payback", "req": 48, "sharable": true,
-     "start": "Sergeant Ulka (Alcaz Island, Dustwallow Marsh 33.4 38)", "zone": "Dustwallow Marsh",
+     "start": "Sergeant Ulka (Alcaz Island, Dustwallow Marsh 33.4 38)", "zone": "Dustwallow Marsh", "boss": "Tidemistress Ca'zass",
      "pre": {"name": "The Missing Kor'kron (Eitrigg, Orgrimmar)", "ids": [95283]}},
     {"id": 96334, "name": "Blood Red Bandanas", "req": 48, "sharable": true,
      "start": "Sergeant Ulka (Alcaz Island, Dustwallow Marsh 33.4 38)", "zone": "Dustwallow Marsh",
      "pre": {"name": "The Missing Kor'kron (Eitrigg, Orgrimmar)", "ids": [95283]}},
     {"id": 96335, "name": "The Man in the Iron Chains", "req": 48, "sharable": false,
-     "start": "dungeon",
+     "start": "dungeon", "boss": "The Questioner",
      "note": "Mason Connery po posledním bossovi, jen když The Questioner zůstane naživu"}
    ]
   },
