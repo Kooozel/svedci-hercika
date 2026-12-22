@@ -237,6 +237,15 @@
    {"name": "Odmrazovač", "line": "{v}. V Razorfen Downs se konečně oteplilo."},
    {"name": "Konec zimy", "line": "{v}. Coldbringer už nic nepřinese."}
   ]},
+  "Archaedas kills (Uldaman)": {"emoji": "🗿", "min": 1, "bonus": 0.5, "forms": ["{n}× Archaedas", "{n}× Archaedas", "{n}× Archaedas"], "titles": [
+   {"name": "Kameník", "line": "{v}. V Uldamanu je teď o sochu míň."},
+   {"name": "Archeolog", "line": "{v}. Nález se při vykopávkách trochu poškodil."}
+  ]},
+  "Epic items acquired": {"emoji": "💜", "min": 1, "bonus": 0.75, "forms": ["{n} epic", "{n} epicy", "{n} epiců"], "titles": [
+   {"name": "Fialová horečka", "line": "{v}. Rundu platí ten, komu to svítí."},
+   {"name": "Fialové štěstí", "line": "{v}. Ostatní závidí, ale jen potichu."},
+   {"name": "Sběratel fialové", "line": "{v}. Modrá už mu prý nejde k pleti."}
+  ]},
   "Total 10-player raids entered": {"emoji": "🚪", "min": 1, "bonus": 0.5, "forms": ["{n}× v raidu pro deset", "{n}× v raidu pro deset", "{n}× v raidu pro deset"], "titles": [
    {"name": "Velká sešlost", "line": "{v}. Stůl pro deset, prosím."},
    {"name": "Raider", "line": "{v}. Aspoň u vchodu ho viděli."},

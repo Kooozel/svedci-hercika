@@ -2,6 +2,49 @@
  "_info": "Kronika výprav, nejnovější nahoře se řadí sám. Pole zápisu: date (RRRR-MM-DD), title, dungeon (nepovinné), party (slugy postav z party.json), text (seznam odstavců), facts (krátká čísla a fakta pod zápisem), titles (nepovinné: ruční tituly za ten večer, slug → emoji, title, detail; přebijí ty ze statistik, platí jen den po výpravě). Na hlavní stránce je jen první odstavec posledního zápisu, celý text je na kronika.html.",
  "entries": [
   {
+   "date": "2026-12-21",
+   "title": "Mana došla dvakrát naráz",
+   "dungeon": "Uldaman",
+   "party": [
+    "kozel-mourningale",
+    "johnie-rotking",
+    "cripling-susi"
+   ],
+   "text": [
+    "Pondělí v Badlands, Uldaman za 68 minut a 68 pullů. Kozel, Johnie a Susi, další dva přišli zvenku. Padli The Lost Dwarves, Revelosh, Ironaya, Ancient Stone Keeper, Obsidian Sentinel, Galgann Firehammer, Grimlok a v 54. minutě Archaedas. Osm bossů, každý na první pokus, žádný wipe a jedna smrt.",
+    "Ta patří healerovi. Ve 33. minutě si Kozla vybrali dva Shadowforge Darkcasteři a oba mu ve stejnou chvíli spálili manu. Dva Mana Burny za čtvrt vteřiny, 1222 a 1202. Kozel měl many dost, a to byl ten problém. Susi ho za 12 sekund zvedl Rebirthem přímo v boji a za tři sekundy už letěl štít na Johnieho.",
+    "Johnie dal čtyři needy a čtyři vyhrál, pokaždé bez soupeře: Olaf's All Purpose Shield, Plans: Justicar's Boots, Cragfists of the Tiger a Embossed Plate Shield. Olafův štít hned nosí, boty se rovnou naučil. Susi čekal až na Archaedase a pak hodil dvakrát 80: Archaedic Stone a The Rockpounder, obojí má na sobě. Kozel vzal White Obsidian Wand za 52 proti 16 a Stoneweaver Leggings. Nejvíc ale odnesl cizí hunter, deset kusů, z toho boty na need za 2.",
+    "Po Archaedasovi se šlo ven, jenže Johnie zapomněl vylootit quest. Tak se s Kozlem za tři minuty vrátili sami dva, tank a healer. Padlo osm troggů, z toho šest dorazil healer. Kozel si k tomu odnesl Sentinel Gloves na greed 89, Johnie totiž passnul. Za den mají Kozel i Johnie 45 a Susi 47. Horaes, Zrza a Cilda tentokrát chyběli."
+   ],
+   "facts": [
+    "Archaedas ⚰️",
+    "8 bossů za 68 min",
+    "68 pullů",
+    "1 smrt, 0 wipů 💀",
+    "Kozel: 147 štítů, 96 na Johnieho 🫧",
+    "Johnie: 4 needy, 4 výhry 🎲",
+    "Johnie: pro quest nadvakrát 📜",
+    "Susi: dvakrát 80 🎯"
+   ],
+   "titles": {
+    "kozel-mourningale": {
+     "emoji": "🔥",
+     "title": "Vyhořelý",
+     "detail": "Dva Mana Burny za čtvrt vteřiny. Many měl dost."
+    },
+    "johnie-rotking": {
+     "emoji": "🛡️",
+     "title": "Olafův dědic",
+     "detail": "Need na Olaf's All Purpose Shield, hned ho nosí."
+    },
+    "cripling-susi": {
+     "emoji": "🪨",
+     "title": "Dvakrát osmdesát",
+     "detail": "Kámen i Rockpounder od Archaedase, oba za 80."
+    }
+   }
+  },
+  {
    "date": "2026-12-19",
    "title": "Mugg padl, cesta ven ne",
    "dungeon": "Krol'dok Stronghold",
