@@ -6,8 +6,8 @@
   "players": [
     {"name": "Kozel", "mark": "star", "chars": ["kozel-mourningale"]},
     {"name": "Zrza", "mark": "circle", "chars": ["zrza-jegod"]},
-    {"name": "Johnie", "mark": "skull", "chars": ["johnie-rotking", "johnie-tusklord"]},
-    {"name": "Hora", "mark": "triangle", "chars": ["horaes-velký"]},
+    {"name": "Johnie", "mark": "skull", "chars": ["johnie-rotking", "johnie-tusklord", "johnie-windclaw"]},
+    {"name": "Hora", "mark": "triangle", "chars": ["horaes-velký", "horaes-mokryklacek"]},
     {"name": "Cilda", "mark": "moon", "chars": ["cildac-velky"]},
     {"name": "Susak", "mark": "diamond", "chars": ["cripling-susi", "mrtvej-cripl"]}
   ],
@@ -16,7 +16,9 @@
     "zrza-jegod": "Zrzy",
     "johnie-rotking": "Johnieho",
     "johnie-tusklord": "Johnieho",
+    "johnie-windclaw": "Johnieho",
     "horaes-velký": "Hory",
+    "horaes-mokryklacek": "Hory",
     "cildac-velky": "Cildy",
     "cripling-susi": "Susaka",
     "mrtvej-cripl": "Susaka"
